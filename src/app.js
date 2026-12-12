@@ -56,7 +56,6 @@ NAV.forEach(function(n){var li=e('li'),a=e('a','ap-link');a.href=url(n[0]);a.app
 var lo=e('button','ap-link ap-out');lo.type='button';lo.append(ic('out'),e('span',null,'Log out'));lo.onclick=function(){signOut()};var VA=e('div','ap-va');VA.hidden=true;side.append(VA,contact(),lo);
 var top=e('header','ap-top'),b2=brand(),lo2=e('button','ap-tout','Log out');lo2.type='button';lo2.onclick=function(){signOut()};var tr=e('div','ap-topr');tr.append(thmBtn(),lo2);top.append(b2.b,tr);
 var tabs=e('nav','ap-tabs');tabs.setAttribute('aria-label','Main');
-// v0.52.0 mobile: Home, Tasks, Regulars (or Results), Files, More. More opens a sheet with the rest.
 var MORE=null,RTAB=null,MSH=e('div','ap-msh'),MSL={};MSH.hidden=true;MSH.id='ap-msh';MSH.setAttribute('role','dialog');MSH.setAttribute('aria-label','More');
 [['overview','Home'],['approve','Tasks'],['results','Results'],['files','Files']].forEach(function(n){var a=e('a','ap-tab');a.href=url(n[0]);a.append(ic(n[0]),e('span',null,n[1]),e('span','ap-badge'));tabs.append(a);LINKS[n[0]].push(a);if(n[0]=='results')RTAB=a});
 [['results','Results'],['requests','Requests'],['menu','Menu'],['me','My profile'],['company','My company'],['team','My team']].forEach(function(n){var a=e('a','ap-msl');a.href=url(n[0]);a.append(ic(n[0]=='company'?'company':n[0]=='team'?'team':n[0]),e('span',null,n[1]),e('span','ap-badge'));if(n[0]=='results')a.hidden=true;MSH.append(a);MSL[n[0]]=a;if(n[0]=='results'||n[0]=='requests'||n[0]=='menu'||n[0]=='me')LINKS[n[0]].push(a);a.onclick=function(){MSH.hidden=true;MORE.setAttribute('aria-expanded','false')}});
@@ -242,7 +241,6 @@ var RX=window.YDR?window.YDR({aplData:function(){return acall({a:'apl'})},sx:fun
 function fromMon(a,b,c){return RX?RX.fromMon(a,b,c):null}function kpiCard(a,b){return RX.kpiCard(a,b)}function funnelCard(a,b){return RX.funnelCard(a,b)}
 var RSN=0;function dcall(b,u){return post(Object.assign({s:S},b),u).then(json).then(function(j){if(j._st==401){toLogin('Your session has ended. Sign in again.');throw 'auth'}if(j.reason=='resign'&&!RSN){RSN=1;toast(['Sign in once more','This part now runs on our new platform. Sign out and sign in with a code once to use it.'])}return j})}
 function kcall(b){return dcall(b,KHOOK)}function ncall(b){return dcall(b,NHOOK)}
-// Kitchen catalog (Menu, Boxes) and Terms run on D1 since v0.71.0; Contracts (sl, sn) stay on Portal Approvals.
 function kxcall(b){if(b&&b.a=='sps'&&/^(get|dish|bx|pub|disc)$/.test(b.ct))return kcall(Object.assign({},b,{a:'ct'}));if(b&&b.a=='sps'&&/^(tg|ts|tp|tx|tv)$/.test(b.ct))return kcall(Object.assign({},b,{a:'tc'}));return acall(b)}
 var APN=null,APR=null,OVL=null;function acall(b){if(b.a=='apd')cdel('aph');return post(Object.assign({s:S},b),AHOOK).then(json).then(function(j){if(j._st==401){toLogin('Your session has ended. Sign in again.');throw 'auth'}return j})}
 function media(id){return post({s:S,id:id},'/api/m').then(function(r){if(r.status==401){toLogin('Your session has ended. Sign in again.');throw 'auth'}var t=r.headers.get('Content-Type')||'';if(!r.ok)throw r.status;if(!/^(video|image|audio)\/|pdf/.test(t))throw 0;return r.blob()})}
@@ -671,7 +669,6 @@ function swGrid(list,cur,ro){nfCss();if(!document.getElementById('ap-swgcss')){v
  var w=e('div','ap-swg'),sw={};list.forEach(function(x){var r=e('div','ap-swr'),id='sw-'+Math.random().toString(36).slice(2,8),t=e('span',null,x[1]),b=e('button','ap-sw');t.id=id;b.type='button';b.setAttribute('role','switch');b.setAttribute('aria-labelledby',id);b.setAttribute('aria-checked',cur.indexOf(x[0])>-1?'true':'false');b.disabled=!!ro;b.onclick=function(){b.setAttribute('aria-checked',b.getAttribute('aria-checked')=='true'?'false':'true')};r.append(t,b);sw[x[0]]=b;w.append(r)});
  return{w:w,val:function(){return Object.keys(sw).filter(function(k){return sw[k].getAttribute('aria-checked')=='true'})}}}
 function boxes(list,cur,ro){var w=e('div','ap-boxgrid'),cbs={};list.forEach(function(x){var l=e('label','ap-check ap-inline'),cb=e('input');cb.type='checkbox';cb.checked=cur.indexOf(x[0])>-1;cb.disabled=!!ro;l.append(cb,e('span',null,x[1]));cbs[x[0]]=cb;w.append(l)});return{w:w,val:function(){return Object.keys(cbs).filter(function(k){return cbs[k].checked})}}}
-// v0.72.0 Kinds of posts (board 16): read and saved on D1 via /api/n (npg, nps). The One Approver changes them; at least one kind stays on.
 var PTK=[['news','News','Short posts about news in your market: vendor announcements, incidents and new rules.'],['blog','Blog','A post that shares one of your blog articles with a short, personal intro.'],['tip','Tip','A practical tip from your experts, one idea per post.']];
 function ptCard(){var c=card(),body=e('div');c.id='se-posts';c.append(e('h2','ap-h2','Kinds of posts'),body);body.append(e('p','ap-muted','Loading…'));
  ncall({a:'npg'}).then(function(j){if(!j.ok)throw j.reason||0;var P=j.pt||{},A=P.avail||[],can=+j.can===1;body.replaceChildren();
@@ -864,6 +861,6 @@ var MC=cget('me',9e5);(MC?Promise.resolve(MC):post({a:'me',s:S,g:cget('gp',864e5
  if(!MC){delete j._st;cset('me',j)}ME=j;F=j.folders||{};BY={};DIRS={};(Array.isArray(j.dirs)?j.dirs:[]).forEach(function(d){if(d&&d.id)DIRS[d.id]=d});(j.files||[]).forEach(function(f){place(f);if(f._top)(BY[f._top]=BY[f._top]||[]).push(f)});
  b1.co.textContent=b2.co.textContent=j.me.co||'';if(j.hold){Object.keys(LINKS).forEach(function(k){LINKS[k].forEach(function(a){(a.parentNode.tagName=='LI'?a.parentNode:a).hidden=true})});if(MORE)(MORE.parentNode.tagName=='LI'?MORE.parentNode:MORE).hidden=true;route();return}if(lim()){Object.keys(LINKS).forEach(function(k){if(k!='me'&&k!='menu')LINKS[k].forEach(function(a){(a.parentNode.tagName=='LI'?a.parentNode:a).hidden=true})})}route();
  var AC=cget('apn',3e5);if(AC!=null&&!AX){APN=AC;APR=cget('apr',3e5);badges()}else if(!AX)apnLoad()
-if(!lim())tkData().then(function(){badges()}).catch(function(){});if(!IMP&&!lim())admChk();if(!lim()){rgOn();rgData(false).catch(function(){})} // v0.53.0: Regulars is always in the menu (decision 10-12)
+if(!lim())tkData().then(function(){badges()}).catch(function(){});if(!IMP&&!lim())admChk();if(!lim()){rgOn();rgData(false).catch(function(){})}
 }).catch(function(){V.replaceChildren(e('p','ap-lead','The kitchen didn’t open properly. Reload the page, or try again in a few minutes.'))});
 })();

@@ -1,6 +1,3 @@
-// v0.74.0 formats as add-ons (extras). v0.73.0 Shopping, part 1: order from the Menu (turn a dish on or off, change the box) and Your orders (/app/menu#orders).
-// Orders live in D1 via /api/n (non, nol, nox). The One Approver or the Contract Signer places an order; it waits for the Contract Signer
-// to sign (signing with a text message code comes next). Only shown when the published catalog is live (window.YDCAT); never a price per credit.
 window.YDO=function(H){var e=H.e,card=H.card,toast=H.toast,nc=H.ncall;
 function can(){return H.isOA()||H.isCS()}
 function live(){return !!(window.YDCAT&&Array.isArray(window.YDCAT.d)&&window.YDCAT.d.length)}
@@ -11,7 +8,6 @@ function link(){var a=e('a','ap-more','See your orders');a.href='/app/menu#order
 function done(box,j,what){box.replaceChildren();var p=e('p','ap-mn-have','Order '+j.order.id+' is in. '+what+' Your Contract Signer signs it before anything changes.');box.append(p,link());toast(['Order placed','Order '+j.order.id+' waits for your Contract Signer.'])}
 function note(id){var w=e('div'),l=e('label','ap-mn-lb','Anything we should know? (optional)'),t=e('textarea','ap-in ap-mn-ta');t.id=l.htmlFor=id;t.maxLength=300;t.rows=2;w.append(l,t);return{w:w,t:t}}
 function clean(s){return String(s||'').replace(/[<>{}\\]/g,'').trim().slice(0,300)}
-// Dish not on the table: add it to an order. Old formats (variants) are a choice; extras (e:1, v0.74.0) sit on top: "Just the dish" or "+ extra".
 function per(x){return x.t=='m'?' credits a month':' credits'}
 function dish(x,as,fv){if(!can()||!live()||!(x.t=='m'||x.t=='p'))return false;
  var box=e('div','ap-mn-ask');box.append(e('p','ap-mn-sk','Add to your order'));var pick=null,F=(fv||[]).filter(function(v){return v.t!='r'}),X=F.length&&F.every(function(v){return v.e});
@@ -23,20 +19,17 @@ function dish(x,as,fv){if(!can()||!live()||!(x.t=='m'||x.t=='p'))return false;
  var n=note('ap-mn-onote'),b=e('button','ap-btn ap-mn-go',H.isCS()?'Place your order':'Send to your Contract Signer');b.type='button';box.append(n.w,b);
  b.onclick=function(){b.disabled=true;q({a:'non',k:'dish_on',x:[x.s+(pick?':'+pick.k:'')],nt:clean(n.t.value)}).then(function(j){done(box,j,x.n+(pick?(X?' + ':' (')+pick.n+(X?'':')'):'')+' is on it.')}).catch(function(z){if(z=='auth')return;b.disabled=false;toast(['Not ordered',why(z)])})};
  as.append(box);return true}
-// Dish already on the table that has extras: order only an extra (xo).
 function extra(x,as,XT){if(!can()||!live()||!XT||!XT.length||!(x.t=='m'||x.t=='p'))return;var b=e('button','ap-btn','Add an extra');b.type='button';var box=e('div','ap-mn-ask');box.hidden=true;var pick=XT[0];
  var fs=e('fieldset','ap-mn-fmt');fs.append(e('legend',null,'Pick one extra'));XT.forEach(function(v,i){var l=e('label','ap-mn-fo'),r=e('input');r.type='radio';r.name='ap-mn-oxt';r.checked=i==0;r.onchange=function(){pick=v};l.append(r,e('span',null,'+ '+v.n),e('b',null,'+'+cr(v.c)+per(x)));fs.append(l)});
  var y=e('button','ap-btn',H.isCS()?'Place your order':'Send to your Contract Signer'),c=e('button','ap-mn-cx','Cancel');y.type=c.type='button';var r2=e('div','ap-mn-br');r2.append(y,c);box.append(fs,e('p','ap-mn-sn',x.t=='m'?'The extra runs every month with the dish, from the start once your Contract Signer signs. One extra per dish: switching is fine, both at once is not.':'The extra is planned with the dish once your Contract Signer signs.'),r2);
  b.onclick=function(){b.hidden=true;box.hidden=false};c.onclick=function(){box.hidden=true;b.hidden=false};
  y.onclick=function(){y.disabled=true;q({a:'non',k:'dish_on',x:[x.s+':'+pick.k],xo:1}).then(function(j){done(box,j,'+ '+pick.n+' for '+x.n+' is on it.')}).catch(function(z){if(z=='auth')return;y.disabled=false;toast(['Not ordered',why(z)])})};
  as.append(b,box)}
-// Monthly dish on the table: turn it off at the end of the sprint.
 function off(x,as){if(!can()||!live()||x.t!='m')return;var b=e('button','ap-btn ap-ghost','Turn off this dish');b.type='button';var box=e('div','ap-mn-ask');box.hidden=true;
  box.append(e('p','ap-mn-sn',x.n+' keeps running until your sprint ends. After that its credits are free for other dishes.'));var n=note('ap-mn-offnote');n.w.firstChild.textContent='What made you decide? (optional)';var r=e('div','ap-mn-br'),y=e('button','ap-btn','Turn off at the end of the sprint'),c=e('button','ap-mn-cx','Keep it');y.type=c.type='button';r.append(y,c);box.append(n.w,r);
  b.onclick=function(){b.hidden=true;box.hidden=false};c.onclick=function(){box.hidden=true;b.hidden=false};
  y.onclick=function(){y.disabled=true;q({a:'non',k:'dish_off',x:[x.s],nt:clean(n.t.value)}).then(function(j){done(box,j,x.n+' stops at the end of your sprint.')}).catch(function(z){if(z=='auth')return;y.disabled=false;toast(['Not ordered',why(z)])})};
  as.append(b,box)}
-// Box change: upgrade starts once signed, a smaller box starts with the next sprint.
 function box(act,b,cur,up){if(!can()||!live())return false;var bt=e('button','ap-btn'+(up?'':' ap-ghost'),up?'Upgrade to '+b.n:'Move down to '+b.n);bt.type='button';act.append(bt);
  bt.onclick=function(){act.replaceChildren();var t=e('p','ap-mn-sn',up?'Move from '+cur.n+' to '+b.n+'? It starts right away once your Contract Signer signs.':'Move from '+cur.n+' to '+b.n+' when your next sprint starts? Your Contract Signer signs the change.'),r=e('div','ap-mn-bxa'),y=e('button','ap-btn',H.isCS()?'Place your order':'Send to your Contract Signer'),n=e('button','ap-btn ap-ghost','Cancel');y.type=n.type='button';r.append(y,n);act.append(t,r);
   n.onclick=function(){act.replaceChildren();box(act,b,cur,up)};
