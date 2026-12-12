@@ -11,7 +11,7 @@ w.querySelector('.yc-o').textContent='We open again at 6:00'+loc+'.';d.append(w)
 setInterval(function(){if(!isClosed())location.reload()},60000)}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
 if(isClosed()){showClosed();return}
-var VER='v0.78.0',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
+var VER='v0.78.1',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
 try{S=sessionStorage.getItem(SK)||''}catch(_){}
 var IMP=null;try{IMP=JSON.parse(sessionStorage.getItem('yd-imp')||'null')}catch(_){}
 var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg'];
@@ -251,7 +251,7 @@ var RX=window.YDR?window.YDR({aplData:function(){return acall({a:'apl'})},sx:fun
 function fromMon(a,b,c){return RX?RX.fromMon(a,b,c):null}function kpiCard(a,b){return RX.kpiCard(a,b)}function funnelCard(a,b){return RX.funnelCard(a,b)}
 var RSN=0;function dcall(b,u){return post(Object.assign({s:S},b),u).then(json).then(function(j){if(j._st==401){toLogin('Your session has ended. Sign in again.');throw 'auth'}if(j.reason=='resign'&&!RSN){RSN=1;toast(['Sign in once more','This part now runs on our new platform. Sign out and sign in with a code once to use it.'])}return j})}
 function kcall(b){return dcall(b,KHOOK)}function ncall(b){return dcall(b,NHOOK)}
-function kxcall(b){if(b&&b.a=='sps'&&b.ct=='sl')return kcall({a:'ksl',c:String(b.cid||'')});if(b&&b.a=='sps'&&/^(get|dish|bx|pub|disc)$/.test(b.ct))return kcall(Object.assign({},b,{a:'ct'}));if(b&&b.a=='sps'&&/^(tg|ts|tp|tx|tv)$/.test(b.ct))return kcall(Object.assign({},b,{a:'tc'}));return acall(b)}
+function kxcall(b){if(b&&b.a=='sps'&&b.ct=='sl')return kcall({a:'ksl',c:String(b.cid||'')});if(b&&b.a=='sps'&&b.ct=='sw')return kcall({a:'ksw',c:String(b.cid||''),ref:String(b.ref||'')}).then(function(j){if(j&&j.reason=='mode')return acall(b);if(!j||j.ok===false)throw (j&&j.reason)||'error';return j});if(b&&b.a=='sps'&&/^(get|dish|bx|pub|disc)$/.test(b.ct))return kcall(Object.assign({},b,{a:'ct'}));if(b&&b.a=='sps'&&/^(tg|ts|tp|tx|tv)$/.test(b.ct))return kcall(Object.assign({},b,{a:'tc'}));return acall(b)}
 var APN=null,APR=null,OVL=null;function acall(b){if(b.a=='apd')cdel('aph');return post(Object.assign({s:S},b),AHOOK).then(json).then(function(j){if(j._st==401){toLogin('Your session has ended. Sign in again.');throw 'auth'}return j})}
 function media(id){return post({s:S,id:id},'/api/m').then(function(r){if(r.status==401){toLogin('Your session has ended. Sign in again.');throw 'auth'}var t=r.headers.get('Content-Type')||'';if(!r.ok)throw r.status;if(!/^(video|image|audio)\/|pdf/.test(t))throw 0;return r.blob()})}
 var UP=window.YDU?window.YDU({e:e,card:card,post:post,json:json,S:S,toLogin:toLogin}):null;
