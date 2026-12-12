@@ -754,8 +754,8 @@ var TMSG='';function teamCard(){var oa=/(^|,)oa(,|$)/.test(P.me.roles||''),c=car
  var fr=document.createDocumentFragment();fr.append(c,f);return fr}
 function rerender(){route()}
 function hasRole(){return !!(ME.me.roles||'')}
-function withP(title,kick,lead,build,pre){head(kick,title,lead);if(pre)pre();var hold=e('p','ap-lead','Loading…');V.append(hold);var here=location.hash;
- P=P||cget('p',18e5);if(P&&!('gr' in P))P=null;(P?Promise.resolve({ok:true,me:P.me,co:P.co,can:P.can,team:P.team,vc:P.vc,vm:P.vm,gr:P.gr}):pcall({a:'pget'})).then(function(j){if(!j.ok)throw 0;P=j;delete j._st;cset('p',j);if(location.hash!=here)return;hold.remove();build()})
+function withP(title,kick,lead,build,pre){head(kick,title,lead);if(pre)pre();var hold=e('p','ap-lead','Loading…');V.append(hold);var here=location.hash,sq=RSEQ;
+ P=P||cget('p',18e5);if(P&&!('gr' in P))P=null;(P?Promise.resolve({ok:true,me:P.me,co:P.co,can:P.can,team:P.team,vc:P.vc,vm:P.vm,gr:P.gr}):pcall({a:'pget'})).then(function(j){if(!j.ok)throw 0;P=j;delete j._st;cset('p',j);if(location.hash!=here||sq!==RSEQ||!hold.isConnected)return;hold.remove();build()})
  .catch(function(x){if(x!='auth')hold.textContent='We could not load this page. Reload the page, or try again in a few minutes.'})}
 function lim(){return /(^|,)lo(,|$)/.test(ME.me.roles||'')}
 var SEOLD={voice:'se-voice',guardrails:'se-guardrails',posts:'se-posts',newsroom:'se-news'};
@@ -854,7 +854,8 @@ function holdView(){var h=ME.hold||{},co=ME.me.co||'your company';V.replaceChild
  c.classList.add('ap-pay');var pb=e('div','ap-payb');pb.append(e('b',null,'Payment overdue'),e('span',null,'Access is paused until this is settled.'));c.append(pb,e('h2','ap-h2','How to pay'),e('p',null,'Please transfer '+(a||'the open amount')+' right away, stating '+(n?'invoice number(s) '+n:'the invoice number(s)')+', to:'));
  var dl3=e('dl','ap-defs');[['Account','YellowDolphins Agency B.V.'],['IBAN','NL96 INGB 0121 0140 37'],['BIC','INGBNL2A']].forEach(function(d){var w=e('div');w.append(e('dt',null,d[0]),e('dd',null,d[1]));dl3.append(w)});c.append(dl3);var q=e('p','ap-muted ap-payq'),m=e('a',null,'hello@yellowdolphins.io'),w=e('a',null,'WhatsApp us at +31 85 333 4347');m.href='mailto:hello@yellowdolphins.io';w.href='https://wa.me/31853334347';w.target='_blank';w.rel='noopener';q.append('Got questions? Reach out via ',m,' or ',w,'.');c.append(q);
  V.append(c);invTab(V)}
-function route(){if(ME&&ME.hold){holdView();return}var r=PAGE=='home'?'overview':PAGE;if(ME&&lim()&&r!='me'&&r!='menu'){location.replace('/app/me');return}if(!VIEWS[r]){location.replace('/app/home');return}
+var RSEQ=0;
+function route(){RSEQ++;if(ME&&ME.hold){holdView();return}var r=PAGE=='home'?'overview':PAGE;if(ME&&lim()&&r!='me'&&r!='menu'){location.replace('/app/me');return}if(!VIEWS[r]){location.replace('/app/home');return}
  var nk=/^(assets|from-you)$/.test(r)?'files':r;Object.keys(LINKS).forEach(function(k){LINKS[k].forEach(function(a){if(k==nk)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})});
  if(MORE){if(r=='me'||r=='requests'||r=='menu'||(r=='results'&&RTAB&&RTAB.dataset.rg))MORE.setAttribute('aria-current','page');else MORE.removeAttribute('aria-current')}
  if(!ME)return;if(nk=='files'){if(PSEEN==null)PSEEN=seenAt();markSeen()}badges();V.replaceChildren();VIEWS[r]();document.title=(r=='overview'?'Overview':(r=='me'?({profile:'My profile',company:'My company',team:'My team',social:'Social engagement',notifications:'Notifications',subscription:'Subscription'}[meTab()]||'My profile'):({assets:'Campaign assets','from-you':'From you'}[r]||NAV.filter(function(n){return n[0]==r})[0][1])))+' · my.YellowDolphins';window.scrollTo(0,0)}
