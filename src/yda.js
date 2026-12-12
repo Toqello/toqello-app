@@ -45,14 +45,14 @@ function special(x,oa,lo,done,nav){var bud=x.k=='budget',c=card('ap-apr');
   if(x.b){b.append(e('span','ap-tsub ap-mt','What it covers'),linkify(e('p','ap-atx'),x.b))}c.append(b);
   if(!oa){c.append(e('p','ap-muted ap-mt','The One Approver of your company approves this.'));if(nav){var A0=abar(nav,'');c.append(A0.b)}return c}
   CK=[chk('I approve this third-party budget. I understand these costs fall outside the Sprint Credits and will be invoiced separately.')]}
- else{c.append(e('p','ap-muted','We are ready to start an outreach sequence from your LinkedIn profile. Before we do, we need your consent. Tick all four boxes to give it.'));
-  CK=['I confirm the target audience for this sequence is approved by my company.','I authorize YellowDolphins Agency B.V. to execute this automated sequence via my LinkedIn profile.','I authorize the use of my profile identity as the sender for automated follow-up emails to business email addresses.','I authorize the use of Social Outreach by YellowDolphins Agency B.V. as the automation platform for this sequence, in accordance with our agreed Data Processing Agreement (DPA).'].map(chk)}
+ else{c.append(e('p','ap-muted','We are ready to start an outreach sequence from your LinkedIn profile. Before we do, we need your consent.'));
+  CK=['I let YellowDolphins run this outreach from my LinkedIn profile and send follow-up emails in my name to business email addresses. My company approved who we reach, and it all falls under our Data Processing Agreement.'].map(chk)}
  var cks=e('div','ap-cks');CK.forEach(function(k){cks.append(k.w)});c.append(cks);
  var A=abar(nav,'Note for us (optional)'),n=A.n,box=A.box,ok=e('button','ap-btn',bud?'Approve budget':'Give consent'),no=e('button','ap-btn ap-ghost','Decline');ok.type=no.type='button';A.r.append(A.add,ok,no);c.append(A.b);
  function sync(){ok.disabled=!CK.every(function(k){return k.b.checked})}CK.forEach(function(k){k.b.onchange=sync});sync();
  function go(d){var note=n.value.trim();if(/[<>{}\\]/.test(note)){box.textContent='Please leave out these characters: < > { } \\';box.className='ap-msg on';return}
   ok.disabled=no.disabled=true;box.className='ap-msg';
-  call({a:'apd',id:x.id,d:d,note:note,ck:d=='approve'?String(CK.length):''}).then(function(j){if(!j.ok)throw j.reason||0;x.s=d=='approve'?'approved':'rejected';x.n=note;x.da=new Date().toISOString();done(x)})
+  call({a:'apd',id:x.id,d:d,note:note,ck:d=='approve'?(bud?String(CK.length):'4'):''}).then(function(j){if(!j.ok)throw j.reason||0;x.s=d=='approve'?'approved':'rejected';x.n=note;x.da=new Date().toISOString();done(x)})
   .catch(function(z){if(z=='auth')return;no.disabled=false;sync();box.textContent=z=='denied'?'This was already handled. Reload the page to see the latest status.':'That didn’t work out. Try again in a minute.';box.className='ap-msg on'})}
  ok.onclick=function(){go('approve')};no.onclick=function(){go('reject')};return c}
 var CTY={NL:'Netherlands',BE:'Belgium',DE:'Germany',GB:'United Kingdom',FR:'France',LU:'Luxembourg'};
