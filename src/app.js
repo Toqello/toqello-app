@@ -11,7 +11,7 @@ w.querySelector('.yc-o').textContent='We open again at 6:00'+loc+'.';d.append(w)
 setInterval(function(){if(!isClosed())location.reload()},60000)}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
 if(isClosed()){showClosed();return}
-var VER='v0.76.0',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
+var VER='v0.76.1',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
 try{S=sessionStorage.getItem(SK)||''}catch(_){}
 var IMP=null;try{IMP=JSON.parse(sessionStorage.getItem('yd-imp')||'null')}catch(_){}
 var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg'];
@@ -627,7 +627,7 @@ function subsCard(){var m=P.me,c=card(),isOa=/(^|,)oa(,|$)/.test(m.roles||'');c.
  var sg=e('div','ap-sub');var h=e('div','ap-subh');h.append(e('h3','ap-h3','Social engagement'),stchip(m.ss));sg.append(h,e('p','ap-hint2','You share posts from your own LinkedIn profile.'));var d1=e('dl','ap-facts');
  fact(d1,'First post',fdate(m.sf)||'Not yet');fact(d1,'Posts in the last 30 days',m.sp===''?'0':String(Math.round(+m.sp||0)));
  if(m.sm)fact(d1,'Latest milestone',m.sm+(m.smu?' · '+fdate(m.smu):''));
- fact(d1,'Reminder',m.sn?('On'+(m.snd?' · '+fdate(m.snd):'')):'Off');fact(d1,'Team alert',m.sta?('On'+(m.stad?' · '+fdate(m.stad):'')):'Off');sg.append(d1);
+ sg.append(d1);
  var so=e('div','ap-sub');var h2=e('div','ap-subh');h2.append(e('h3','ap-h3','Social outreach'),stchip(m.os));so.append(h2,e('p','ap-hint2','We reach out to your network on your behalf.'));var d2=e('dl','ap-facts');
  fact(d2,'Sales Navigator',m.nav?'Yes':'No');so.append(d2);if(inProg(m.os)){var hp=e('a','ap-btn ap-sm ap-ghost','Open the platform');hp.href='https://app.heyreach.io/account/login';hp.target='_blank';hp.rel='noopener';hp.style.marginTop='12px';so.append(hp)}
  var w=e('div','ap-subs');w.append(sg,so);c.append(w);return c}
