@@ -1,6 +1,6 @@
 // v0.73.1 I'm interested goes to /api/n nri (D1 counter, request task in our Brevo), no longer through Make. v0.73.0 Shopping part 1 (ydo.js): with a live catalog, The One Approver and the Contract Signer order dishes on or off and box changes; Your orders at #orders. v0.68.0 Your box in the Menu: compare boxes with credits, bonus, amounts and discount; The One Approver can upgrade or move one box down (sends a request with bx and bd; the server makes a deal in stage 3). v0.67.3 Website Refresh and Website Maintenance merged into Website (Maintenance 5 a month, Refresh custom with its own SoW). v0.67.0 Social Presence and Social Amplify merged into Social Engagement (formats Presence 3 and Amplify 7 a month). v0.65.0 Formats per dish (Customer Case: article or video). v0.59.0 Menu: the Service Catalog (Appendix D, version 2026.12) for every user, with search, filters and a page per dish; The One Approver adds a dish to the approved sprint plan.
 // Dishes on your table are tagged on their tiles (from myyld_services on the company, sub.sv). "I'm interested" sends a request (rqn, type Change my box).
-// Engine Setup is left out on purpose (decision Ernst 10-12). Keep the four blocks in sync with Appendix D.
+// Engine Setup is left out on purpose. Keep the four blocks in sync with Appendix D.
 window.YDM=function(H){var e=H.e,card=H.card,head=H.head,V=H.V,toast=H.toast,ic=H.ic;
 var G=[['Foundation & strategy','#1D335B','M12 3 3 8l9 5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5'],['Visibility & reach','#009FE3','M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12'],['Lead generation & conversion','#F19034','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01'],['Proof & live contact','#FEC800','M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'],['Retention & loyalty','#1E8A4C','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z']];
 // [name, group, type (a always on, m module, p project, r custom, scoped in a SoW), credits, keys in myyld_services, short, pitch, included, you provide, not included, conditions]
@@ -48,7 +48,7 @@ function tile(x,q){var a=e('a','ap-mn-tile'+(onTable(x)?' ap-mn-on':''));a.href=
  if(onTable(x))a.append(e('span','ap-mn-tag',x.t=='a'?'In every box':'On your table'));return a}
 function list(){var q=ST.q.trim().toLowerCase(),L=D.filter(function(x){return(ST.g<0||x.g==ST.g)&&(ST.ty=='all'||(ST.ty=='m'?(x.t=='m'||x.t=='a'):(x.t=='p'||x.t=='r')))&&(!q||hay(x).indexOf(q)>-1)});return{q:q,L:L}}
 var BOX=null,CNT=null,BXL=null,CURB=null,BXOPEN=false;
-// v0.68.0 Marketing in a Box in the Menu: your box, compare boxes, upgrade or one step down (a deal for us in stage 3, decision Ernst 11-12)
+// v0.68.0 Marketing in a Box in the Menu: your box, compare boxes, upgrade or one step down (a deal for us in stage 3)
 function bxList(){var c=window.YDCAT,L=c&&Array.isArray(c.bx)?c.bx:[];return L.filter(function(b){return b&&/^[a-z]{2,20}$/.test(String(b.k||''))&&b.n}).map(function(b){return{k:String(b.k),n:String(b.n),c:+b.c||0,b:+b.b||0,a:+b.a||0,x:+b.x||0,cu:+b.cu?1:0}})}
 function eur(n){return '€ '+Math.round(n).toLocaleString('nl-NL')}
 function bxIdx(L,nm){nm=String(nm||'').toLowerCase().trim();for(var i=0;i<L.length;i++)if(L[i].k==nm||L[i].n.toLowerCase()==nm)return i;return -1}
