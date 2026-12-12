@@ -40,5 +40,5 @@ var pw=e('p','lg-pw');pw.append(document.createTextNode('my.YellowDolphins by Ye
 }
 draw(D);
 // Terms & Conditions: show the latest published version from the API when it answers; the static copy stays as fallback (also during the night).
-if(D&&D.kind==='tc'){try{fetch('/api/tc',{method:'GET',credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok&&typeof j.t=='string'&&j.kind==='tc'&&+j.v>=+(D.v||0)){draw(j)}}).catch(function(){})}catch(_){}}
+if(D&&D.kind==='tc'){try{fetch('/api/tc',{method:'GET',credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok&&typeof j.t=='string'&&j.kind==='tc'&&+j.v>=+(D.v||0)){j.title=D.title||'Terms & Conditions';draw(j)}}).catch(function(){})}catch(_){}}
 })();
