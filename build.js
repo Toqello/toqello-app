@@ -6,7 +6,7 @@ const css=fs.readFileSync(P+'style.html','utf8').replace(/<style>([\s\S]*?)<\/st
 const meta=fs.readFileSync(P+'meta.html','utf8').trim();
 const mo={compress:{passes:2},mangle:true,format:{ascii_only:true}};
 (async()=>{fs.mkdirSync(__dirname+'/dist',{recursive:true});fs.mkdirSync(__dirname+'/out2',{recursive:true});
- let js='';for(const f of ['yds.js','ydr.js','yda.js','ydu.js','ydc.js','ydm.js','ydkc.js','ydk.js'])js+=(await minify(fs.readFileSync(P+f,'utf8'),mo)).code;
+ let js='';for(const f of ['yds.js','ydr.js','yda.js','ydu.js','ydc.js','ydo.js','ydm.js','ydkc.js','ydk.js'])js+=(await minify(fs.readFileSync(P+f,'utf8'),mo)).code;
  js+=(await minify(app,mo)).code;
  const cssTxt=css.replace(/^<style>|<\/style>$/g,'');
  js='(function(){var o=document.getElementById("yd-oops");if(o)o.remove();if(document.getElementById("ap-css"))return;var s=document.createElement("style");s.id="ap-css";s.textContent='+JSON.stringify(cssTxt)+';document.head.appendChild(s)})();'+js;js='/*! my.YellowDolphins '+VER+' */'+js;
