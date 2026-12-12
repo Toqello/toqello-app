@@ -48,7 +48,7 @@ function render(P,o){css();o=o||{};var M=months(P),L=P.lines,w=e('div','sp-view'
  return w}
 function client(V,opt){css();var box=e('div');V.append(box);box.append(e('p','ap-muted','Loading…'));
  var NOWP=H.now?H.now().catch(function(){return {}}):Promise.resolve({});
- Promise.all([H.apl(),NOWP]).then(function(R){var j=R[0],NOW=R[1]||{};if(!j||!j.ok)throw 0;var L=(Array.isArray(j.items)?j.items:[]).filter(function(x){return x&&x.k=='sprint'&&x.id&&x.s!='draft'}).sort(function(a,b){return String(b.id).localeCompare(String(a.id))});
+ Promise.all([(H.spl||H.apl)(),NOWP]).then(function(R){var j=R[0],NOW=R[1]||{};if(!j||!j.ok)throw 0;var L=(Array.isArray(j.items)?j.items:[]).filter(function(x){return x&&x.k=='sprint'&&x.id&&x.s!='draft'}).sort(function(a,b){return String(b.id).localeCompare(String(a.id))});
   box.replaceChildren();if(!L.length){var c=card();c.append(e('h2','ap-h2','Sprint plan'),e('p','ap-empty','Your sprint plan shows up here as soon as we’ve cooked it up. You’ll get a heads-up when it’s ready for your OK.'));box.append(c);return}
   function lbl2(y){var q=parse(y.s=='approved'&&y.aj?y.aj:y.b)||{};return 'Sprint '+(+String(q.sp||'').slice(4)||'')+' · '+period(q)+(y.s=='open'?' · waiting for your OK':y.s=='rejected'?' · sent back':'')}
   function act(){var t=new Date().toISOString().slice(0,10),o=L.filter(function(y){return y.s=='open'})[0];if(o)return o;var a=L.filter(function(y){var q=parse(y.s=='approved'&&y.aj?y.aj:y.b);if(!q||!q.start)return false;var st=String(q.start).slice(0,10),en=new Date(st);en.setMonth(en.getMonth()+3);return st<=t&&t<en.toISOString().slice(0,10)})[0];return a||L[0]}
