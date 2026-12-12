@@ -220,7 +220,7 @@ function vApprove(){icss();var h1=e('h1','ap-h1','Ready for your OK'),ld=e('p','
    pane.append(it);ibx.append(aq,pane);box.append(ibx);var hh2=hist();if(hh2)box.append(hh2);
    draw.prev=function(){if(AIX>0){AIX--;AMSG='';draw()}};draw.next=function(){if(AIX<Q.length-1){AIX++;AMSG='';draw()}}}
   if(!AKEY){AKEY=1;document.addEventListener('keydown',function(ev){if(!box.isConnected||ev.altKey||ev.ctrlKey||ev.metaKey)return;var t=ev.target&&ev.target.tagName;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t||''))return;if(ev.key=='ArrowRight'&&draw.next){draw.next()}else if(ev.key=='ArrowLeft'&&draw.prev){draw.prev()}})}
-  draw();var KQ=(Array.isArray(j.items)?j.items:[]).filter(function(x){return x&&x.id&&x.s=='pre'});V.querySelectorAll('.ap-kitchen').forEach(function(o){o.remove()});if(KQ.length&&!j.lo&&box.isConnected){var kc=kitchenCard(KQ);kc.classList.add('ap-sy');V.insertBefore(kc,box.nextSibling)}
+  draw();var KQ=(Array.isArray(j.items)?j.items:[]).filter(function(x){return x&&x.id&&x.s=='pre'});if(box.isConnected)V.querySelectorAll('.ap-kitchen').forEach(function(o){o.remove()});if(KQ.length&&!j.lo&&box.isConnected){var kc=kitchenCard(KQ);kc.classList.add('ap-sy');V.insertBefore(kc,box.nextSibling)}
   V.dispatchEvent(new CustomEvent('ap-apl',{detail:{n:open(L).length,t:-1}}));
   var lc=libCard(j);if(lc){lc.classList.add('ap-sy');V.append(lc)}}).catch(function(z){if(z!='auth')box.replaceChildren(e('p','ap-muted','We couldn’t fetch your approvals just now. Reload the page, or try again in a few minutes.'))})}
 return{vApprove:vApprove,vKitchen:vKitchen,count:count}};
