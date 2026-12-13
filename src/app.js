@@ -11,7 +11,7 @@ w.querySelector('.yc-o').textContent='We open again at 6:00'+loc+'.';d.append(w)
 setInterval(function(){if(!isClosed())location.reload()},60000)}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
 if(isClosed()){showClosed();return}
-var VER='v0.78.2',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
+var VER='v0.78.3',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
 try{S=sessionStorage.getItem(SK)||''}catch(_){}
 var IMP=null;try{IMP=JSON.parse(sessionStorage.getItem('yd-imp')||'null')}catch(_){}
 var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg'];
@@ -85,7 +85,7 @@ function toast(m){tcss();var o=document.getElementById('ap-toast');if(o)o.remove
 function dl(f,btn){var t=btn.textContent;btn.disabled=true;btn.textContent='Preparing…';
  post({a:'dl',s:S,f:f.id}).then(function(r){if(r.status==401){toLogin('Your session has ended. Sign in again.');return}if(!r.ok)throw r.status;
   return r.blob().then(function(b){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=/\.[a-z0-9]{2,4}$/i.test(f.name)?f.name:f.name+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},10000)})})
- .catch(function(z){if(z==403&&UP)return UP.confirm().then(function(){btn.disabled=false;btn.textContent=t;dl(f,btn);throw 'x'});throw z}).catch(function(z){if(z!='x'&&z!='cancel')toast(ferr(z))}).then(function(){btn.disabled=false;btn.textContent=t})}
+ .catch(function(z){if(z==403){toast(['Private file','Contracts and sprint plans stay private while you look along with View as.']);throw 'x'}throw z}).catch(function(z){if(z!='x'&&z!='cancel')toast(ferr(z))}).then(function(){btn.disabled=false;btn.textContent=t})}
 function btn(label,f,ghost){var b=e('button','ap-btn ap-sm'+(ghost?' ap-ghost':''),label);b.type='button';b.onclick=function(){dl(f,b)};return b}
 function row(title,sub,acts){var r=e('div','ap-file'),n=e('div','ap-fn'),a=e('div','ap-acts');n.append(e('b',null,title));if(sub)n.append(e('span',null,sub));acts.forEach(function(x){a.append(x)});r.append(n,a);return r}
 function card(cls){return e('section','ap-card'+(cls?' '+cls:''))}
@@ -163,7 +163,7 @@ function invTab(box){fcss();var c=card(),cy=new Date().getFullYear();if(!INV.y)I
   l.forEach(function(x){var r=e('tr'),st=e('td');st.append(e('span','ap-st '+(x.st||''),LBL[x.st]||'Open'));var dt=new Date(x.d+'T12:00:00');r.append(e('td','ap-inr',x.n),e('td',null,isNaN(dt)?x.d:MON[dt.getMonth()]+' '+dt.getDate()),e('td','ap-num',eur(x.amt)),st);tb.append(r)});
   t.append(th,tb);w.append(t);out.append(w)}
  function load(){var y=INV.y;if(!INV[y])INV[y]=invGet(y);if(INV[y]){render(INV[y]);return}out.replaceChildren(e('p','ap-muted','Loading invoices…'));
-  post({a:'inv',s:S,y:y}).then(json).then(function(j){if(INV.y!=y)return;if(j._st==401||j.reason=='auth'){toLogin('Your session has ended. Sign in again.');return}if(j.reason=='stepup'&&UP){var x=e('div','ap-li'),k=e('button','ap-btn ap-sm',"Confirm it's you");k.type='button';k.onclick=function(){UP.confirm().then(load).catch(function(){})};x.append(e('p','ap-muted','Invoices get an extra lock. Confirm with a code from your email, once per sign-in.'),k);k.style.marginTop='10px';out.replaceChildren(x);return}if(!j.ok)throw 0;INV[y]=j.inv||[];invSet(y,INV[y]);render(INV[y])}).catch(function(){if(INV.y==y)out.replaceChildren(e('p','ap-empty','We couldn’t fetch your invoices just now. Try again in a few minutes.'))})}
+  post({a:'inv',s:S,y:y}).then(json).then(function(j){if(INV.y!=y)return;if(j._st==401||j.reason=='auth'){toLogin('Your session has ended. Sign in again.');return}if(j.reason=='stepup'){out.replaceChildren(e('p','ap-empty','Invoices stay private while you look along with View as.'));return}if(!j.ok)throw 0;INV[y]=j.inv||[];invSet(y,INV[y]);render(INV[y])}).catch(function(){if(INV.y==y)out.replaceChildren(e('p','ap-empty','We couldn’t fetch your invoices just now. Try again in a few minutes.'))})}
  sel.onchange=function(){INV.y=sel.value;load()};load()}
 function sprint(){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ME.me.renew||'');if(!m)return null;
  var end=new Date(+m[1],+m[2]-1,+m[3]),now=new Date();now.setHours(0,0,0,0);
