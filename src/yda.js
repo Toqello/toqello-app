@@ -191,7 +191,7 @@ function vKitchen(){icss();tasteCss();kitCss();var KX=H.kx,sec=(location.hash||'
   var tiles=e('div','kt-tiles'),tw=e('div'),tb=card('ap-kitc');box.replaceChildren(tiles,tw,tb);
   function tile(n,l,hot){var t=e('div','kt-tile'+(hot&&n?' hot':''));t.append(e('b',null,String(n)),e('span',null,l));return t}
   function drawTiles(){var tot=K.reduce(function(a,k){return a+(+k.o||0)},0),late=K.filter(function(k){return k.w>2&&+k.o}).length;tiles.replaceChildren(tile(TS.length,TS.length==1?'post to taste':'posts to taste',true),tile(late,late==1?'client waiting over 2 working days':'clients waiting over 2 working days',true),tile(tot,'items waiting for a client OK'),tile(K.filter(function(k){return +k.o}).length,'clients with open items'))}
-  var ND=KX&&KX.needs?KX.needs(j,function(){V.replaceChildren();vKitchen()}):null;if(ND)box.insertBefore(ND.card,tw);
+  var ND=KX&&KX.needs?KX.needs(j,function(){V.replaceChildren();vKitchen()}):null;if(ND)box.insertBefore(ND.card,tw);if(KX&&KX.pipe)box.insertBefore(KX.pipe(),tw);
   var rd=function(){TS=TS.filter(function(x){return !x.done});tw.replaceChildren(tasteCard(TS,rd));drawTiles();if(ND)ND.tiles.forEach(function(x){tiles.append(tile(x[0],x[1],x[2]))})};rd();
   tb.append(e('h2','ap-h2','Clients'),e('p','ap-muted','Open items that wait for the client’s OK, oldest first. Consents are left out.'));
   if(!K.length){tb.append(e('p','ap-muted','Nothing waits at any client right now.'));return}
