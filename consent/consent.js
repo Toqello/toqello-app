@@ -54,7 +54,7 @@ var TERMS={
 function post(b){b.t=T;return fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}
 function pj(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}j._st=r.status;return j})}
 function shell(){var c=e('div','cn-card');W.replaceChildren(c);return c}
-function pw(c){var p=e('p','cn-pw'),i=e('img'),a=e('a',null,'YellowDolphins Agency B.V.');i.src=LOGO;i.alt='';i.width=32;i.height=32;a.href='https://www.yellowdolphins.io';a.target='_blank';a.rel='noopener';p.append(i,document.createTextNode(tx().pw+' '),a);c.append(p)}
+function pw(c){var p=e('p','cn-pw'),i=e('img'),a=e('a',null,'Cooked up by YellowDolphins, the B2B marketing kitchen.');i.src=LOGO;i.alt='';i.width=32;i.height=32;a.href='https://yellowdolphins.io/?utm_source=myyld&utm_medium=web&utm_campaign=myyld_consent_page&utm_content=footer_credit';a.target='_blank';a.rel='noopener';p.append(i,a);c.append(p)}
 function msg(ic,cls,h,p){var c=shell(),d=e('div','cn-done');d.append(e('div','cn-ic '+cls,ic),e('h1','cn-h1',h),e('p','cn-p',p));c.append(d);pw(c);document.title=tx().t}
 function nlang(){var n=(navigator.language||'').toLowerCase();return n.indexOf('nl')==0?'nl':'en'}
 function when(s){var d=new Date(s);if(!s||isNaN(d))return'';try{return d.toLocaleString(L=='nl'?'nl-NL':'en-US',{timeZone:'Europe/Amsterdam',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(_){return d.toLocaleString()}}
