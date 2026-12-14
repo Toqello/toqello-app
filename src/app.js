@@ -11,7 +11,7 @@ w.querySelector('.yc-o').textContent='We open again at 6:00'+loc+'.';d.append(w)
 setInterval(function(){if(!isClosed())location.reload()},60000)}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
 
-var VER='v0.84.33',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
+var VER='v0.84.34',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
 try{S=sessionStorage.getItem(SK)||''}catch(_){}
 var IMP=null;try{IMP=JSON.parse(sessionStorage.getItem('yd-imp')||'null')}catch(_){}
 var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg'];
@@ -431,7 +431,7 @@ function cnNew(done){var ro=false,P=pop('Request consent',true),f=e('form');f.no
  f.append(w1,g,uw,wd,pw,nt,al,ft);
  if(ro){[em,ma,ds,sb].forEach(function(z){z.disabled=true});f.prepend(e('p','ap-hint2','You are viewing as '+IMP.n+'. Changes are off.'))}
  var FOUND='',LK=0;function look(){var v=em.value.trim().toLowerCase();if(!/^[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/.test(v)){fd.hidden=true;FOUND='';return}if(v==FOUND)return;var n=++LK;fd.hidden=false;fd.className='ap-found';fd.textContent='Looking this person up\u2026';
-  post({a:'cnf',s:S,e:v},CNHOOK).then(json).then(function(j){if(n!=LK)return;if(j._st==401){toLogin('Your session has ended. Sign in again.');return}if(j.ok&&j.f){FOUND=v;fd.className='ap-found ok';fd.textContent='Found in your Marketing CRM. We email them in '+(j.l=='nl'?'Dutch':'English')+', their contact language.'}else{FOUND='';fd.className='ap-found no';fd.textContent='Not in your Marketing CRM yet. Add this person there first, then try again.'}}).catch(function(){if(n==LK){fd.className='ap-found no';fd.textContent='We could not check this address right now.'}})}
+  post({a:'cnf',s:S,e:v},CNHOOK).then(json).then(function(j){if(n!=LK)return;if(j._st==401){toLogin('Your session has ended. Sign in again.');return}if(j.ok&&j.f){FOUND=v;fd.className='ap-found ok';fd.textContent='Found in your Marketing CRM. The email goes out in '+(j.l=='nl'?'Dutch':'English')+', this contact\u2019s language.'}else{FOUND='';fd.className='ap-found no';fd.textContent='Not in your Marketing CRM yet. Add this person there first, then try again.'}}).catch(function(){if(n==LK){fd.className='ap-found no';fd.textContent='We could not check this address right now.'}})}
  em.onblur=look;em.onkeydown=function(ev){if(ev.key=='Enter'){ev.preventDefault();look()}};
  f.addEventListener('input',function(){say('');P.dirty=true});
  f.onsubmit=function(ev){ev.preventDefault();if(ro)return;var v=em.value.trim().toLowerCase(),u=['c','w','s'].filter(function(k){return U[k].checked}).join(''),d=ds.value.replace(/[\u0000-\u001F]/g,' ').trim();
