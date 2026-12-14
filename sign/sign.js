@@ -116,7 +116,7 @@ function page(j){document.title='Sign your '+(WHAT[j.kind]||'agreement')+' · my
  dlb.onclick=function(){dlb.remove();var lt=e('label','sg-small','Want to tell us why? (optional)'),tr=e('textarea');tr.id='sg-why';lt.htmlFor='sg-why';tr.maxLength=500;var r2=e('div','sg-row'),go=e('button','sg-btn sg-alt','Decline');go.type='button';r2.append(go);dec.append(lt,tr,r2);tr.focus();
   go.onclick=function(){go.disabled=true;post({a:'sgd',r:tr.value.replace(/[<>{}\\"]/g,'').slice(0,500)}).then(function(r){if(r.ok){done({st:'declined',at:new Date().toISOString()});return}go.disabled=false;fail(r)}).catch(function(){go.disabled=false;say('Saving failed. Try again in a moment.')})}};
 }
-if(isClosed()){fail({_st:503,reason:'closed'});return}
+
 if(!/^[a-f0-9]{64}$/.test(T)){fail({_st:400,reason:'bad'});return}
 W.append(e('p','sg-small','Loading\u2026'));
 post({a:'sgg'}).then(function(j){if(j.ok)page(j);else fail(j)}).catch(function(){fail({})});
