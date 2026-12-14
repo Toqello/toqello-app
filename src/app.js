@@ -11,7 +11,7 @@ w.querySelector('.yc-o').textContent='We open again at 6:00'+loc+'.';d.append(w)
 setInterval(function(){if(!isClosed())location.reload()},60000)}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
 
-var VER='v0.84.25',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
+var VER='v0.84.26',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg',S='';
 try{S=sessionStorage.getItem(SK)||''}catch(_){}
 var IMP=null;try{IMP=JSON.parse(sessionStorage.getItem('yd-imp')||'null')}catch(_){}
 var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg'];
@@ -412,7 +412,7 @@ function rqNew(done){var ro=!!IMP,P=pop('New request'),f=e('form','ap-rqf');f.no
  ti.focus()}
 function rqMeet(){var P=pop('Book time with Ernst',true),fr=e('iframe','ap-mfr');P.body.append(fr);
  P.box.classList.add('ap-meet');fr.src='https://meet.brevo.com/ernst-veen/borderless';fr.title='Book a meeting with Ernst';fr.setAttribute('frameborder','0')}
-function cnNew(done){var ro=!!IMP,P=pop('Request consent',true),f=e('form');f.noValidate=true;P.body.append(f);
+function cnNew(done){var ro=false,P=pop('Request consent',true),f=e('form');f.noValidate=true;P.body.append(f);
  function fld(lab,el,hint){var w=e('div','ap-fld'),id='cn'+Math.random().toString(36).slice(2,8),l=e('label','ap-l',lab);l.htmlFor=el.id=id;w.append(l,el);if(hint)w.append(e('p','ap-hint2',hint));return w}
  var em=e('input','ap-in');em.type='email';em.maxLength=120;em.placeholder='name@company.com';em.autocomplete='off';var fd=e('div','ap-found');fd.hidden=true;var w1=fld('Who is in the photo or video?',em);w1.append(fd);
  var ma=e('select','ap-in');[['','Choose'],['1','Short Video'],['2','Customer Case'],['3','Photography']].forEach(function(o){var x=e('option',null,o[1]);x.value=o[0];ma.append(x)});
@@ -447,7 +447,7 @@ function cnTrail(x){var ul=e('ul','ap-tl');function li(c,t,w){var l=e('li',c);l.
 function cnView(x,done){var P=pop('Consent request',true),dl=e('dl','ap-kv');function kv(k,v){if(!v)return;dl.append(e('dt',null,k),e('dd',null,v))}
  var hd=e('div','ap-row');hd.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap';hd.append(e('b',null,x.n||x.e),cnChip(x.st));P.body.append(hd);
  kv('Email',x.e);kv('Material',x.m);kv('Where',x.u);kv('Language',x.l=='nl'?'Nederlands':'English');kv('Description',x.d);kv('Files',x.fc?String(x.fc):'');kv('Text version',x.tv);P.body.append(dl,cnTrail(x));
- if(/^(open|sent|opened|rejected)$/.test(x.st)&&!IMP){var al=e('div','ap-al');al.setAttribute('role','alert');var cb=e('button','ap-btn ap-ghost','Cancel request'),ft=e('div','ap-tmf');ft.append(cb);P.body.append(al,ft);
+ if(/^(open|sent|opened|rejected)$/.test(x.st)){var al=e('div','ap-al');al.setAttribute('role','alert');var cb=e('button','ap-btn ap-ghost','Cancel request'),ft=e('div','ap-tmf');ft.append(cb);P.body.append(al,ft);
   cb.onclick=function(){if(cb.dataset.k!='1'){cb.dataset.k='1';cb.textContent='Yes, cancel this request';return}cb.disabled=true;
    post({a:'cnx',s:S,i:x.i},CNHOOK).then(json).then(function(j){if(j._st==401){toLogin('Your session has ended. Sign in again.');return}if(!j.ok)throw j.reason||j._st;cdel('cn');P.close();toast(['Request cancelled','The link in the email no longer works.']);done&&done()}).catch(function(){al.textContent='Cancelling didn’t work. Try again in a minute.';al.classList.add('on');cb.disabled=false})}}}
 function vRequests(){if(location.hash=='#orders'&&OX&&OX.can()){OX.view(V,head);setTimeout(function(){document.title='Your orders · Requests · my.YellowDolphins'},0);return}cnCss();head('Requests','Requests','Ask us for something, ask people in your photos and videos for consent, or book time with us.');var ro=!!IMP,cn=canCn();
