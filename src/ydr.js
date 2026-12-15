@@ -531,11 +531,11 @@ function chCard(j,box,soc,src,ms,go){var K=[];if(soc)K.push(['social','Social'])
 var CHS='social';
 function vResults(){head('Results','Your results','What we measure for you, updated every night.');
  var bar=e('div','ap-tabbar'),box=e('div');bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Results');V.append(bar,box);box.append(e('p','ap-muted','Loading your results…'));
- ovData().then(function(j){
-  if(!j.pub){var n=card();n.append(e('h2','ap-h2','Your results'),e('p','ap-muted','Your results land here as soon as we serve them up.'));box.replaceChildren(n);return}
+ Promise.all([ovData(),H.ckPeek?H.ckPeek().catch(function(){return{on:0}}):Promise.resolve({on:0})]).then(function(A0){var j=A0[0],ck=A0[1]||{};
+  if(!j.pub&&!ck.on){var n=card();n.append(e('h2','ap-h2','Your results'),e('p','ap-muted','Your results land here as soon as we serve them up.'));box.replaceChildren(n);return}
   setOv(j);var sb=fromMon(j.mon,j.pi,j.sb),ms=months(j),src=j.src||{},soc=!!(src.pb||src.hr||j.hrc||j.hr);
-  var T=[['brief','Briefing'],['funnel','Funnel']];if(j.sa&&typeof j.sa=='object'&&Array.isArray(j.sa.m))T.push(['act','Activities']);if(soc||j.sig||SE||ML)T.push(['ch','Channels']);if(j.ev&&typeof j.ev=='object'&&arr(j.ev.ev).length)T.push(['ev','Events']);if(npsTile()||onbHas()||csHas())T.push(['nps','Regulars']);if(histData||(canCn&&canCn()))T.push(['appr','History']);
-  var h0=(location.hash||'').slice(1);if(h0=='use'){location.replace('/app/me#subscription');return}if(/^(social|sig|signals|search|mail|mailing|ga|analytics)$/.test(h0)){CHS=h0=='signals'?'sig':h0=='mailing'?'mail':h0=='analytics'?'ga':h0;h0='ch'}if(h0=='month'||h0=='week'||h0=='pipe')h0='funnel';if(h0=='sales'||h0=='activities')h0='act';if(h0=='def')h0='funnel';if(h0=='events')h0='ev';if(h0&&T.some(function(t){return t[0]==h0}))RTAB=h0;if(!T.some(function(t){return t[0]==RTAB}))RTAB='brief';
+  var T=[['brief','Briefing'],['funnel','Funnel']];if(j.sa&&typeof j.sa=='object'&&Array.isArray(j.sa.m))T.push(['act','Activities']);if(soc||j.sig||SE||ML)T.push(['ch','Channels']);if(j.ev&&typeof j.ev=='object'&&arr(j.ev.ev).length)T.push(['ev','Events']);if(npsTile()||onbHas()||csHas())T.push(['nps','Regulars']);if(ck.on&&H.ckRes)T.push(['kitchen','Content Kitchen']);if(histData||(canCn&&canCn()))T.push(['appr','History']);if(!j.pub)T=T.filter(function(t){return t[0]=='kitchen'});
+  var h0=(location.hash||'').slice(1);if(h0=='use'){location.replace('/app/me#subscription');return}if(/^(social|sig|signals|search|mail|mailing|ga|analytics)$/.test(h0)){CHS=h0=='signals'?'sig':h0=='mailing'?'mail':h0=='analytics'?'ga':h0;h0='ch'}if(h0=='month'||h0=='week'||h0=='pipe')h0='funnel';if(h0=='sales'||h0=='activities')h0='act';if(h0=='def')h0='funnel';if(h0=='events')h0='ev';if(h0=='content-kitchen')h0='kitchen';if(h0&&T.some(function(t){return t[0]==h0}))RTAB=h0;if(!T.some(function(t){return t[0]==RTAB}))RTAB='brief';
   function go(t,m){RTAB=t;FSTART=m==null?null:m;try{history.replaceState(null,'','#'+t)}catch(_){}draw();window.scrollTo(0,0)}
   function draw(){bar.replaceChildren();T.forEach(function(t){var b=tIco(e('button','ap-tb'+(RTAB==t[0]?' on':''),t[1]),t[0]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',RTAB==t[0]?'true':'false');b.onclick=function(){go(t[0])};bar.append(b)});
    box.replaceChildren();
@@ -546,6 +546,7 @@ function vResults(){head('Results','Your results','What we measure for you, upda
    else if(RTAB=='act'){var sac=salesCard(j.sa);if(sac)box.append(sac)}
    else if(RTAB=='nps')regCards(box);
    else if(RTAB=='appr')apprCard(box);
+   else if(RTAB=='kitchen')H.ckRes(box);
    var dx=defCard(soc,RTAB=='ch'?CHS:RTAB);if(dx){var lc=box.lastElementChild;if(lc&&lc.classList.contains('ap-card'))lc.append(dx);else{var n2=card();n2.append(dx);box.append(n2)}}FSTART=null}
   draw()}).catch(function(x){if(x!='auth')box.replaceChildren(e('p','ap-muted','We couldn’t fetch your results just now. Reload the page, or try again in a few minutes.'))})}
 return{useCard:useCard,fromMon:fromMon,kpiCard:kpiCard,funnelCard:funnelCard,vResults:vResults,setOv:setOv,saName:saName,saIco:saIco,saWhen:saWhen}};
