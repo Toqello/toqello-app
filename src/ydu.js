@@ -15,7 +15,7 @@ function confirm(){css();return new Promise(function(ok,no){
   var i=e('input','ap-uin');i.inputMode='numeric';i.autocomplete='one-time-code';i.maxLength=6;i.setAttribute('aria-label','Six-digit code');
   var m=e('p','ap-umsg',msg),r=e('div','ap-urow'),b=btn('Confirm'),n=btn('Send a new code','ap-uk');r.append(b,n,cancel());bx.append(i,m,r);i.focus();
   n.onclick=function(){n.disabled=true;send(m,function(){});setTimeout(function(){n.disabled=false},20000)};
-  function go(){var v=i.value.replace(/\D/g,'');if(v.length!=6){m.textContent='Enter the six digits from the email.';i.focus();return}
+  function go(){var v=i.value.replace(/\D/g,'');if(v.length!=6){YDH.fe(i,'Enter the six digits from the email.');return}
    b.disabled=true;b.textContent='Checking…';call({a:'upv',code:v}).then(function(j){b.disabled=false;b.textContent='Confirm';
     if(j.ok){close(1);return}i.value='';
     m.textContent=j.reason=='wrong'?'That code is not correct. Try again.':j.reason=='locked'?'Too many wrong codes. Send a new code.':'This code is no longer valid. Send a new one.';i.focus()})

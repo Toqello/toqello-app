@@ -35,7 +35,12 @@ var IC={search:'M8 21a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM31 31L42 42M21 14Q21 2
 var IC24={company:'M4 21V6l8-3 8 3v15M3 21h18M9 21v-4h6v4M8.5 9h1M14.5 9h1M8.5 13h1M14.5 13h1',sa_lunch:'M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-3.5 2.5-3.5 6.5V13H17'};
 function ic(k){var s=document.createElementNS(NS,'svg'),o=IC24[k]||'';s.setAttribute('viewBox',o?'0 0 24 24':'0 0 48 48');s.setAttribute('width','20');s.setAttribute('height','20');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',o||IC[k]||'');p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width',o?'2':'4');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.append(p);return s}
 var R=document.getElementById('yd-app');if(!R){R=e('div');R.id='yd-app';document.body.insertBefore(R,document.body.firstChild)}
-function post(b,u){if(IMP&&b&&/^(chs|chr|pme|pco|pcs|ptm|apd|lit|upi|upd|up|upv|outall|td|tu|tn|rqn|evd|evc|evr|evx|sps|nsg|nps|non|nnw|ngw|nvc|nvm|tkn|tkt|tke|tkc|tka|tkx|seh|sep)$/.test(b.a)){toast(['View only','You are viewing as '+IMP.n+'. Changes are off.']);return Promise.resolve(new Response('{"ok":false,"reason":"view"}',{status:403,headers:{'Content-Type':'application/json'}}))}return fetch(u||HOOK,{method:'POST',keepalive:!!(b&&b.a=='out'),headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(cl503)}
+function post(b,u){if(IMP&&b&&/^(chs|chr|pme|pco|pcs|ptm|apd|lit|upi|upd|up|upv|outall|td|tu|tn|rqn|evd|evc|evr|evx|sps|nsg|nps|non|nnw|ngw|nvc|nvm|tkn|tkt|tke|tkc|tka|tkx|seh|sep)$/.test(b.a)){toast(['View only','You are viewing as '+IMP.n+'. Changes are off.']);return Promise.resolve(new Response('{"ok":false,"reason":"view"}',{status:403,headers:{'Content-Type':'application/json'}}))}return busyFor(fetch(u||HOOK,{method:'POST',keepalive:!!(b&&b.a=='out'),headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(cl503))}
+// The button that starts a request shows that it is busy until the answer is in, and ignores a second click
+var CLK=null;function clkSet(b){if(!b||!b.classList||!b.classList.contains('ap-btn'))return;CLK=b;b._bw=b.offsetWidth;setTimeout(function(){if(CLK===b)CLK=null},0)}
+document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('button');if(!b)return;if(b.getAttribute('aria-busy')=='true'){ev.preventDefault();ev.stopImmediatePropagation();return}clkSet(b)},true);
+document.addEventListener('submit',function(ev){clkSet(ev.submitter)},true);
+function busyFor(p){var b=CLK;if(!b||!b.isConnected)return p;b._bz=(b._bz||0)+1;b.setAttribute('aria-busy','true');if(b._bw)b.style.minWidth=b._bw+'px';function off(){if(--b._bz<=0){b._bz=0;b.removeAttribute('aria-busy');b.style.minWidth=''}}p.then(off,off);return p}
 function json(r){return r.text().then(function(t){var j={},pj=0;try{j=JSON.parse(t);pj=1}catch(_){}j._st=r.status;if(r.status==429&&(!pj||j.reason=='slow')){j={ok:false,reason:'slow',_st:0};toast(['One moment','That was a lot at once. Wait a few seconds and try again.'])}if(j.me&&typeof j.me.roles=='string')j.me.roles=j.me.roles.split(',').filter(function(x){return x&&x!='vw'}).join(',');return j})}
 function impExit(){var s0='';try{s0=sessionStorage.getItem('yd-app-s0')||''}catch(_){}post({a:'impx',s:S},VHOOK).catch(function(){});try{CK.forEach(cdel);sessionStorage.removeItem('yd-imp');sessionStorage.removeItem('yd-app-s0');if(/^[a-f0-9]{32}$/.test(s0))sessionStorage.setItem(SK,s0);else sessionStorage.removeItem(SK)}catch(_){}IMP=null;location.replace(/^[a-f0-9]{32}$/.test(s0)?'/app/home':'/app/login')}
 function signOut(m){if(IMP){impExit();return}post({a:'out',s:S}).catch(function(){});toLogin(m||'You are signed out.')}
@@ -332,11 +337,11 @@ function upBox(){upcss();var u=e('div','ap-upl');
  function busy(b){go.disabled=ch.disabled=ca.disabled=ti.disabled=tc.disabled=b;go.textContent=b?'Uploading…':'Upload'}
  function fail(t){busy(false);bar.hidden=true;say(t,'err')}
  go.onclick=function(){var x=fi.files&&fi.files[0];
-  if(!x){say('Choose a file first.','err');ch.focus();return}
+  if(!x){YDH.fe(ch,'Choose a file first.');return}
   if(!UPX.test(x.name)){say('This file type is not supported. Use PDF, Office, CSV, TXT, an image or ZIP.','err');return}
   if(!x.size||x.size>UPMAX){say('This file is larger than 50 MB. Send it to hello@yellowdolphins.io instead.','err');return}
-  if(!ca.value){say('Pick what kind of file this is.','err');ca.focus();return}
-  if(!tc.checked){say('Please confirm the statement about your files first.','err');tc.focus();return}
+  if(!ca.value){YDH.fe(ca,'Pick what kind of file this is.');return}
+  if(!tc.checked){YDH.fe(tc,'Please confirm the statement about your files first.');return}
   busy(true);say('Getting ready…');pct(0);bar.hidden=false;
   post({a:'upi',s:S,o:location.origin,n:x.name.slice(-120),z:x.size,c:ca.value,t:ti.value.trim().slice(0,60),tc:'1'},UPHOOK).then(json).then(function(j){
    if(j._st==401){toLogin('Your session has ended. Sign in again.');throw 'x'}
@@ -428,8 +433,8 @@ function rqNew(done){var ro=!!IMP,P=pop('New request'),f=e('form','ap-rqf');f.no
  f.append(fld('What do you need?',ti),g,fld('Details',dx),al,ft);
  if(ro){[ti,ty,nd,dx,sb].forEach(function(z){z.disabled=true});f.prepend(e('p','ap-hint2','You are viewing as '+IMP.n+'. Changes are off.'))}
  f.addEventListener('input',function(){say('');P.dirty=true});
- f.onsubmit=function(ev){ev.preventDefault();if(ro)return;var t=ti.value.replace(/[\u0000-\u001F]/g,' ').trim();if(!t){say('Tell us in a few words what you need.');ti.focus();return}
-  if(nd.value&&nd.value<dplus(1)){say('Pick a date from tomorrow on, or leave it empty.');nd.focus();return}
+ f.onsubmit=function(ev){ev.preventDefault();if(ro)return;var t=ti.value.replace(/[\u0000-\u001F]/g,' ').trim();if(!t){YDH.fe(ti,'Tell us in a few words what you need.');return}
+  if(nd.value&&nd.value<dplus(1)){YDH.fe(nd,'Pick a date from tomorrow on, or leave it empty.');return}
   sb.disabled=true;sb.textContent='Sending\u2026';say('');
   post({a:'rqn',s:S,t:t,k:ty.value,n:nd.value||'',x:dx.value.slice(0,3000)},RQHOOK).then(json).then(function(j){if(j._st==401){toLogin('Your session has ended. Sign in again.');return}if(!j.ok)throw j.reason||j._st;
    P.close();toast(['Request sent','It’s on our list. We’ll get back to you soon.']);done&&done()}).catch(function(z){if(z=='view')return;say(z=='limit'||z==429?'That is a lot of requests for one day. Send the rest tomorrow, or message us.':z=='bad'||z==400?'Something in the form is not right. Check the fields and try again.':'Sending didn’t work. Try again in a minute.')}).then(function(){sb.disabled=false;sb.textContent='Send request'})};
@@ -459,8 +464,8 @@ function cnNew(done){var ro=false,P=pop('Request consent',true),f=e('form');f.no
  em.onblur=look;em.onkeydown=function(ev){if(ev.key=='Enter'){ev.preventDefault();look()}};
  f.addEventListener('input',function(){say('');P.dirty=true});
  f.onsubmit=function(ev){ev.preventDefault();if(ro)return;var v=em.value.trim().toLowerCase(),u=['c','w','s'].filter(function(k){return U[k].checked}).join(''),d=ds.value.replace(/[\u0000-\u001F]/g,' ').trim();
-  if(FOUND!=v){look();say('Check the email address first. The person has to be in your Marketing CRM.');em.focus();return}
-  if(!ma.value){say('Choose the material.');ma.focus();return}if(!u){say('Choose where it may be used.');return}if(!d){say('Add a short description. It shows in the email.');ds.focus();return}if(!SEL.length){say('Pick at least one photo or video.');return}
+  if(FOUND!=v){look();YDH.fe(em,'Check the email address first. The person has to be in your Marketing CRM.');return}
+  if(!ma.value){YDH.fe(ma,'Choose the material.');return}if(!u){say('Choose where it may be used.');return}if(!d){YDH.fe(ds,'Add a short description. It shows in the email.');return}if(!SEL.length){say('Pick at least one photo or video.');return}
   sb.disabled=true;sb.textContent='Sending\u2026';say('');
   post({a:'cnn',s:S,e:v,m:ma.value,u:u,d:d.slice(0,300),f:SEL.join(',')},CNHOOK).then(json).then(function(j){if(j._st==401){toLogin('Your session has ended. Sign in again.');return}if(!j.ok)throw j.reason||j._st;
    cdel('cn');P.close();toast(['Consent request sent','We emailed them. Follow the status under Requests.']);done&&done()}).catch(function(z){if(z=='view')return;say(z=='service'?'Consent requests are part of the Short Video, Customer Case and Photography modules. Ask YellowDolphins if you want one of them.':z=='details'||z==409?'Your company details are not complete yet. Ask YellowDolphins to add your city and privacy policy link, then try again.':z=='contact'?'This person is not in your Marketing CRM. Add them there first.':z=='files'?'One of the files cannot be used. Pick photos or videos from People Photos or People Videos in For approval.':z=='role'?'Only The One Approver and the sales contact can request consent.':z=='bad'||z==400?'Something in the form is not right. Check the fields and try again.':'Sending didn’t work. Try again in a minute.')}).then(function(){sb.disabled=false;sb.textContent='Send request'})};
@@ -551,9 +556,9 @@ function tkEdit(x,done){var ro=!!IMP,isNew=!x,ov=e('div','ap-vov ap-tmo'),box=e(
   if(ro){[ti,ty,dd,tt,du,asg,rm,rv,pr,no].forEach(function(z){z.disabled=true});cc.textContent='Close';ft.append(cc)}else{ft.append(sv);if(!isNew&&!T.x)ft.append(dn);ft.append(cc)}
   box.append(ft);if(!ro)ti.focus();
   dn.onclick=function(){dn.disabled=sv.disabled=true;tkDone(x.i).then(function(){close();toast(['Done','Nice work. We’ve noted it in our kitchen.']);done&&done()}).catch(function(z){dn.disabled=sv.disabled=false;if(z!='auth'&&z!='view')say('That didn’t work out. Try again in a minute.')})};
-  box.onsubmit=function(ev){ev.preventDefault();if(ro)return;var nm=ti.value.replace(/[\u0000-\u001F]/g,' ').trim();if(!nm){say('Give the task a title.');ti.focus();return}
-   if(!dd.value){say('Pick a due date.');dd.focus();return}var w=new Date(dd.value+'T'+(tt.value||'09:00'));if(isNaN(w)){say('Pick a valid date and time.');return}
-   if(rm.value&&w<=new Date()){say('A reminder needs a due date in the future.');return}
+  box.onsubmit=function(ev){ev.preventDefault();if(ro)return;var nm=ti.value.replace(/[\u0000-\u001F]/g,' ').trim();if(!nm){YDH.fe(ti,'Give the task a title.');return}
+   if(!dd.value){YDH.fe(dd,'Pick a due date.');return}var w=new Date(dd.value+'T'+(tt.value||'09:00'));if(isNaN(w)){say('Pick a valid date and time.');return}
+   if(rm.value&&w<=new Date()){YDH.fe(dd,'A reminder needs a due date in the future.');return}
    var pay={a:isNew?'tn':'tu',s:S,t:nm,y:ty.value,d:w.toISOString().replace(/\.\d{3}Z$/,'Z'),w:asg.value,p:pr.checked?'1':'0',n:no.value.slice(0,2500),u:du.value,r:rm.value?rm.value+'|'+rv.value:''};if(!isNew)pay.id=x.i;
    sv.disabled=true;sv.textContent='Saving…';say('');
    post(pay,TEHOOK).then(json).then(function(j){if(j._st==401){close();toLogin('Your session has ended. Sign in again.');return}if(!j.ok)throw j.reason||j._st;close();toast(isNew?['Task added','It’s on the list.']:['Saved','All set. The task is up to date.']);done&&done()}).catch(function(z){sv.disabled=false;sv.textContent=isNew?'Add task':'Save';if(z=='view')return;say(z=='bad'||z==400?'Something in the form is not right. Check the fields and try again.':z=='denied'||z==403?'You cannot change this task.':'Saving didn’t work. Try again in a minute.')})};
