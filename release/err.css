@@ -1,0 +1,15 @@
+:root{--yel:#FEC800;--yelh:#EDBB00;--on:#141414;--ink2:#3A4352;--mut:#5B6577;--bg:#F4F5F7;--card:#FFFFFF;--head:#1D335B;--kick:#A34F10;--focus:#0A6FA3}
+:root[data-theme=dark]{--ink2:#C8D1DD;--mut:#9DA9BB;--bg:#0D1726;--card:#152238;--head:#E6EDF7;--kick:#F3A15C;--focus:#6CC4F0;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink2:#C8D1DD;--mut:#9DA9BB;--bg:#0D1726;--card:#152238;--head:#E6EDF7;--kick:#F3A15C;--focus:#6CC4F0;color-scheme:dark}}
+html,body{margin:0;background:var(--bg)}body>*:not(#yd-err){display:none!important}
+#yd-err{font-family:'Open Sans',Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px 16px;box-sizing:border-box}
+.er-logo img{display:block;width:146px;height:50px}.er-logo .er-d{display:none}:root[data-theme=dark] .er-logo .er-d{display:block}:root[data-theme=dark] .er-logo .er-l{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .er-logo .er-d{display:block}:root:not([data-theme=light]) .er-logo .er-l{display:none}}
+.er-card{width:100%;max-width:560px;background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(20,20,20,.06);padding:32px 28px;box-sizing:border-box}
+.er-kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--kick);margin:0 0 6px}
+.er-h1{font-family:'Bebas Neue',Arial,sans-serif;font-weight:400;font-size:46px;line-height:1;margin:0 0 10px;color:var(--head);letter-spacing:.5px}
+.er-lead{font-size:15px;line-height:24px;color:var(--ink2);margin:0 0 24px}
+.er-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--yel);color:var(--on);font-size:14px;font-weight:700;text-decoration:none}.er-btn:hover{background:var(--yelh)}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.er-foot{font-size:12px;color:var(--mut);margin:0;text-align:center}
+@media(max-width:480px){.er-card{padding:24px 20px}.er-h1{font-size:38px}}
