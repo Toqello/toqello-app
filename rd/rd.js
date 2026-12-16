@@ -12,7 +12,7 @@ var css="html,body{margin:0;background:#F4F5F7}#yd-rd{min-height:100vh;display:f
 ".rd-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rd-box{background:#F4F5F7;border-radius:12px;padding:16px 18px}.rd-box h3{margin:0 0 8px;font-size:15px;font-weight:700;color:#141414}.rd-box ol{margin:0;font-size:15px;line-height:24px}"+
 ".rd-pw{margin:0;padding:16px 28px 20px;border-top:1px solid #E3E6EB;text-align:center;font-size:12px;color:#5B6577}.rd-pw a{color:#0A6FA3}"+
 "@media(max-width:600px){.rd-two{grid-template-columns:1fr}.rd-h1{font-size:40px}.rd-top,.rd-body{padding-left:18px;padding-right:18px}}";
-var st=e('style');st.textContent=css;document.head.append(st);
+css+=':focus-visible{outline:3px solid #0A6FA3;outline-offset:2px}';var st=e('style');st.textContent=css;document.head.append(st);
 var R=document.getElementById('yd-app');if(!R){R=e('div');R.id='yd-app';document.body.insertBefore(R,document.body.firstChild)}
 var W=e('div');W.id='yd-rd';R.replaceChildren(W);document.title='Responsible disclosure \u00b7 my.YellowDolphins';
 function ol(items){var o=e('ol');items.forEach(function(x){var li=e('li');(Array.isArray(x)?x:[x]).forEach(function(p){li.append(typeof p=='string'?document.createTextNode(p):p)});o.append(li)});return o}

@@ -12,7 +12,7 @@ var css="html,body{margin:0;background:#F4F5F7}#yd-lg{min-height:100vh;display:f
 ".lg-p{margin:0 0 12px;font-size:15px;line-height:25px;color:#333}.lg-p b{color:#141414}.lg-ul{margin:0 0 12px;padding:0 0 0 20px;font-size:15px;line-height:25px;color:#333}.lg-ul li{margin:0 0 6px}"+
 ".lg-pw{margin:0;padding:16px 28px 20px;border-top:1px solid #E3E6EB;text-align:center;font-size:12px;line-height:20px;color:#5B6577}.lg-pw a{color:#0A6FA3}"+
 "@media(max-width:600px){.lg-h1{font-size:38px}.lg-top,.lg-body,.lg-draft{padding-left:18px;padding-right:18px}}";
-var st=e('style');st.textContent=css;document.head.append(st);
+css+=':focus-visible{outline:3px solid #0A6FA3;outline-offset:2px}';var st=e('style');st.textContent=css;document.head.append(st);
 var R=document.getElementById('yd-app');if(!R){R=e('div');R.id='yd-app';document.body.insertBefore(R,document.body.firstChild)}
 var W=e('div');W.id='yd-lg';R.replaceChildren(W);
 var lg=e('img','lg-logo');lg.src=LOGO;lg.alt='YellowDolphins';lg.height=44;
