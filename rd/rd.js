@@ -1,7 +1,7 @@
-// my.YellowDolphins responsible disclosure page (public). Footer script of Webflow page /legal/responsible-disclosure. Static text, no API calls.
+// Toqello responsible disclosure page (public). Footer script of Webflow page /legal/responsible-disclosure. Static text, no API calls.
 (function(){
 if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location.href}catch(_){}return}
-var LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d99d_yellowdolphins-logo.png',GH='https://github.com/yellowdolphinsagency/myyellowdolphins/security/advisories/new',ST='https://my.yellowdolphins.io/.well-known/security.txt';
+var LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3844ebe11c20e1da2a5_toqello-logo-kleur.svg',GH='https://github.com/yellowdolphinsagency/myyellowdolphins/security/advisories/new',ST='https://app.toqello.com/.well-known/security.txt';
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function a(t,h){var l=e('a',null,t);l.href=h;l.target='_blank';l.rel='noopener';return l}
 var css="html,body{margin:0;background:#F4F5F7}#yd-rd{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;box-sizing:border-box;font-family:'Open Sans',Arial,sans-serif;color:#141414}#yd-rd *{box-sizing:border-box}"+
@@ -14,13 +14,13 @@ var css="html,body{margin:0;background:#F4F5F7}#yd-rd{min-height:100vh;display:f
 "@media(max-width:600px){.rd-two{grid-template-columns:1fr}.rd-h1{font-size:40px}.rd-top,.rd-body{padding-left:18px;padding-right:18px}}";
 css+=':focus-visible{outline:3px solid #0A6FA3;outline-offset:2px}';var st=e('style');st.textContent=css;document.head.append(st);
 var R=document.getElementById('yd-app');if(!R){R=e('div');R.id='yd-app';document.body.insertBefore(R,document.body.firstChild)}
-var W=e('div');W.id='yd-rd';R.replaceChildren(W);document.title='Responsible disclosure \u00b7 my.YellowDolphins';
+var W=e('div');W.id='yd-rd';R.replaceChildren(W);document.title='Responsible disclosure \u00b7 Toqello';
 function ol(items){var o=e('ol');items.forEach(function(x){var li=e('li');(Array.isArray(x)?x:[x]).forEach(function(p){li.append(typeof p=='string'?document.createTextNode(p):p)});o.append(li)});return o}
 function sec(h,parts){var s=e('section','rd-sec');s.append(e('h2',null,h));parts.forEach(function(p){s.append(typeof p=='string'?e('p',null,p):p)});return s}
 function box(h,items){var b=e('div','rd-box');b.append(e('h3',null,h),ol(items));return b}
-var lg=e('img','rd-logo');lg.src=LOGO;lg.alt='YellowDolphins';lg.height=44;
+var lg=e('img','rd-logo');lg.src=LOGO;lg.alt='Toqello';lg.height=44;
 var c=e('div','rd-card'),top=e('div','rd-top');
-top.append(e('p','rd-kick','my.YellowDolphins \u00b7 Security'),e('h1','rd-h1','Responsible disclosure'),e('p','rd-lead','Found a weak spot in my.YellowDolphins? Tell us first. Our clients trust us with their plans, files and data, and we would much rather fix a problem with you than read about it later.'));
+top.append(e('p','rd-kick','Toqello \u00b7 Security'),e('h1','rd-h1','Responsible disclosure'),e('p','rd-lead','Found a weak spot in Toqello? Tell us first. Our clients trust us with their plans, files and data, and we would much rather fix a problem with you than read about it later.'));
 var b=e('div','rd-body');
 var two=e('div','rd-two');
 two.append(box('What we ask of you',[
@@ -40,11 +40,11 @@ two.append(box('What we ask of you',[
  'We tell you when the fix is live and, if you want, credit you by name.',
  'We reward every new, valid report: at least a \u20ac50 gift voucher.'
 ]));
-b.append(sec('The ground rules',['These rules cover my.YellowDolphins only. They are based on the common responsible disclosure approach used across the Dutch security community, rewritten in our own words.',two]));
+b.append(sec('The ground rules',['These rules cover Toqello only. They are based on the common responsible disclosure approach used across the Dutch security community, rewritten in our own words.',two]));
 b.append(sec('What is in scope',[ol([
- 'The client portal at my.yellowdolphins.io, including its API under /api.',
- 'The public signing and consent pages of my.yellowdolphins.io.',
- 'The Customer Flows script we serve from my.yellowdolphins.io.',
+ 'The client portal at app.toqello.com, including its API under /api.',
+ 'The public signing and consent pages of app.toqello.com.',
+ 'The Customer Flows script we serve from app.toqello.com.',
  ['The portal\u2019s public code on ',a('GitHub','https://github.com/yellowdolphinsagency/myyellowdolphins'),'.']
 ]),'Out of scope: our marketing website, our clients\u2019 own websites, and the third-party platforms we build on. Found something in one of those platforms? Please report it to that vendor. Findings without a demonstrated impact (such as a missing header on a page without sensitive actions) and unverified scanner output are out of scope too.']));
 b.append(sec('How to report',[ol([
@@ -54,6 +54,6 @@ b.append(sec('How to report',[ol([
 b.append(sec('A reward on the house',['Every valid report of a vulnerability we did not know about yet earns a reward. How much depends on the severity and the quality of your report, with a minimum of a \u20ac50 gift voucher. Only the first report of an issue counts, and only when you followed the ground rules above.']));
 b.append(sec('Take the credit',['We are grateful for every report and happy to credit you publicly. Once the fix is live, we would like to agree with you on what we publish and when.']));
 c.append(top,b);
-var pw=e('p','rd-pw');pw.append(document.createTextNode('my.YellowDolphins by '),a('YellowDolphins Agency B.V.','https://www.yellowdolphins.io'));c.append(pw);
+var pw=e('p','rd-pw');pw.append(document.createTextNode('Toqello · YellowDolphins Agency B.V., KVK 42213142'));c.append(pw);
 W.append(lg,c);
 })();
