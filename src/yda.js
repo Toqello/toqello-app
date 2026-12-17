@@ -46,7 +46,7 @@ function special(x,oa,lo,done,nav){var bud=x.k=='budget',c=card('ap-apr');
   if(!oa){c.append(e('p','ap-muted ap-mt','The approver of your company approves this.'));if(nav){var A0=abar(nav,'');c.append(A0.b)}return c}
   CK=[chk('I approve this third-party budget. I understand these costs fall outside the Sprint Credits and will be invoiced separately.')]}
  else{c.append(e('p','ap-muted','We are ready to start an outreach sequence from your LinkedIn profile. Before we do, we need your consent.'));
-  CK=['I let YellowDolphins run this outreach from my LinkedIn profile and send follow-up emails in my name to business email addresses. My company approved who we reach, and it all falls under our Data Processing Agreement.'].map(chk)}
+  CK=['I let Toqello run this outreach from my LinkedIn profile and send follow-up emails in my name to business email addresses. My company approved who we reach, and it all falls under our Data Processing Agreement.'].map(chk)}
  var cks=e('div','ap-cks');CK.forEach(function(k){cks.append(k.w)});c.append(cks);
  var A=abar(nav,'Note for us (optional)'),n=A.n,box=A.box,ok=e('button','ap-btn',bud?'Approve budget':'Give consent'),no=e('button','ap-btn ap-ghost','Decline');ok.type=no.type='button';A.r.append(A.add,ok,no);c.append(A.b);
  function sync(){ok.disabled=!CK.every(function(k){return k.b.checked})}CK.forEach(function(k){k.b.onchange=sync});sync();

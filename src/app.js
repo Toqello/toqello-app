@@ -714,7 +714,7 @@ function subsCard(){var m=P.me,c=card(),isOa=/(^|,)oa(,|$)/.test(m.roles||'');c.
  var so=e('div','ap-sub');var h2=e('div','ap-subh');h2.append(e('h3','ap-h3','Social outreach'),stchip(m.os));so.append(h2,e('p','ap-hint2','We reach out to your network on your behalf.'));var d2=e('dl','ap-facts');
  fact(d2,'Sales Navigator',m.nav?'Yes':'No');so.append(d2);if(inProg(m.os)){var hp=e('a','ap-btn ap-sm ap-ghost','Open the platform');hp.href='https://app.heyreach.io/account/login';hp.target='_blank';hp.rel='noopener';hp.style.marginTop='12px';so.append(hp)}
  var w=e('div','ap-subs');w.append(sg,so);c.append(w);return c}
-var OCK=['I let YellowDolphins run this outreach from my LinkedIn profile and send follow-up emails in my name to business email addresses. My company approved who we reach, and it all falls under our Data Processing Agreement.'];
+var OCK=['I let Toqello run this outreach from my LinkedIn profile and send follow-up emails in my name to business email addresses. My company approved who we reach, and it all falls under our Data Processing Agreement.'];
 function permCard(){var m=P.me,c=card(),inL=(m.l||'').split(',').map(Number).filter(Boolean),LB={};
  c.id='permissions';c.append(e('h2','ap-h2','Permissions'),e('p','ap-muted','What you allow us to do. Only you see and change this, and you can change it at any time.'));
  var em=e('div','ap-lists'),op=chk('Keep me updated by email','News, tips and invitations from our kitchen.',!!m.o),lw=e('div');em.append(e('h3','ap-h3','Email from us'),op.w);
