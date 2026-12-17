@@ -33,4 +33,15 @@ window.YDCT=function(H){var e=H.e;
    var w=last(J.p);if(w)N.push(e('p','ap-muted ap-acw',w));box.replaceChildren.apply(box,N);on(1,lead(L));
    if(id&&!FIRST){var li=box.querySelector('li[data-id="'+id+'"]'),b=li&&(li.querySelector('.ap-acl button')||li.querySelector('.ap-btn'));if(b)b.focus()}FIRST=0}
   return load()}
- return{mount:mount,lead:lead,last:last}}})();
+ // Staff, on the page of one company: the two switches and this week
+ function kitchen(cid,kc){var c=H.card(),b=e('div');c.append(e('h2','ap-h2','Counter'),b);b.append(e('p','ap-muted','Loading\u2026'));
+  function q(o){return kc(Object.assign({c:cid},o)).then(function(j){if(!j||!j.ok)throw j&&j.reason||0;return j})}
+  function sw(k,t,h,v,off){var l=e('label','kc-ck'),i=e('input'),x=e('span');l.style.margin='0 0 12px';i.type='checkbox';i.checked=!!v;i.disabled=!!off;x.append(e('b',null,t),e('br'),h);l.append(i,x);
+   i.onchange=function(){var o={a:'kcx'},w=i.checked;o[k]=w?1:0;i.disabled=true;q(o).then(function(j){H.toast(['Saved',t+(w?' is on.':' is off.')]);show(j);var n=b.querySelector('input[data-k='+k+']');if(n)n.focus()}).catch(function(z){if(z=='auth')return;i.checked=!w;i.disabled=false;H.toast(['That did not save',z=='table'?'The counter is not set up in the database yet.':'Nothing changed. Try again in a moment.'])})};i.dataset.k=k;return l}
+  function show(j){b.replaceChildren();if(!j.ready){b.append(e('p','ap-muted','Not available yet: the counter is not set up in the database.'));return}
+   b.append(sw('on','Three actions a week','Off: the counter shows what waits for a yes.',j.on),sw('msg','Monday and Friday email','To everyone at this company who can sign in and has not switched it off.',j.msg,!j.on));
+   if(j.l.length){var u=e('ul');u.style.cssText='margin:8px 0 0;padding:0 0 0 18px;font-size:14px;line-height:24px;overflow-wrap:anywhere';j.l.forEach(function(a){u.append(e('li',null,a.t+' \u00b7 '+(a.s=='open'?'open':a.s=='done'?(a.au?'done in its own screen':'done'):a.s=='moved'?'moved to Monday':'skipped')))});b.append(e('h3','ap-h3','This week'),u)}
+   else if(j.on)b.append(e('p','ap-muted','The first three are picked when someone of this company opens the counter, or on Monday.'));
+   var w=last(j.p);if(w)b.append(e('p','ap-muted',w))}
+  q({a:'kcw'}).then(show).catch(function(z){if(z!='auth')b.replaceChildren(e('p','ap-muted','The counter didn\u2019t load. Try again in a minute.'))});return c}
+ return{mount:mount,kitchen:kitchen,lead:lead,last:last}}})();
