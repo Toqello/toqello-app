@@ -352,7 +352,7 @@ function legal(box){css();var L={docs:[],cur:'tos'};
  function put(d){L.docs=L.docs.map(function(x){return x.doc==d.doc?d:x});draw()}
  function draw(){lcss();box.replaceChildren();var D=L.docs.filter(function(x){return x.doc==L.cur})[0];if(!D){box.append(e('p','ap-muted','Nothing to show yet.'));return}
   var sw=e('div','kl-docs');L.docs.forEach(function(x){var b=e('button','ap-btn ap-ghost kl-doc',x.name+(x.draft?' · draft':''));b.type='button';b.setAttribute('aria-pressed',x.doc==L.cur?'true':'false');b.onclick=function(){L.cur=x.doc;draw()};sw.append(b)});box.append(sw);
-  var V=D.live,R=D.draft,path=D.doc=='tos'?'/legal/terms':D.doc=='privacy'?'/legal/privacy-notice':'';
+  var V=D.live,R=D.draft,path=D.doc=='tos'?'/legal/terms':'';
   var bar=e('section','kc-bar'),l=e('div');l.append(e('small',null,V?(path?'Live on '+path:'Signed together with the Terms of service'):'Not published yet'),e('span',null,V?D.name+' v'+V.v+' · in force since '+day(V.at)+(V.by?' · '+V.by:'')+' · '+sh(V.h):path?'The page shows an error until you publish version 1.':'Until you publish version 1, people sign the Terms of service alone.'));var a=e('div','kc-acts');a.append(e('span','kc-chip',R?'Draft v'+R.v+' saved · '+day(R.at):'No draft'));bar.append(l,a);box.append(bar);
   var w=e('div','kc-ed'),f=e('div','kc-form'),s=e('div','kc-side');w.append(f,s);box.append(w);
   var c=card();c.append(e('h2','ap-h2',R?'Draft for version '+R.v:'Start version '+D.next));
