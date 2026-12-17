@@ -2,7 +2,7 @@
 // The three actions of the week on the counter. Without them (not switched on, or no answer) the page keeps what waits for a yes.
 function css(){if(document.getElementById('yt-css'))return;var s=document.createElement('style');s.id='yt-css';
  s.textContent='.ap-ac{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px}.ap-ac>li{background:var(--d-card);box-shadow:var(--sh1);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;min-width:0}.ap-ac>li>svg{width:24px;height:24px;color:var(--d-ink)}.ap-ac b{display:block;font-size:16px;line-height:22px;overflow-wrap:anywhere}.ap-ac p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--d-mut);overflow-wrap:anywhere}.ap-acm{font-size:13px;color:var(--d-mut);white-space:nowrap}.ap-acl{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;font-size:14px;color:var(--d-mut)}.ap-acl button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--d-link);cursor:pointer}.ap-acl button:hover{text-decoration:underline}.ap-acl button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}.ap-acl button[aria-busy=true]{opacity:.6;cursor:progress}.ap-ac .ap-btn{flex:none;text-decoration:none}.ap-ac>li.off{box-shadow:none;background:transparent;border:1px solid var(--d-line)}.ap-ac>li.off b{font-weight:600}.ap-acw{margin:0 0 24px}.ap-acf{overflow:hidden}.ap-acf .ap-face{margin:0 0 0 16px}@media(max-width:560px){.ap-ac>li{grid-template-columns:24px minmax(0,1fr) auto;padding:16px}.ap-ac>li>.ap-btn{grid-column:2/-1;justify-self:start;margin-top:8px}.ap-acl{grid-column:2/-1}}';
- document.head.appendChild(s)}
+ s.textContent+='.ap-ss{margin:0 0 16px}.ap-ss .ap-h2{margin:4px 0 8px}.ap-ssb{height:8px;border-radius:4px;background:var(--d-bg2);overflow:hidden;margin:8px 0 4px;max-width:360px}.ap-ssb i{display:block;height:100%;background:var(--navy)}.ap-ssc{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ap-ssc li{background:var(--d-bg2);color:var(--d-ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}.ap-ssa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}.ap-ssa .ap-muted{margin:0}.ap-ssf{display:grid;gap:12px;max-width:560px}.ap-ssi label{display:block;font-weight:600;margin:0 0 4px}.ap-ssi input,.ap-ssi select{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #7A8699;border-radius:10px;padding:8px 12px;font:inherit;background:var(--d-card);color:var(--d-ink)}.ap-ssi .ap-muted{margin:4px 0 0;font-size:13px}';document.head.appendChild(s)}
 var NW=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
 function num(n){return n>=0&&n<=10?NW[n].toLowerCase():String(n)}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -11,7 +11,44 @@ function lead(L){var o=L.filter(function(a){return a.s=='open'}),n=o.length;if(!
 function last(p){if(!p||!p.n)return '';var t=[];if(p.d)t.push(p.d+' done');if(p.m)t.push(p.m+' moved');return t.length?'Last week: '+t.join(', ')+'.':'Last week nothing was finished. This week is a fresh start.'}
 var OC=[['conversation','We talked'],['meeting','We planned a meeting'],['none','No answer']];
 window.YDCT=function(H){var e=H.e;
- function mount(box,on){css();var J=null,FIRST=1,ask='';
+
+ // Season: one focus for twelve weeks, shown above the three actions
+ var GL={talks:['good conversations','Conversations'],warm:['companies that warm up','Warm companies'],search:['visitors from search','Visitors from search'],pieces:['pieces that go out','Pieces']};
+ function season(){var sb=e('section','ap-card ap-ss');sb.setAttribute('aria-label','Your season');var S=null,ED=0;
+  function q(o){return H.call(o).then(function(j){if(!j||!j.ok)throw j&&j.reason||0;return j})}
+  function err(z){if(z=='auth')return;H.toast(['That did not work',z=='themes'?'A season needs one to three themes of 2 to 60 characters, without special signs.':z=='role'?'Only the approver of your company can do this.':'Nothing changed. Try again in a moment.'])}
+  function chips(th){var u=e('ul','ap-ssc');(th||[]).forEach(function(t){u.append(e('li',null,t))});return u}
+  function btn(t,cls,f){var b=e('button','ap-btn ap-sm '+(cls||'ap-ghost'),t);b.type='button';b.onclick=function(){if(b.getAttribute('aria-busy')=='true')return;b.setAttribute('aria-busy','true');Promise.resolve(f()).catch(err).then(function(){b.removeAttribute('aria-busy')})};return b}
+  function show(){var N=[],a=S.a,d=S.d;
+   if(ED&&S.can)return edit(d||a);
+   if(a){var wk=Math.min(+a.wk||1,13),g=GL[a.g]||GL.talks,n=a.n;
+    N.push(e('p','ap-kick','Season \u00b7 '+(a.next?'starts Monday':wk>12?'week 13, until you choose a new one':'week '+wk+' of 12')),e('h2','ap-h2',a.gv+' '+g[0]));
+    if(n!=null){var bar=e('div','ap-ssb'),f=e('i');f.style.width=Math.min(100,Math.round(n/Math.max(1,a.gv)*100))+'%';bar.append(f);bar.setAttribute('role','img');bar.setAttribute('aria-label',n+' of '+a.gv);N.push(bar,e('p','ap-muted',n+' of '+a.gv+' so far.'))}
+    if(a.au)N.push(e('p',null,'For '+a.au+'.'));N.push(chips(a.th));
+    var r=e('div','ap-ssa');if(S.can)r.append(btn(d?'See the next season':'Change the season','',function(){ED=1;show()}));if(r.childNodes.length)N.push(r)}
+   else if(d){N.push(e('p','ap-kick','Season'),e('h2','ap-h2','A season is ready for a yes'),e('p',null,d.gv+' '+(GL[d.g]||GL.talks)[0]+' in twelve weeks'+(d.au?', for '+d.au:'')+'.'),chips(d.th));var r2=e('div','ap-ssa');
+    if(S.ok)r2.append(btn('Approve season','ap-ghost',function(){return q({a:'ssa'}).then(function(){H.toast(['Season approved','It starts on Monday. Two of your three weekly actions will come from it.']);return load()})}));
+    if(S.can)r2.append(btn('Change','',function(){ED=1;show()}));if(!S.ok&&S.can)r2.append(e('p','ap-muted','Your approver starts the season.'));N.push(r2)}
+   else{if(!S.can){sb.hidden=true;return}N.push(e('p','ap-kick','Season'),e('h2','ap-h2','Choose your focus for the next three months'),e('p','ap-muted','One goal, one group, at most three themes. Two of your three weekly actions will come from it. It takes half an hour.'));var r3=e('div','ap-ssa');r3.append(btn('Make a first version','',function(){return q({a:'sss',gen:1}).then(function(){ED=1;return load()})}));N.push(r3)}
+   sb.hidden=false;sb.replaceChildren.apply(sb,N)}
+  function edit(x){x=x||{g:'talks',gv:12,au:'',th:[],why:{}};var f=e('form','ap-ssf'),id='ss'+Math.random().toString(36).slice(2,7);
+   function fld(lbl,inp,help){var w=e('div','ap-ssi'),l=e('label',null,lbl);inp.id=id+lbl.replace(/\W/g,'');l.htmlFor=inp.id;w.append(l);if(help){var h=e('p','ap-muted',help);h.id=inp.id+'h';inp.setAttribute('aria-describedby',h.id);w.append(inp,h)}else w.append(inp);return w}
+   var sg=e('select');Object.keys(GL).forEach(function(k){var o=e('option',null,GL[k][1]);o.value=k;if(k==x.g)o.selected=true;sg.append(o)});
+   var nv=e('input');nv.type='number';nv.min='1';nv.max='100000';nv.value=x.gv||12;nv.inputMode='numeric';
+   var au=e('input');au.type='text';au.maxLength=200;au.value=x.au||'';
+   var T=[0,1,2].map(function(i){var t=e('input');t.type='text';t.maxLength=60;t.value=(x.th||[])[i]||'';return t});
+   var why=x.why||{};function wh(k){return why[k]?why[k]:''}
+   f.append(e('p','ap-kick','Season'),e('h2','ap-h2',S.a&&!S.d?'Change the season':'Your next season'),fld('Goal',sg,wh('_goal')),fld('Number in twelve weeks',nv),fld('Group',au,'Who you want to reach, for example \u201cIT managers at hospitals\u201d.'+(wh('_au')?' '+wh('_au')+'.':'')));
+   T.forEach(function(t,i){f.append(fld('Theme '+(i+1),t,wh(t.value)||(i?'Optional.':'')))});
+   var r=e('div','ap-ssa'),sv=e('button','ap-btn ap-sm ap-ghost','Save draft');sv.type='submit';r.append(sv);
+   r.append(btn('Cancel','',function(){ED=0;show()}));if(S.d)r.append(btn('Drop draft','ap-del',function(){return q({a:'ssx'}).then(function(){ED=0;return load()})}));f.append(r);
+   f.onsubmit=function(ev){ev.preventDefault();var th=T.map(function(t){return t.value.trim()}).filter(Boolean),o={a:'sss',g:sg.value,gv:Math.round(+nv.value),au:au.value.trim(),th:th,why:why};
+    if(!th.length){H.toast(['Add a theme','A season needs at least one theme.']);T[0].focus();return}
+    sv.setAttribute('aria-busy','true');q(o).then(function(){ED=0;H.toast(['Draft saved',S.ok?'Approve it when you are happy with it.':'Your approver can now start it.']);return load()}).catch(err).then(function(){sv.removeAttribute('aria-busy')})};
+   sb.hidden=false;sb.replaceChildren(f);sg.focus()}
+  function load(){return H.call({a:'ssl'}).then(function(j){if(!j||!j.ok){sb.hidden=true;return}S=j;show()}).catch(function(){sb.hidden=true})}
+  sb.hidden=true;load();return sb}
+ function mount(box,on){css();var J=null,FIRST=1,ask='',SS=season();
   function load(){return H.call({a:'ctl'}).then(function(j){if(!j||!j.ok||!j.on||!Array.isArray(j.l)||!j.l.length){on(0);return}J=j;draw()}).catch(function(){on(0)})}
   function go(a,d,o,b){if(b){if(b.getAttribute('aria-busy')=='true')return;b.setAttribute('aria-busy','true')}var q={a:'ctd',id:a.id,d:d};if(o)q.o=o;
    H.call(q).then(function(j){if(j&&j.ok&&j.l){J=j;ask='';draw(a.id);return}if(b)b.removeAttribute('aria-busy');if(j&&j.reason=='view')return;if(j&&j.reason=='state'){H.toast(['Already handled','Someone on your team was first. This is how it stands now.']);load();return}H.toast(['That did not work','Nothing changed. Try again in a moment.'])}).catch(function(){if(b)b.removeAttribute('aria-busy');H.toast(['That did not work','Nothing changed. Try again in a moment.'])})}
@@ -29,6 +66,7 @@ window.YDCT=function(H){var e=H.e;
   function lkw(b){var r=e('div','ap-acl');r.style.gridColumn='auto';r.append(b);return r}
   function draw(id){var L=J.l,N=[],open=L.filter(function(a){return a.s=='open'}),dn=L.filter(function(a){return a.s=='done'}).length;
    if(!open.length){var c=H.card('ap-acf'),f=H.face(dn?'done':'empty');if(f)c.append(f);c.append(e('h2','ap-h2',dn==L.length?cap(num(dn))+' out of '+num(L.length)+'. Nice work.':dn?'That was your week.':'Nothing on your plate right now.'),e('p','ap-muted','Your next three actions are here on Monday.'));N.push(c)}
+   N.unshift(SS);
    var ul=e('ul','ap-ac');ul.setAttribute('aria-label','Your actions this week');L.forEach(function(a){ul.append(row(a,a===open[0]))});N.push(ul);
    var w=last(J.p);if(w)N.push(e('p','ap-muted ap-acw',w));box.replaceChildren.apply(box,N);on(1,lead(L));
    if(id&&!FIRST){var li=box.querySelector('li[data-id="'+id+'"]'),b=li&&(li.querySelector('.ap-acl button')||li.querySelector('.ap-btn'));if(b)b.focus()}FIRST=0}
