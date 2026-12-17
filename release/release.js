@@ -13,7 +13,7 @@ const app={head:rd('src/meta.html')+'\n'+fonts+'\n'+rd('oops/oops.css'),footer:r
 P['6b12e5defe3a71ad01b8d766']={head:[noidx,color,fonts,theme,'<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>','<style>'+min(rd('release/login.css'))+'</style>'].join('\n'),footer:tag('login/login.js')};
 const one={head:noidx+noref+'\n'+fonts+'\n'+only},pub=noref+'\n'+fonts+'\n'+only;
 P['6b1c5cdb5b9a2426b2eea20e']=Object.assign({footer:tag('sign/sign.js')},one);P['6b1406f1816157643c854823']=Object.assign({footer:tag('consent/consent.js')},one);
-P['6b1d070a656ae7344611d34d']={head:pub,footer:tag('legal/tc-v2.js')+'\n'+tag('legal/legal.js')};P['6b1d070a828f9a65a6fa0db0']={head:pub,footer:tag('legal/privacy-v4.js')+'\n'+tag('legal/legal.js')};
+
 const out=[];Object.keys(P).forEach(id=>['head','footer'].forEach(l=>out.push({label:id+' '+l,set_page_freeform_code:{page_id:id,location:l,content:P[id][l]}})));
 fs.mkdirSync(R+'out2',{recursive:true});fs.writeFileSync(R+'out2/release.json',JSON.stringify(out,null,1));
 console.log(Object.keys(P).length+' pages, '+out.length+' blocks, largest '+Math.max(...out.map(x=>x.set_page_freeform_code.content.length))+' characters');
