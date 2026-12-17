@@ -1,5 +1,5 @@
 (function(){
-var DOC=document.documentElement.getAttribute('data-doc')||(/terms-of-service/.test(location.pathname)?'tos':'privacy');
+var DOC=document.documentElement.getAttribute('data-doc')||(/\/legal\/terms/.test(location.pathname)?'tos':'privacy');
 var art=document.querySelector('.tq-art');if(!art)return;
 var h1=art.querySelector('.tq-art-h')||art.querySelector('h1');
 var hid=[].slice.call(art.children).filter(function(c){return c!==h1&&!c.classList.contains('tq-kick')});hid.forEach(function(c){c.style.visibility='hidden'});

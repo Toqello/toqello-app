@@ -35,8 +35,8 @@ var main=e('main','lg-main'),mc=e('div','lg-mc'),card=e('section','lg-card'),tsB
 function lnk(t,h){var a=e('a',null,t);a.href=h;a.target='_blank';a.rel='noopener';a.style.color='var(--link,#0A6FA3)';return a}
 var note=e('p','ya-note');
 var nb=e('b',null,'Please note: ');
-note.append(nb,'Toqello contains confidential information. You are responsible for keeping your sign-in details private. Suspect that someone is misusing your account? Let us know right away. Your use of Toqello falls under the ',lnk('Terms of service','/legal/terms-of-service'),'. Read how we handle your personal data in our ',lnk('privacy notice','/legal/privacy-notice'),'.');
-[['Privacy notice','/legal/privacy-notice'],['Terms of service','/legal/terms-of-service'],['Responsible disclosure','/legal/responsible-disclosure'],['Status','https://status.toqello.com/']].forEach(function(x){var l=e('a',null,x[0]);l.href=x[1];l.target='_blank';l.rel='noopener';nav.append(l)});
+note.append(nb,'Toqello contains confidential information. You are responsible for keeping your sign-in details private. Suspect that someone is misusing your account? Let us know right away. Your use of Toqello falls under the ',lnk('Terms of service','/legal/terms'),'. Read how we handle your personal data in our ',lnk('privacy notice','/legal/privacy-notice'),'.');
+[['Help','/help'],['Privacy notice','/legal/privacy-notice'],['Terms of service','/legal/terms'],['Responsible disclosure','/legal/responsible-disclosure'],['Status','https://status.toqello.com/']].forEach(function(x){var l=e('a',null,x[0]);l.href=x[1];l.target='_blank';l.rel='noopener';nav.append(l)});
 ft.append(nav,e('p',null,'Toqello \u00b7 YellowDolphins Agency B.V., KVK 42213142 \u00b7 \u00a9 '+new Date().getFullYear()+' \u00b7 '+VER));
 mc.append(card,note,tsBox);main.append(e('div','lg-sp'),mc,ft);wrap.append(side,main);R.replaceChildren(wrap);
 var TS='',TW=null,WAIT=[];
