@@ -1,11 +1,11 @@
-# myyellowdolphins
+# toqello-app
 
 Shared front-end bundle for **my.YellowDolphins**, the client portal (beta at `yellowdolphins.io/app`, moving to `my.yellowdolphins.io`).
 
 Every `/app` page in Webflow loads one script from jsDelivr, pinned to a commit and checked with an SRI hash:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/yellowdolphinsagency/myyellowdolphins@<commit-sha>/dist/app.min.js"
+<script src="https://cdn.jsdelivr.net/gh/Toqello/toqello-app@<commit-sha>/dist/app.min.js"
         integrity="sha384-..." crossorigin="anonymous"></script>
 ```
 

@@ -1,7 +1,7 @@
 // Toqello responsible disclosure page (public). Footer script of Webflow page /legal/responsible-disclosure. Static text, no API calls.
 (function(){
 if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location.href}catch(_){}return}
-var LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3844ebe11c20e1da2a5_toqello-logo-kleur.svg',GH='https://github.com/yellowdolphinsagency/myyellowdolphins/security/advisories/new',ST='https://app.toqello.com/.well-known/security.txt';
+var LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3844ebe11c20e1da2a5_toqello-logo-kleur.svg',GH='https://github.com/Toqello/toqello-app/security/advisories/new',ST='https://app.toqello.com/.well-known/security.txt';
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function a(t,h){var l=e('a',null,t);l.href=h;l.target='_blank';l.rel='noopener';return l}
 var css="html,body{margin:0;background:#F4F5F7}#yd-rd{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;box-sizing:border-box;font-family:'Open Sans',Arial,sans-serif;color:#141414}#yd-rd *{box-sizing:border-box}"+
@@ -45,7 +45,7 @@ b.append(sec('What is in scope',[ol([
  'The client portal at app.toqello.com, including its API under /api.',
  'The public signing and consent pages of app.toqello.com.',
  'The Customer Flows script we serve from app.toqello.com.',
- ['The portal\u2019s public code on ',a('GitHub','https://github.com/yellowdolphinsagency/myyellowdolphins'),'.']
+ ['The portal\u2019s public code on ',a('GitHub','https://github.com/Toqello/toqello-app'),'.']
 ]),'Out of scope: our marketing website, our clients\u2019 own websites, and the third-party platforms we build on. Found something in one of those platforms? Please report it to that vendor. Findings without a demonstrated impact (such as a missing header on a page without sensitive actions) and unverified scanner output are out of scope too.']));
 b.append(sec('How to report',[ol([
  ['Report privately through ',a('GitHub private vulnerability reporting',GH),'.'],

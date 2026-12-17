@@ -1,6 +1,6 @@
 // Builds the Customer Flows form script (cf/cf.js -> dist/cf.min.js) and prints the two lines for the client page.
 const { minify } = require('terser'); const fs = require('fs'); const crypto = require('crypto');
-const REPO = process.env.REPO || 'yellowdolphinsagency/myyellowdolphins';
+const REPO = process.env.REPO || 'Toqello/toqello-app';
 (async () => {
   const src = fs.readFileSync(__dirname + '/cf.js', 'utf8');
   const VER = (/var CF_VER = '(cf-[\d.]+)'/.exec(src) || [])[1]; if (!VER) throw 'no CF_VER';

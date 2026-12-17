@@ -2,7 +2,7 @@
 // Use: REF=<commit> node release/release.js   (after the commit is pushed)
 // FONTS=google keeps the old font address, for a release before /cf/fonts/ answers on the portal host
 const fs=require('fs'),cp=require('child_process'),crypto=require('crypto'),R=__dirname+'/../';
-const REF=process.env.REF;if(!/^[a-f0-9]{7,40}$/.test(REF||''))throw 'REF missing';const REPO=process.env.REPO||'yellowdolphinsagency/myyellowdolphins';
+const REF=process.env.REF;if(!/^[a-f0-9]{7,40}$/.test(REF||''))throw 'REF missing';const REPO=process.env.REPO||'Toqello/toqello-app';
 const git=f=>cp.execFileSync('git',['show',REF+':'+f],{cwd:R,maxBuffer:1<<26}),rd=f=>git(f).toString('utf8').trim(),min=s=>s.replace(/\n+/g,'');
 const tag=f=>'<script src="https://cdn.jsdelivr.net/gh/'+REPO+'@'+REF+'/'+f+'" integrity="sha384-'+crypto.createHash('sha384').update(git(f)).digest('base64')+'" crossorigin="anonymous"></script>';
 const fonts=process.env.FONTS=='google'?'<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">':'<style>'+min(rd('release/fonts.css'))+'</style>',noidx='<meta name="robots" content="noindex,nofollow">',noref='<meta name="referrer" content="no-referrer">',color='<meta name="theme-color" content="#FEC800">';

@@ -12,7 +12,7 @@ my.YellowDolphins is a hosted service. Only the version that is live at my.yello
 ## Reporting a vulnerability
 
 Please report security issues privately through GitHub:
-https://github.com/yellowdolphinsagency/myyellowdolphins/security/advisories/new
+https://github.com/Toqello/toqello-app/security/advisories/new
 
 Do not open a public issue, pull request or discussion for a security problem.
 

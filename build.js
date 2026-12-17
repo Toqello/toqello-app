@@ -1,6 +1,6 @@
 // v0.10.0: one shared bundle on jsDelivr; pages keep meta+css in head and a script tag in the footer
 const {minify}=require('terser');const fs=require('fs');const crypto=require('crypto');const P=__dirname+'/src/';
-const REPO=process.env.REPO||'yellowdolphinsagency/myyellowdolphins';
+const REPO=process.env.REPO||'Toqello/toqello-app';
 const app=fs.readFileSync(P+'app.js','utf8');const VER=(/var VER='(v[\d.]+)'/.exec(app)||[])[1];if(!VER)throw 'no VER';
 const css=fs.readFileSync(P+'style.html','utf8').replace(/<style>([\s\S]*?)<\/style>/,(a,c)=>'<style>'+c.replace(/\n+/g,'').replace(/\s*([{};:,>])\s*/g,'$1')+'</style>');
 const meta=fs.readFileSync(P+'meta.html','utf8').trim();
