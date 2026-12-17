@@ -45,6 +45,7 @@ body{margin:0;background:var(--bg);font-family:'Open Sans',Arial,sans-serif;colo
 .ya-al.on{display:flex}
 .ya-al::before{content:'';flex:none;width:18px;height:18px;margin-top:1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center/contain no-repeat}
 .ya-lr{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}.ya-lr .ya-lnk{padding:0;font-size:14px}
+.ya-note{max-width:420px;width:100%;box-sizing:border-box;margin:14px 0 0;font-size:12px;line-height:18px;color:var(--mut)}.ya-note b{color:var(--ink2)}.ya-note a{color:var(--link)}
 .ya-new{margin:16px 0 0;font-size:14px;color:var(--mut);text-align:center}.ya-new a{color:var(--link)}
 .ya-ts{display:flex;justify-content:center;margin-top:12px}
 .ya-foot{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:18px;color:var(--mut);text-align:center}.ya-foot p{margin:0}
