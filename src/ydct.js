@@ -28,7 +28,7 @@ window.YDCT=function(H){var e=H.e;
    if(a.o!=2)r.append(lk(a.o==1?'Give it back':'I\u2019ll do it',a.t,function(b){go(a,'mine','',b)}));return li}
   function lkw(b){var r=e('div','ap-acl');r.style.gridColumn='auto';r.append(b);return r}
   function draw(id){var L=J.l,N=[],open=L.filter(function(a){return a.s=='open'}),dn=L.filter(function(a){return a.s=='done'}).length;
-   if(!open.length){var c=H.card('ap-acf'),f=dn?H.face('done'):null;if(f)c.append(f);c.append(e('h2','ap-h2',dn==L.length?cap(num(dn))+' out of '+num(L.length)+'. Nice work.':dn?'That was your week.':'Nothing on your plate right now.'),e('p','ap-muted','Your next three actions are here on Monday.'));N.push(c)}
+   if(!open.length){var c=H.card('ap-acf'),f=H.face(dn?'done':'empty');if(f)c.append(f);c.append(e('h2','ap-h2',dn==L.length?cap(num(dn))+' out of '+num(L.length)+'. Nice work.':dn?'That was your week.':'Nothing on your plate right now.'),e('p','ap-muted','Your next three actions are here on Monday.'));N.push(c)}
    var ul=e('ul','ap-ac');ul.setAttribute('aria-label','Your actions this week');L.forEach(function(a){ul.append(row(a,a===open[0]))});N.push(ul);
    var w=last(J.p);if(w)N.push(e('p','ap-muted ap-acw',w));box.replaceChildren.apply(box,N);on(1,lead(L));
    if(id&&!FIRST){var li=box.querySelector('li[data-id="'+id+'"]'),b=li&&(li.querySelector('.ap-acl button')||li.querySelector('.ap-btn'));if(b)b.focus()}FIRST=0}
