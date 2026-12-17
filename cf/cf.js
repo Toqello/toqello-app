@@ -7,8 +7,8 @@
    Only textContent is used for text from the server. No secrets live here. */
 (function () {
   'use strict';
-  var CF_VER = 'cf-1.0.7';
-  var API = 'https://my.yellowdolphins.io/api/cf';
+  var CF_VER = 'cf-1.0.8';
+  var API = 'https://app.toqello.com/api/cf';
   var root = document.getElementById('ydcf') || document.querySelector('[data-ydcf]');
   if (!root || root.getAttribute('data-ydcf-ready')) return;
   root.setAttribute('data-ydcf-ready', CF_VER);
