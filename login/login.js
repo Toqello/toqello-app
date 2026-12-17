@@ -12,7 +12,7 @@ w.className='yc-card';w.innerHTML='<div class="yc-body"><p class="yc-kick">Close
 w.querySelector('.yc-o').textContent='We open again at 6:00'+loc+'.';d.append(w);document.body.append(d);document.title='Closed for prep · Toqello';
 setInterval(function(){if(!isClosed())location.reload()},60000)}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
-var VER='v0.103.0',HOOK='/api/a',SK='yd-app-s',SITEKEY='0x4AAAAAAGcVYmf85LHD7lPh',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3966b81c35cfdf28600_toqello-logo-kleur-op-donker.svg';
+var VER='v0.104.0',HOOK='/api/a',SK='yd-app-s',SITEKEY='0x4AAAAAAGcVYmf85LHD7lPh',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3966b81c35cfdf28600_toqello-logo-kleur-op-donker.svg';
 function nx(){var n='';try{n=sessionStorage.getItem('yd-app-next')||'';sessionStorage.removeItem('yd-app-next')}catch(_){}return /^\/app\/(home|kitchen|results|regulars|files|assets|from-you|approve|requests|menu|company|team|me)(#[a-z][a-z-]{1,39})?$/.test(n)?n:'/app/home'}
 try{if(/^[a-f0-9]{32}$/.test(sessionStorage.getItem(SK)||'')){location.replace(nx());return}}catch(_){}
 var H=new URLSearchParams(location.hash.slice(1)),EM=(H.get('e')||'').split('?')[0].trim().toLowerCase().slice(0,120),PC='';
@@ -37,7 +37,7 @@ var note=e('p','ya-note');
 var nb=e('b',null,'Please note: ');
 note.append(nb,'Toqello contains confidential information. You are responsible for keeping your sign-in details private. Suspect that someone is misusing your account? Let us know right away. Your use of Toqello falls under the ',lnk('Terms of service','/legal/terms'),'. Read how we handle your personal data in our ',lnk('privacy notice','/legal/privacy-notice'),'.');
 [['Help','/help'],['Privacy notice','/legal/privacy-notice'],['Terms of service','/legal/terms'],['Responsible disclosure','/legal/responsible-disclosure'],['Status','https://status.toqello.com/']].forEach(function(x){var l=e('a',null,x[0]);l.href=x[1];l.target='_blank';l.rel='noopener';nav.append(l)});
-ft.append(nav,e('p',null,'Toqello \u00b7 YellowDolphins Agency B.V., KVK 42213142 \u00b7 \u00a9 '+new Date().getFullYear()+' \u00b7 '+VER));
+ft.append(nav,e('p',null,'Toqello \u00b7 \u00a9 '+new Date().getFullYear()+' \u00b7 '+VER));
 mc.append(card,note,tsBox);main.append(e('div','lg-sp'),mc,ft);wrap.append(side,main);R.replaceChildren(wrap);
 var TS='',TW=null,WAIT=[];
 function tsInit(){if(window.turnstile){TW=turnstile.render(tsBox,{sitekey:SITEKEY,appearance:'interaction-only','refresh-expired':'auto',callback:function(t){TS=t;var w=WAIT;WAIT=[];w.forEach(function(f){f()})},'expired-callback':function(){TS=''},'error-callback':function(){TS=''}})}else setTimeout(tsInit,200)}tsInit();

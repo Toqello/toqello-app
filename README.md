@@ -1,6 +1,6 @@
 # toqello-app
 
-Shared front-end bundle for **my.YellowDolphins**, the client portal (beta at `yellowdolphins.io/app`, moving to `my.yellowdolphins.io`).
+Shared front-end bundle for **Toqello**, live at `app.toqello.com`.
 
 Every `/app` page in Webflow loads one script from jsDelivr, pinned to a commit and checked with an SRI hash:
 

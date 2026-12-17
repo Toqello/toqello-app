@@ -2,11 +2,11 @@
 
 ## Supported versions
 
-my.YellowDolphins is a hosted service. Only the version that is live at my.yellowdolphins.io is supported. There are no installable releases to patch.
+Toqello is a hosted service. Only the version that is live at app.toqello.com is supported. There are no installable releases to patch.
 
 | Version | Supported |
 | --- | --- |
-| Live (my.yellowdolphins.io) | Yes |
+| Live (app.toqello.com) | Yes |
 | Anything older | No |
 
 ## Reporting a vulnerability
@@ -32,12 +32,12 @@ Helpful details:
 
 ## Scope
 
-This policy covers my.YellowDolphins only. The full responsible disclosure policy is at https://my.yellowdolphins.io/legal/responsible-disclosure
+This policy covers Toqello only. The full responsible disclosure policy is at https://app.toqello.com/legal/responsible-disclosure
 
 In scope:
 
-1. https://my.yellowdolphins.io (portal and its /api)
-2. The public signing and consent pages of my.yellowdolphins.io
+1. https://app.toqello.com (the app and its /api), also reachable at the old address my.yellowdolphins.io
+2. The public signing and consent pages of app.toqello.com
 3. The Customer Flows script served under /cf
 4. The code in this repository
 
@@ -45,7 +45,7 @@ Out of scope:
 
 1. Denial of service, load or volumetric testing
 2. Social engineering, phishing or physical attacks
-3. Our marketing website (www.yellowdolphins.io) and our clients' own websites
+3. Our marketing website (toqello.com) and our clients' own websites
 4. Vulnerabilities in third-party platforms we use; please report those to the vendor
 5. Findings without a demonstrated impact, such as missing headers on static pages, banner disclosure or clickjacking on pages without sensitive actions
 6. Automated scanner output that has not been verified

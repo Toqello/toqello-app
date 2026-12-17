@@ -2,7 +2,7 @@
   "name": "my-yellowdolphins-app",
   "version": "0.10.1",
   "private": true,
-  "description": "Shared front-end bundle for my.YellowDolphins (yellowdolphins.io/app).",
+  "description": "Shared front-end bundle for Toqello (app.toqello.com).",
   "scripts": { "build": "node build.js" },
   "devDependencies": { "terser": "^5.31.0" }
 }
