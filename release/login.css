@@ -41,7 +41,7 @@ body{margin:0;background:var(--bg);font-family:'Open Sans',Arial,sans-serif;colo
 .ya-btn:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ya-btn.ya-lnk,.ya-btn.ya-lnk:hover,.ya-btn.ya-lnk:active,.ya-lnk{background:none;color:var(--link);text-decoration:underline;padding:0 4px;font-weight:600;min-height:44px}
 .ya-row{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.ya-al{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--errbg);color:var(--err);font-size:13px;line-height:19px;font-weight:600;gap:8px;align-items:flex-start}
+.ya-al{display:none;margin-top:10px;text-wrap:balance;padding:10px 12px;border-radius:10px;background:var(--errbg);color:var(--err);font-size:13px;line-height:19px;font-weight:600;gap:8px;align-items:flex-start}
 .ya-al.on{display:flex}
 .ya-al::before{content:'';flex:none;width:18px;height:18px;margin-top:1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center/contain no-repeat}
 .ya-lr{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}.ya-lr .ya-lnk{padding:0;font-size:14px}
