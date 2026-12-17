@@ -13,3 +13,10 @@ html,body{margin:0;background:var(--bg)}body>*:not(#yd-err){display:none!importa
 a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .er-foot{font-size:12px;color:var(--mut);margin:0;text-align:center}
 @media(max-width:480px){.er-card{padding:24px 20px}.er-h1{font-size:38px}}
+html:has(.er-navy),html:has(.er-navy) body{background:#1D335B}#yd-err.er-navy{--focus:#6CC4F0;background:#1D335B;align-items:stretch;justify-content:space-between;width:100%;max-width:1240px;margin:0 auto;padding:28px 24px;min-height:100dvh}
+.er-navy .er-logo{align-self:flex-start}.er-navy .er-logo .er-l{display:none!important}.er-navy .er-logo .er-d{display:block!important}
+.er-lost{display:flex;flex-wrap:wrap;align-items:center;gap:40px 72px}.er-text{flex:1 1 480px;min-width:0}.er-art{flex:1 1 340px;min-width:0}.er-art svg{display:block;width:440px;max-width:100%;height:auto;margin:0 auto}
+.er-navy .er-h1{font-size:clamp(56px,8vw,108px);line-height:.92;letter-spacing:0;margin:0 0 22px;color:#FFFFFF}.er-navy .er-h1 span{display:block;color:#FEC800}
+.er-navy .er-lead{font-size:18px;line-height:28px;color:#FFFFFF;margin:0 0 28px}.er-navy .er-lead a{color:#FFFFFF;text-decoration:underline}.er-navy .er-btn{font-size:16px;min-height:52px;padding:0 30px;margin:0 0 28px}
+.er-navy .er-code{font-size:14px;color:#C8D1DD;margin:0}.er-navy .er-foot{color:#C8D1DD;text-align:left}
+@media(max-width:767px){.er-text,.er-art{flex-basis:100%}.er-art svg{width:240px;margin:0}}
