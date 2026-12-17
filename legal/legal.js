@@ -36,7 +36,7 @@ for(;i<L.length;i++){var s=L[i].replace(/\s+$/,'');
  if(!s.trim()){ul=null;continue}
  if(/^- /.test(s)){if(!ul){ul=e('ul','lg-ul');host().append(ul)}ul.append(e('li',null,s.slice(2)));continue}
  para(s.trim())}
-var pw=e('p','lg-pw');pw.append(document.createTextNode('Toqello \u00b7 YellowDolphins Agency B.V., KVK 42213142 \u00b7 '),a('Terms & Conditions','/legal/terms-conditions'),document.createTextNode(' \u00b7 '),a('Privacy policy','/legal/privacy-policy'),document.createTextNode(' \u00b7 '),a('Responsible disclosure','/legal/responsible-disclosure'));c.append(pw);
+var pw=e('p','lg-pw');pw.append(document.createTextNode('Toqello \u00b7 YellowDolphins Agency B.V., KVK 42213142 \u00b7 '),a('Terms & Conditions','/legal/terms-conditions'),document.createTextNode(' \u00b7 '),a('Privacy notice','/legal/privacy-notice'),document.createTextNode(' \u00b7 '),a('Responsible disclosure','/legal/responsible-disclosure'));c.append(pw);
 }
 draw(D);
 // Terms & Conditions: show the latest published version from the API when it answers; the static copy stays as fallback (also during the night).
