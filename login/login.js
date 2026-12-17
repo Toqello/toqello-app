@@ -1,4 +1,4 @@
-// my.YellowDolphins sign-in page (/app/login), moved out of the Webflow footer on 14 Dec 2026 (v0.84.15, no night closure).
+// Toqello sign-in page (/app/login), moved out of the Webflow footer on 14 Dec 2026 (v0.84.15, no night closure).
 
 (function(){
 if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location.href}catch(_){}return}
@@ -9,10 +9,10 @@ function showClosed(){if(CLO)return;CLO=1;var o=document.getElementById('yd-oops
 var d=document.createElement('div'),at=openAt(),loc='',w=document.createElement('div');d.id='yd-closed';d.setAttribute('role','alert');
 try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz&&tz!='Europe/Amsterdam'){var l=at.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});if(l!='06:00'&&l!='6:00')loc=', that’s '+l+' your time'}}catch(_){}
 w.className='yc-card';w.innerHTML='<div class="yc-body"><p class="yc-kick">Closed · kitchen</p><h1>Closed for prep</h1><p class="yc-t">Our kitchen closes between midnight and 6:00 (Amsterdam time). That’s when we prep: fresh numbers and synced files for your day.</p><p class="yc-o"></p></div>';
-w.querySelector('.yc-o').textContent='We open again at 6:00'+loc+'.';d.append(w);document.body.append(d);document.title='Closed for prep · my.YellowDolphins';
+w.querySelector('.yc-o').textContent='We open again at 6:00'+loc+'.';d.append(w);document.body.append(d);document.title='Closed for prep · Toqello';
 setInterval(function(){if(!isClosed())location.reload()},60000)}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
-var VER='v0.98.0',HOOK='/api/a',SK='yd-app-s',SITEKEY='0x4AAAAAAGcVYmf85LHD7lPh',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg';
+var VER='v0.99.0',HOOK='/api/a',SK='yd-app-s',SITEKEY='0x4AAAAAAGcVYmf85LHD7lPh',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3ad5456bd53c636486f_toqello-beeldmerk-navy.svg';
 function nx(){var n='';try{n=sessionStorage.getItem('yd-app-next')||'';sessionStorage.removeItem('yd-app-next')}catch(_){}return /^\/app\/(home|kitchen|results|regulars|files|assets|from-you|approve|requests|menu|company|team|me)(#[a-z][a-z-]{1,39})?$/.test(n)?n:'/app/home'}
 try{if(/^[a-f0-9]{32}$/.test(sessionStorage.getItem(SK)||'')){location.replace(nx());return}}catch(_){}
 var H=new URLSearchParams(location.hash.slice(1)),EM=(H.get('e')||'').split('?')[0].trim().toLowerCase().slice(0,120),PC='';
@@ -20,18 +20,18 @@ try{if(location.hash||location.search)history.replaceState(null,'','/app/login')
 var MSG='';try{MSG=sessionStorage.getItem('yd-app-msg')||'';sessionStorage.removeItem('yd-app-msg')}catch(_){}
 var DK='yd-dev',DV='';try{DV=localStorage.getItem(DK)||''}catch(_){}if(!/^[a-f0-9]{32}$/.test(DV))DV='';
 function dset(v){try{if(/^[a-f0-9]{32}$/.test(v||''))localStorage.setItem(DK,v);else localStorage.removeItem(DK)}catch(_){}DV=/^[a-f0-9]{32}$/.test(v||'')?v:''}
-document.title='Sign in · my.YellowDolphins';
+document.title='Sign in · Toqello';
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 var R=document.getElementById('yd-app');if(!R){R=e('div');R.id='yd-app';document.body.insertBefore(R,document.body.firstChild)}
 function post(b){return fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(cl503).then(function(r){return r.text().then(function(t){try{return JSON.parse(t)}catch(_){return{}}})})}
-var wrap=e('div','lg'),side=e('aside','lg-side'),img=e('img');img.src=LOGO;img.alt='YellowDolphins';img.width=56;img.height=56;
-side.append(img,e('p','lg-kick','my.YellowDolphins'),e('h2','lg-big','Your kitchen, one table'),e('p','lg-txt','Everything we cook up together, in one place.'),e('p','lg-tag','Prep first. Then cook.'));
-var main=e('main','lg-main'),card=e('section','lg-card'),tsBox=e('div','ya-ts'),ft=e('p','ya-foot','my.YellowDolphins by YellowDolphins Agency B.V.');ft.append(e('br'),document.createTextNode('© '+new Date().getFullYear()+' · '+VER));
+var wrap=e('div','lg'),side=e('aside','lg-side'),img=e('img');img.src=LOGO;img.alt='';img.width=60;img.height=70;
+side.append(img,e('p','lg-kick','Toqello'),e('h2','lg-big','Your kitchen, one table'),e('p','lg-txt','Everything we cook up together, in one place.'),e('p','lg-tag','Prep first. Then cook.'));
+var main=e('main','lg-main'),card=e('section','lg-card'),tsBox=e('div','ya-ts'),ft=e('p','ya-foot','Toqello · YellowDolphins Agency B.V., KVK 42213142');ft.append(e('br'),document.createTextNode('© '+new Date().getFullYear()+' · '+VER));
 function lnk(t,h){var a=e('a',null,t);a.href=h;a.target='_blank';a.rel='noopener';a.style.color='var(--link,#0A6FA3)';return a}
 var note=e('p');note.style.cssText='max-width:440px;width:100%;box-sizing:border-box;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--note-bg,#FFFFFF);border:1px solid var(--line,#E3E6EB);font-size:13px;line-height:20px;color:var(--note-ink,#3A4352)';
 var nb=e('b',null,'Please note: ');nb.style.color='var(--ink,#141414)';
-note.append(nb,'my.YellowDolphins contains confidential information. You are responsible for keeping your sign-in details private. Suspect that someone is misusing your account? Let your YellowDolphins contact know right away. Your use of my.YellowDolphins falls under the ',lnk('Terms & Conditions','https://my.yellowdolphins.io/legal/terms-conditions'),' agreed with your company. Read how we handle your personal data in our ',lnk('Privacy policy','https://my.yellowdolphins.io/legal/privacy-policy'),'.');
-[['Terms & Conditions','/legal/terms-conditions'],['Privacy policy','/legal/privacy-policy'],['Responsible disclosure','/legal/responsible-disclosure'],['Status','https://status.yellowdolphins.io/']].forEach(function(x){var l=e('a',null,x[0]);l.href=x[1];l.target='_blank';l.rel='noopener';l.style.color='inherit';ft.append(document.createTextNode(' · '),l)});
+note.append(nb,'Toqello contains confidential information. You are responsible for keeping your sign-in details private. Suspect that someone is misusing your account? Let us know right away. Your use of Toqello falls under the ',lnk('Terms & Conditions','/legal/terms-conditions'),' agreed with your company. Read how we handle your personal data in our ',lnk('Privacy policy','/legal/privacy-policy'),'.');
+[['Terms & Conditions','/legal/terms-conditions'],['Privacy policy','/legal/privacy-policy'],['Responsible disclosure','/legal/responsible-disclosure'],['Status','https://status.toqello.com/']].forEach(function(x){var l=e('a',null,x[0]);l.href=x[1];l.target='_blank';l.rel='noopener';l.style.color='inherit';ft.append(document.createTextNode(' · '),l)});
 main.append(card,note,tsBox,ft);wrap.append(side,main);R.replaceChildren(wrap);
 var TS='',TW=null,WAIT=[];
 function tsInit(){if(window.turnstile){TW=turnstile.render(tsBox,{sitekey:SITEKEY,appearance:'interaction-only','refresh-expired':'auto',callback:function(t){TS=t;var w=WAIT;WAIT=[];w.forEach(function(f){f()})},'expired-callback':function(){TS=''},'error-callback':function(){TS=''}})}else setTimeout(tsInit,200)}tsInit();
@@ -56,7 +56,7 @@ function stepEmail(){card.replaceChildren(e('h1','ya-h1','Sign in'),e('p','ya-le
  function go(){var v=f.i.value.trim().toLowerCase();if(!RE.test(v)){say('Enter a valid email address.');f.i.focus();return}
   if(cdLeft(v)>0){EM=v;stepCode('');return}b.disabled=true;b.textContent='Sending…';say('');askCode(v).then(function(j){b.disabled=false;b.textContent='Send me a code';if(botMsg(j)){say('We could not confirm you are human. Reload the page and try again.');return}EM=v;stepCode('')}).catch(function(){b.disabled=false;b.textContent='Send me a code';say('Sending failed. Check your connection, reload the page and try again.')})}
  b.onclick=go;f.i.addEventListener('keydown',function(ev){if(ev.key=='Enter')go()});if(MSG){say(MSG);MSG=''}f.i.focus()}
-function stepCode(code){card.replaceChildren(e('h1','ya-h1','Check your inbox'),e('p','ya-lead','If '+EM+' has access to my.YellowDolphins, we have sent you a six-digit code. It works for five minutes. Nothing after a minute? Check your spam folder.'));
+function stepCode(code){card.replaceChildren(e('h1','ya-h1','Check your inbox'),e('p','ya-lead','If '+EM+' has access to Toqello, we have sent you a six-digit code. It works for five minutes. Nothing after a minute? Check your spam folder.'));
  var f=field('Six-digit code','ya-c','text',code);f.i.inputMode='numeric';f.i.autocomplete='one-time-code';f.i.maxLength=6;card.append(f.w);
  var rl=e('label'),cb=e('input'),rt=e('span');cb.type='checkbox';cb.id='ya-rd';cb.checked=!!DV;cb.style.cssText='width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--yel,#FEC800)';rl.htmlFor='ya-rd';rl.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:15px;line-height:22px;cursor:pointer';
  rt.append(e('b',null,'Remember this device for 30 days'),e('br'),e('span',null,"Only on a computer or phone you don't share."));rt.lastChild.style.cssText='font-size:13px;color:var(--mut,#5B6577)';rt.firstChild.style.fontWeight='600';rl.append(cb,rt);card.append(rl);

@@ -1,4 +1,4 @@
-// my.YellowDolphins consent page (/app/consent), moved out of the Webflow footer on 14 Dec 2026 (v0.84.15, no night closure).
+// Toqello consent page (/app/consent), moved out of the Webflow footer on 14 Dec 2026 (v0.84.15, no night closure).
 (function(){
 if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location.href}catch(_){}return}
 var VER='v0.84.15',HOOK='/api/cp',TK='yd-cn-t',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg';
@@ -25,7 +25,7 @@ function isClosed(){return false}
 var TM=/^#?([a-fA-F0-9]{64})/.exec(location.hash||''),T=TM?TM[1].toLowerCase():'';if(/^[a-f0-9]{64}$/.test(T)){try{sessionStorage.setItem(TK,T)}catch(_){}}else{try{T=sessionStorage.getItem(TK)||''}catch(_){T=''}}
 try{if(location.hash||location.search)history.replaceState(null,'','/app/consent')}catch(_){}
 var L='en',X={
- en:{t:'Consent · my.YellowDolphins',kick:function(c){return c+' asks for your consent'},h:'May we use your photo?',hv:'May we use your video?',hi:function(n){return n?'Hi '+n+',':'Hi,'},
+ en:{t:'Consent · Toqello',kick:function(c){return c+' asks for your consent'},h:'May we use your photo?',hv:'May we use your video?',hi:function(n){return n?'Hi '+n+',':'Hi,'},
   intro:function(c){return c+' would like to use images in which you appear:'},for_:'For',where:'Where',long:'How long',until:'Until you withdraw it',terms:'Consent for the use of images',ok:'Approve',no:'Decline',
   small:function(c){return 'Your choice, the time and your IP address are saved as proof for '+c+(/\.$/.test(c)?'':'.')+' You receive a confirmation by email.'},play:'Tap to play',loading:'Loading…',fail:'Could not load this file.',
   wait:'Saving…',err:'Saving failed. Check your connection and try again.',
@@ -36,7 +36,7 @@ var L='en',X={
   badH:'Something is missing',badP:'Open the link from the email again. If that does not work, contact the company that sent you the email.',errH:'Something went wrong',errP:'We could not load this page right now. Try again in a few minutes.',
   slowP:'That was a lot of tries in a short time. Wait a minute and try again.',closedH:'Closed for prep',closedP:'This page is available again from 6:00 (Amsterdam time). Your link keeps working until then.',
   pw:'Proudly powered by'},
- nl:{t:'Toestemming · my.YellowDolphins',kick:function(c){return c+' vraagt je toestemming'},h:'Mogen we je foto gebruiken?',hv:'Mogen we je video gebruiken?',hi:function(n){return n?'Hoi '+n+',':'Hoi,'},
+ nl:{t:'Toestemming · Toqello',kick:function(c){return c+' vraagt je toestemming'},h:'Mogen we je foto gebruiken?',hv:'Mogen we je video gebruiken?',hi:function(n){return n?'Hoi '+n+',':'Hoi,'},
   intro:function(c){return c+' wil graag beeldmateriaal gebruiken waarop jij te zien bent:'},for_:'Voor',where:'Waar',long:'Hoe lang',until:'Tot je het intrekt',terms:'Toestemming voor het gebruik van beeldmateriaal',ok:'Toestemming geven',no:'Afwijzen',
   small:function(c){return 'Je keuze, het tijdstip en je IP-adres worden als bewijs bewaard voor '+c+(/\.$/.test(c)?'':'.')+' Je krijgt een bevestiging per e-mail.'},play:'Tik om af te spelen',loading:'Laden…',fail:'Dit bestand kon niet worden geladen.',
   wait:'Opslaan…',err:'Opslaan is mislukt. Controleer je verbinding en probeer het opnieuw.',
@@ -54,7 +54,7 @@ var TERMS={
 function post(b){b.t=T;return fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}
 function pj(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}j._st=r.status;return j})}
 function shell(){var c=e('div','cn-card');W.replaceChildren(c);return c}
-function pw(c){var p=e('p','cn-pw'),i=e('img'),a=e('a',null,'Cooked up by YellowDolphins, the B2B marketing kitchen.');i.src=LOGO;i.alt='';i.width=32;i.height=32;a.href='https://yellowdolphins.io/?utm_source=myyld&utm_medium=web&utm_campaign=myyld_consent_page&utm_content=footer_credit';a.target='_blank';a.rel='noopener';p.append(i,a);c.append(p)}
+function pw(c){var p=e('p','cn-pw'),a=e('span',null,'This page runs on Toqello.');p.append(a);c.append(p)}
 function msg(ic,cls,h,p){var c=shell(),d=e('div','cn-done');d.append(e('div','cn-ic '+cls,ic),e('h1','cn-h1',h),e('p','cn-p',p));c.append(d);pw(c);document.title=tx().t}
 function nlang(){var n=(navigator.language||'').toLowerCase();return n.indexOf('nl')==0?'nl':'en'}
 function when(s){var d=new Date(s);if(!s||isNaN(d))return'';try{return d.toLocaleString(L=='nl'?'nl-NL':'en-US',{timeZone:'Europe/Amsterdam',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(_){return d.toLocaleString()}}
