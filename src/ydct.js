@@ -46,7 +46,7 @@ window.YDCT=function(H){var e=H.e;
     if(!th.length){H.toast(['Add a theme','A season needs at least one theme.']);T[0].focus();return}
     sv.setAttribute('aria-busy','true');q(o).then(function(){ED=0;H.toast(['Draft saved',S.ok?'Approve it when you are happy with it.':'Your approver can now start it.']);return load()}).catch(err).then(function(){sv.removeAttribute('aria-busy')})};
    sb.hidden=false;sb.replaceChildren(f);sg.focus()}
-  function load(){return H.call({a:'ssl'}).then(function(j){if(!j||!j.ok){sb.hidden=true;return}S=j;show()}).catch(function(){sb.hidden=true})}
+  function load(){return H.call({a:'ssl'}).then(function(j){if(!j||!j.ok){sb.hidden=true;return}S=j;show();if(S.a&&!S.a.next)document.querySelectorAll('.ap-sprint').forEach(function(c){var g=c.parentNode;c.remove();if(g&&g.classList.contains('ap-grid'))g.classList.add('ap-grid1')})}).catch(function(){sb.hidden=true})}
   sb.hidden=true;load();return sb}
  function mount(box,on){css();var J=null,FIRST=1,ask='',SS=season();
   function load(){return H.call({a:'ctl'}).then(function(j){if(!j||!j.ok||!j.on||!Array.isArray(j.l)||!j.l.length){on(0);return}J=j;draw()}).catch(function(){on(0)})}

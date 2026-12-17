@@ -60,16 +60,16 @@ function sum(o,ms){var t=0;ms.forEach(function(m){t+=+(o&&o[m])||0});return t}
 function vOverview(){var st=D.st||{},m12=monthsBack(12),g=e('div','rg-grid');
  var on=nOn(qList()),c1=card(),s1=sum(st.onbAt,m12),d1=sum(st.onbDone,m12),k1=e('div','rg-kpi');
  [[s1,'Invited, last 12 months'],[d1,'Completed'],[s1?Math.round(d1/s1*100)+'%':'–','Completion rate']].forEach(function(x){var d=e('div');d.append(e('b',null,String(x[0])),e('span',null,x[1]));k1.append(d)});
- c1.append(e('h2','ap-h2','Onboarding'),e('p','ap-muted','New customers get a short welcome in steps, about a minute. Their answers go straight into your Marketing CRM.'),k1,e('p','rg-cnt',on+' of 8 questions on'));
+ c1.append(e('h2','ap-h2','Onboarding'),e('p','ap-muted','New customers get a short welcome in steps, about a minute. Their answers go straight into your CRM.'),k1,e('p','rg-cnt',on+' of 8 questions on'));
  var u1=pgUrl('o');if(u1)c1.append(e('p','rg-url',u1));var b1=e('button','ap-btn ap-sm ap-ghost','Edit onboarding');b1.type='button';b1.style.marginTop='12px';b1.onclick=function(){TAB='onb';try{history.replaceState(null,'','#onb')}catch(_){}draw()};c1.append(b1);
  var n=st.n||{},p=0,pa=0,dd=0;m12.forEach(function(m){var x=n[m];if(x){p+=+x.p||0;pa+=+x.pa||0;dd+=+x.d||0}});var tot=p+pa+dd,c2=card(),k2=e('div','rg-kpi');
  var cs=st.cs||{},cn=0,cv=0;m12.forEach(function(m){var x=cs[m];if(x){cn+=+x.n||0;cv+=+x.s||0}});
  [[cn?(cv/cn).toFixed(1).replace(/\.0$/,'')+' / 5':'–','Project score, last 12 months'],[tot?String(Math.round((p-dd)/tot*100)):'–','NPS, last 12 months'],[cn+tot,'Answers']].forEach(function(x){var d=e('div');d.append(e('b',null,String(x[0])),e('span',null,x[1]));k2.append(d)});
  c2.append(e('h2','ap-h2','Feedback'),e('p','ap-muted','After a delivered project a score from 1 to 5, twice a year the NPS. A low score gives your account manager a call task, happy customers get your review link.'),k2,e('p','rg-cnt',ST.rev?'Review link set':'No review link yet'));
  var u2=pgUrl('n');if(u2)c2.append(e('p','rg-url',u2));var b2=e('button','ap-btn ap-sm ap-ghost','Edit feedback');b2.type='button';b2.style.marginTop='12px';b2.onclick=function(){TAB='nps';try{history.replaceState(null,'','#nps')}catch(_){}draw()};c2.append(b2);
- g.append(c1,c2);BOX.append(g);if(st.u)BOX.append(e('p','ap-hint2','Numbers from your Marketing CRM, updated every night.'))}
+ g.append(c1,c2);BOX.append(g);if(st.u)BOX.append(e('p','ap-hint2','Numbers from your CRM, updated every night.'))}
 function vOnb(){var c=card(),L=qList(),cnt=e('p','rg-cnt');function upd(){ST.onb.qs=L.map(function(q){return{k:q.k,on:q.on,req:q.req}});cnt.textContent=nOn(L)+' of 8 questions on'+(nOn(L)>=8?'. Switch one off to add another.':'');bar()}
- c.append(e('h2','ap-h2','Questions'),e('p','ap-muted','Pick up to 8 questions. They appear one per screen, in this order. Every answer is saved in your Marketing CRM straight away.'),cnt);
+ c.append(e('h2','ap-h2','Questions'),e('p','ap-muted','Pick up to 8 questions. They appear one per screen, in this order. Every answer is saved in your CRM straight away.'),cnt);
  var sk=sw(ST.onb.skipKnown!==0,!ED,'Skip questions we already know the answer to'),r=e('label','rg-sw2');r.append(sk.w,e('span',null,'Skip questions we already know the answer to'));sk.i.onchange=function(){ST.onb.skipKnown=sk.i.checked?1:0;bar()};var sd=e('div','rg-sec');sd.append(r);c.append(sd);
  var list=e('div','rg-sec');c.append(list);
  function drawList(){list.replaceChildren();L.forEach(function(q,ix){var row=e('div','rg-q'),s=sw(q.on,!ED||(!q.on&&nOn(L)>=8),'Ask: '+QN[q.k]),nm=e('div','rg-nm',QN[q.k]);if(QNOTE[q.k])nm.append(e('small',null,QNOTE[q.k]));var ctl=e('div','rg-ctl'),rq=e('input');rq.type='checkbox';rq.checked=!!q.req;rq.disabled=!ED||!q.on;var rl=e('label');rl.append(rq,document.createTextNode('Required'));
