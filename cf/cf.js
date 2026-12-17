@@ -1,4 +1,4 @@
-/* my.YellowDolphins Customer Flows form (onboarding wizard and NPS) for client websites.
+/* Toqello Customer Flows form (onboarding wizard and NPS) for client websites.
    Usage: <div id="ydcf" data-flow="onb"></div> plus this script (pinned commit + SRI).
    Styling contract: inherits font and colour from the page; base CSS sits in @layer ydcf, so any site CSS wins
    (except choice chips and score buttons since cf-1.0.6, scoped to .ydcf so a site button reset cannot hide them);
@@ -7,7 +7,7 @@
    Only textContent is used for text from the server. No secrets live here. */
 (function () {
   'use strict';
-  var CF_VER = 'cf-1.0.8';
+  var CF_VER = 'cf-1.0.9';
   var API = 'https://app.toqello.com/api/cf';
   var root = document.getElementById('ydcf') || document.querySelector('[data-ydcf]');
   if (!root || root.getAttribute('data-ydcf-ready')) return;
@@ -117,7 +117,7 @@
     if (look.square === true) v += '--ydcf-pill:' + (typeof look.radius === 'number' && look.radius >= 0 && look.radius <= 32 ? Math.round(look.radius) : 12) + 'px;';
     if (v && !BARE) { var old = document.getElementById('ydcf-css-client'); if (old) old.remove(); addCss('ydcf-css-client', '.ydcf{' + v + '}') }
     clear(root);
-    var foot = el('p', { cls: 'ydcf-foot' }, [el('a', { href: 'https://yellowdolphins.io/?utm_source=customer_flows&utm_medium=referral', target: '_blank', rel: 'noopener' }, [document.createTextNode('Powered by '), el('b', { text: 'my.YellowDolphins' })])]);
+    var foot = el('p', { cls: 'ydcf-foot' }, [el('a', { href: 'https://toqello.com/?utm_source=customer_flows&utm_medium=referral', target: '_blank', rel: 'noopener' }, [document.createTextNode('Powered by '), el('b', { text: 'Toqello' })])]);
     if (layout === 'split') {
       var aside = el('div', { cls: 'ydcf-aside', 'aria-hidden': look.img ? null : 'true' });
       if (typeof look.img === 'string' && /^https:\/\/[^\s"<>]{4,300}$/.test(look.img)) aside.appendChild(el('img', { src: look.img, alt: look.imgAlt || '', loading: 'lazy', referrerpolicy: 'no-referrer' }));
