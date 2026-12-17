@@ -15,7 +15,7 @@ const err=n=>({head:[noidx,color,fonts,theme,'<style>'+min(rd('release/err.css')
 P['6b12e5defe3a71ad01b8d74b']=err(404);P['6b12e5defe3a71ad01b8d76d']=err(403);
 const one={head:noidx+noref+'\n'+fonts+'\n'+only},pub=noref+'\n'+fonts+'\n'+only;
 P['6b1c5cdb5b9a2426b2eea20e']=Object.assign({footer:tag('sign/sign.js')},one);P['6b1406f1816157643c854823']=Object.assign({footer:tag('consent/consent.js')},one);
-P['6b1d070a656ae7344611d34d']={head:pub,footer:tag('legal/tc-v2.js')+'\n'+tag('legal/legal.js')};P['6b1d070a828f9a65a6fa0db0']={head:pub,footer:tag('legal/privacy-v3.js')+'\n'+tag('legal/legal.js')};P['6b1d033bbe588d3609f9a7c8']={head:pub,footer:tag('rd/rd.js')};
+P['6b1d070a656ae7344611d34d']={head:pub,footer:tag('legal/tc-v2.js')+'\n'+tag('legal/legal.js')};P['6b1d070a828f9a65a6fa0db0']={head:pub,footer:tag('legal/privacy-v4.js')+'\n'+tag('legal/legal.js')};
 const out=[];Object.keys(P).forEach(id=>['head','footer'].forEach(l=>out.push({label:id+' '+l,set_page_freeform_code:{page_id:id,location:l,content:P[id][l]}})));
 fs.mkdirSync(R+'out2',{recursive:true});fs.writeFileSync(R+'out2/release.json',JSON.stringify(out,null,1));
 console.log(Object.keys(P).length+' pages, '+out.length+' blocks, largest '+Math.max(...out.map(x=>x.set_page_freeform_code.content.length))+' characters');
