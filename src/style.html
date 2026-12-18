@@ -10,8 +10,11 @@
 .ap-thm:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ap-thm svg{width:20px;height:20px}
 .ap-thmd{position:absolute;top:24px;right:24px;z-index:4}
+.ap-hlpd{position:absolute;top:24px;right:72px;z-index:4}
+.ap-hlpb{text-decoration:none}
+.ap-hlpb[hidden]{display:none}
 .ap-topr{display:flex;align-items:center;gap:8px}
-@media(max-width:900px){.ap-thmd{display:none}}
+@media(max-width:900px){.ap-thmd,.ap-hlpd{display:none}}
 .ap-thmo{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ap-thmo label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--d-line);border-radius:10px;cursor:pointer;font-size:15px;background:var(--d-card)}
 .ap-thmo label:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
