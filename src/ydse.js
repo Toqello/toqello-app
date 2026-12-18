@@ -27,7 +27,7 @@ function table(L,act){var t=e('table','se-t'),h=e('thead'),r=e('tr'),b=e('tbody'
   td('Theme',document.createTextNode(x.t));td('Searches a month',document.createTextNode(nf(x.v)),'n');td('How hard',q?chip(q[0],q[1]):document.createTextNode('Not known yet'));
   var s=e('span');s.style.cssText='display:inline-flex;flex-wrap:wrap;gap:6px';if(x.s=='check')s.append(chip('We check it first','ap-cs2'));else{s.append(chip(p[0],p[1]));if(x.ai)s.append(chip('AI answer in Google','ap-cs1'))}td('Where you are',s);
   if(act)td('',act(x),'act');b.append(w)});return t}
-function view(){css();document.title='Search & AI · Toqello';head('Stations','Search & AI','What buyers search for, where your site shows up, and what to do next.');var bk=e('a','ap-lk','‹ All stations');bk.href='/app/stations';bk.style.cssText='display:inline-block;margin:-8px 0 16px';var box=e('div');V.append(bk,box);var fz=H.face?H.face('look'):null,hx=V.querySelector('.ap-h1');if(fz&&hx)hx.after(fz);box.append(e('p','ap-muted','Loading…'));
+function view(){css();document.title='Search & AI · Toqello';head('Stations','Search & AI','What buyers search for, where your site shows up, and what to do next.');var bk=e('a','ap-lk','‹ All stations');bk.href='/app/stations';bk.style.cssText='display:inline-block;margin:-8px 0 16px';var box=e('div');V.append(bk,box);var fz=H.face?H.face('look'):null,hx=V.querySelector('.ap-h1');if(fz&&hx)hx.after(fz);box.append((window.YDLD?window.YDLD('Getting it ready…',1):e('p','ap-muted','Getting it ready…')));
  Promise.all([nc({a:'sef'}),H.ck()]).then(function(R){var j=R[0];if(!j||!j.ok)throw j;draw(box,j,!!(R[1]&&R[1].on))}).catch(function(z){if(z!='auth')box.replaceChildren(e('p','ap-muted',z&&z.reason=='role'?'This station isn’t open for your role. Ask the approver at your company.':'This station didn’t open. Nothing is lost. Try again in a few minutes.'))})}
 function draw(box,j,ck){box.replaceChildren();function again(){draw(box,j,ck)}function upd(r){['th','tips','dom','co'].forEach(function(k){if(r[k])j[k]=r[k]});again()}
  var dr=j.th.filter(function(x){return x.s=='draft'}),on=j.th.filter(function(x){return x.s=='approved'||x.s=='check'});
@@ -59,7 +59,7 @@ function results(box){css();nc({a:'sef'}).then(function(j){if(!j||!j.ok||!box.is
  var O=L.filter(function(x){return !x.p||x.p>10});if(O.length){c.append(e('h3','ap-h3 se-h','Where you can win'),table(O,null))}
  var a=e('a','ap-more','Open Search & AI for your next steps');a.href='/app/stations#search';a.style.cssText='display:inline-block;margin-top:16px';c.append(a);box.append(c)}).catch(function(){})}
 // Staff: themes per company, drafts and what the client added
-function kitchen(cid){css();var c=card();c.append(e('h2','ap-h2','Search & AI themes'));var b=e('div');c.append(b);b.append(e('p','ap-muted','Loading…'));
+function kitchen(cid){css();var c=card();c.append(e('h2','ap-h2','Search & AI themes'));var b=e('div');c.append(b);b.append((window.YDLD?window.YDLD('Getting it ready…',0):e('p','ap-muted','Getting it ready…')));
  function q(o){return kc(Object.assign({c:cid},o)).then(function(j){if(!j||!j.ok)throw j;return j})}
  function act(t,d,ms){return function(ev){var x=ev.currentTarget;x.disabled=true;q({a:'kst',d:d,t:t}).then(function(j){toast(ms);show(j)}).catch(function(z){x.disabled=false;fail(z)})}}
  function show(j){b.replaceChildren();var G={check:['Added by the client, check first',1],draft:['Waiting for the client',0],approved:['Approved',0]};if(!j.th.some(function(x){return G[x.s]}))b.append(e('p','ap-muted','No themes yet.'));

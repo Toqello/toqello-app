@@ -74,7 +74,7 @@ window.YDCT=function(H){var e=H.e;
    if(id&&!FIRST){var li=box.querySelector('li[data-id="'+id+'"]'),b=li&&(li.querySelector('.ap-acl button')||li.querySelector('.ap-btn'));if(b)b.focus()}FIRST=0}
   return load()}
  // Staff, on the page of one company: the two switches and this week
- function kitchen(cid,kc){var c=H.card(),b=e('div');c.append(e('h2','ap-h2','Counter'),b);b.append(e('p','ap-muted','Loading\u2026'));
+ function kitchen(cid,kc){var c=H.card(),b=e('div');c.append(e('h2','ap-h2','Counter'),b);b.append((window.YDLD?window.YDLD('Getting it ready…',0):e('p','ap-muted','Getting it ready…')));
   function q(o){return kc(Object.assign({c:cid},o)).then(function(j){if(!j||!j.ok)throw j&&j.reason||0;return j})}
   function sw(k,t,h,v,off){var l=e('label','kc-ck'),i=e('input'),x=e('span');l.style.margin='0 0 12px';i.type='checkbox';i.checked=!!v;i.disabled=!!off;x.append(e('b',null,t),e('br'),h);l.append(i,x);
    i.onchange=function(){var o={a:'kcx'},w=i.checked;o[k]=w?1:0;i.disabled=true;q(o).then(function(j){H.toast(['Saved',t+(w?' is on.':' is off.')]);show(j);var n=b.querySelector('input[data-k='+k+']');if(n)n.focus()}).catch(function(z){if(z=='auth')return;i.checked=!w;i.disabled=false;H.toast(['That did not save',z=='table'?'The counter is not set up in the database yet.':'Nothing changed. Try again in a moment.'])})};i.dataset.k=k;return l}

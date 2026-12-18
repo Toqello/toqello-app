@@ -14,7 +14,7 @@ function css(){if(document.getElementById('yp-css'))return;var s=e('style');s.id
  '.yp-t{display:grid;gap:8px;margin:6px 0 14px}.yp-t label{display:flex;gap:10px;align-items:center;border:1px solid var(--d-line,#E3E6EB);border-radius:12px;padding:10px 12px;min-height:44px}.yp-t label b{margin-left:auto;white-space:nowrap}'+
  '.yp-rv{border:2px solid var(--navy,#1D335B);border-radius:14px;padding:16px;margin:16px 0}.yp-rv ul{margin:8px 0 12px;padding-left:18px}.yp-rv li{margin:4px 0}.yp-now dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:8px 0 0}.yp-now dt{color:var(--d-mut,#5B6577)}.yp-now dd{margin:0;font-weight:600}'+
  '.yp-o{border-top:1px solid var(--d-line,#E3E6EB);padding:10px 0}.yp-o p{margin:2px 0}';document.head.append(s)}
-function view(V,opt){css();opt=opt||{};var root=e('div');V.append(root);root.append(e('p','ap-muted','Loading…'));
+function view(V,opt){css();opt=opt||{};var root=e('div');V.append(root);root.append((window.YDLD?window.YDLD('Getting it ready…',1):e('p','ap-muted','Getting it ready…')));
  load().then(function(j){draw(root,j,opt)}).catch(function(z){if(z=='auth')return;root.replaceChildren(e('p','ap-muted','We couldn’t fetch your plan just now. Reload the page to try again.'))})}
 function draw(root,j,opt){root.replaceChildren();var S=j.sub,P=j.plans||[],T=j.tiers||[],can=H.isOA()||H.isCS(),money=!!j.money,BL=S&&S.billing=='month'?'month':'year',cur=P.filter(function(x){return S&&x.k==S.plan})[0];
  if(!S){root.append(e('p','ap-muted','Your plan shows here once it is set up.'));return}
