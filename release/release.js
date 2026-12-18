@@ -12,7 +12,7 @@ const app={head:rd('src/meta.html')+'\n'+fonts+'\n'+rd('oops/oops.css'),footer:r
 ['6b214ec1df0410deffd9946e','6b21698715cbba27077d1523','6b1aefc2c191538a5a05100a','6b1a55461ee196a1375df2fe','6b17e61b0910cb7f8735e35c','6b12e5defe3a71ad01b8d76f','6b12e5defe3a71ad01b8d76e','6b12e5defe3a71ad01b8d76c','6b12e5defe3a71ad01b8d76b','6b12e5defe3a71ad01b8d76a','6b12e5defe3a71ad01b8d769','6b12e5defe3a71ad01b8d768','6b12e5defe3a71ad01b8d767'].forEach(id=>{P[id]=app});
 P['6b12e5defe3a71ad01b8d766']={head:[noidx,color,fonts,theme,'<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>','<style>'+min(rd('release/login.css'))+'</style>'].join('\n'),footer:tag('login/login.js')};
 const one={head:noidx+noref+'\n'+fonts+'\n'+only},pub=noref+'\n'+fonts+'\n'+only;
-P['6b1c5cdb5b9a2426b2eea20e']=Object.assign({footer:tag('sign/sign.js')},one);P['6b1406f1816157643c854823']=Object.assign({footer:tag('consent/consent.js')},one);
+P['6b1c5cdb5b9a2426b2eea20e']=Object.assign({footer:tag('sign/sign.js')},one);P['6b1406f1816157643c854823']=Object.assign({footer:tag('consent/consent.js')},one);P['6b255fba11dd1e90bee8f481']=Object.assign({footer:tag('review/review.js')},one);
 
 const out=[];Object.keys(P).forEach(id=>['head','footer'].forEach(l=>out.push({label:id+' '+l,set_page_freeform_code:{page_id:id,location:l,content:P[id][l]}})));
 fs.mkdirSync(R+'out2',{recursive:true});fs.writeFileSync(R+'out2/release.json',JSON.stringify(out,null,1));
