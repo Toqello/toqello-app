@@ -7,7 +7,7 @@ var S=[
  ['slack','Slack channels','The client channel and our internal channel, with the bot in both.',[['ext','Client channel shared (Slack Connect)'],['int','Internal channel made'],['bot','Bot in both channels']]],
  ['sprint','Sprint plan','The first sprint plan, sent for an OK.',[['plan','Plan built'],['sent','Sent for OK']]],
  ['crm','CRM (Brevo)','The client’s own Brevo, the sender and the mail records. The records go to the client as a task.',[['account','Brevo account made in the client’s name'],['key','API key added in n8n (CODE_Brevo)'],['sender','Sender added in Brevo'],['dns','Mail records entered below'],['fields','MYYLD lists and fields made'],['pipeline','Pipeline stages 1 to 7 with win chances'],['users','Users on their sign-in email']]],
- ['signals','Signals (Stairoids)','The workspace, the keys and the Signals proposal. The tracking code goes to the client as a task.',[['workspace','Workspace made'],['key','Keys added in n8n'],['proposal','Signals proposal sent for OK'],['tracker','Tracking code entered below'],['page','LinkedIn page connected']]],
+ ['signals','Signals (Stairoids)','The workspace, the keys and the Signals proposal. The tracking code goes to the client as a task.',[['workspace','Workspace made'],['key','Connected below'],['proposal','Signals proposal sent for OK'],['tracker','Tracking code entered below'],['page','LinkedIn page connected']]],
  ['social','Social Engagement','The people who share switched on under Team and their own LinkedIn connected in Toqello.',[['workspace','Social engagement switched on'],['page','Company page (after LinkedIn’s review)'],['people','People connected']]],
  ['outreach','Social Outreach (HeyReach)','Only when the plan has outreach. Skip it otherwise.',[['senders','Senders linked'],['consent','Consent per sender approved'],['webhook','Reply webhook set']]],
  ['voice','Voice, guardrails and ICP','Claude drafts, the client approves. Guardrails: six headings, 2,500 to 3,000 characters, in the language of the posts.',[['voice','Company Voice approved'],['guardrails','AI guardrails written'],['personas','Personas approved']]],
@@ -54,6 +54,7 @@ function wizard(box,cid,go){css();box.replaceChildren((window.YDLD?window.YDLD('
   if(D[0]=='voice'){var l2=e('label',null,'AI guardrails (stored on the company in our Brevo)'),g2=e('textarea');g2.value=co.ai_guardrails||'';g2.maxLength=3500;var cnt=e('small','ap-muted');function cc(){cnt.textContent=g2.value.length+' characters (aim for 2,500 to 3,000)'}g2.oninput=cc;cc();l2.append(g2,cnt);F.ai_guardrails=g2;f.append(l2)}
   if(D[0]=='posts'){fld('canva_template','Canva brand template id',co.canva_template,40);fld('canva_photo_folder','Canva photo folder ids (at most two, comma separated)',co.canva_photo_folder,130)}
   if(f.childNodes.length)p.append(f);
+  if(D[0]=='signals'||D[0]=='outreach')conn(p,D[0]=='signals'?'st':'hr',cid);
   var ck=e('ul','ob-ck');ck.setAttribute('aria-live','polite');p.append(ck);
   var nt=e('input','ap-in');nt.placeholder='Note (optional)';nt.maxLength=400;nt.value=s.note||'';nt.setAttribute('aria-label','Note');p.append(nt);
   var st=e('select','ap-in');st.setAttribute('aria-label','Status of this step');['todo','wait','done','skip'].forEach(function(k){var o=e('option',null,STL[k]);o.value=k;if(k==s.st)o.selected=true;st.append(o)});st.style.maxWidth='220px';p.append(st);
@@ -72,4 +73,46 @@ function client(box){css();nc({a:'obt'}).then(function(j){if(!j||!j.ok||!j.on||!
    if(t.k=='tracker'){w.append(e('pre','ob-pre',t.code));w.append(btn('Copy code','ap-sm',function(){try{navigator.clipboard.writeText(t.code);toast(['Copied','Paste it in the head of your site.'])}catch(_){}}))}
    c.append(w)});
   box.append(c)}).catch(function(){})}
+// Connections in the wizard and in Kitchen settings: a key goes in once and is never shown again.
+var CXE={key:'This does not look like a key. Copy it again from the tool.',test:'The tool did not accept this key. Check that it is the API key of the right account.',noorg:'Add our HeyReach organization key first, under Kitchen › Settings › Connections.',noagency:'Add our Stairoids agency key first, under Kitchen › Settings › Connections.',have:'This company already has a workspace key. Remove it first.',tool:'The tool did not answer as expected. Try again in a minute.',client:'That client is not linked to our agency account.',taken:'Another company already uses this client.',email:'Type a valid email address.',nows:'Create or connect the workspace first.'};
+function cxErr(z){if(z=='auth'||z=='view')return;toast(['That didn’t work',CXE[z&&z.reason]||'Try again in a moment.'])}
+function cxCss(){if(document.getElementById('cx-css'))return;var s=e('style');s.id='cx-css';s.textContent='.cx{border-radius:12px;background:var(--d-bg2);padding:16px 18px;display:flex;flex-direction:column;gap:12px}.cx h3{margin:0;font-size:16px}.cx p{margin:0}.cx-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cx-row .ap-in{flex:1 1 240px;min-width:0}.cx-ok{font-size:14px}.cx-ok b{font-weight:700}.cx-ch{display:flex;flex-wrap:wrap;gap:8px}.cx-ch label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;background:var(--d-card);cursor:pointer}.cx-ch input{accent-color:var(--d-head)}.cx-url{word-break:break-all;font-size:13px}.cx .ap-muted{font-size:13px}';document.head.append(s)}
+function cxWhen(t){try{return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(_){return ''}}
+function cxKey(ph,save){var r=e('div','cx-row'),i=e('input','ap-in');i.type='password';i.autocomplete='off';i.spellcheck=false;i.placeholder=ph;i.setAttribute('aria-label',ph);var b=btn('Save key','ap-ghost ap-sm',function(){var v=i.value.trim();if(!v){toast(['Paste the key first','']);return}b.disabled=true;save(v).then(function(){i.value=''},function(){}).then(function(){b.disabled=false})});i.onkeydown=function(ev){if(ev.key=='Enter'){ev.preventDefault();b.click()}};r.append(i,b);return r}
+function conn(box,kind,cid){cxCss();var w=e('div','cx');box.append(w);
+ function q(o){o.c=cid;return call(o)}
+ function load(){w.replaceChildren(e('h3',null,'Connection'),e('p','ap-muted','Checking…'));q({a:'kxl'}).then(draw).catch(function(z){cxErr(z);w.replaceChildren(e('h3',null,'Connection'),e('p','ap-muted','We couldn’t read the connection just now.'))})}
+ function draw(j){w.replaceChildren(e('h3',null,'Connection'));var K=j[kind],tool=kind=='hr'?'HeyReach':'Stairoids';
+  if(K||(kind=='st'&&j.stc)){var p=e('p','cx-ok');
+   if(K){p.append(e('b',null,'Connected'),document.createTextNode(K.src=='ours'?' · our workspace '+K.ref+' · key ending '+K.tail:' · the company’s own '+tool+' account · key ending '+K.tail),document.createTextNode(' · '+cxWhen(K.at)+(K.by?' by '+K.by:'')))}
+   else p.append(e('b',null,'Connected'),document.createTextNode(' through our agency account · client '+j.stc));
+   w.append(p,e('p','ap-muted',K?'The key is stored sealed. Nobody can see it again, also not in the Kitchen.':'Nothing is stored for this company. Our agency key reaches it.'));
+   var r=e('div','cx-row');r.append(btn('Remove','ap-ghost ap-sm',function(){if(!confirm('Remove this connection? Flows that use it stop until a new key is added.'))return;q({a:'kxd',kind:K?kind:'stc'}).then(draw).catch(cxErr)}));w.append(r);
+   if(kind=='hr'&&K&&K.src=='ours'){var ir=e('div','cx-row'),em=e('input','ap-in');em.type='email';em.placeholder='name@company.com';em.setAttribute('aria-label','Email of the person to invite');var out=e('div');ir.append(em,btn('Make an invite link','ap-ghost ap-sm',function(){q({a:'kxi',em:em.value.trim()}).then(function(x){out.replaceChildren(e('p','ap-muted','Send this link yourself. It works until '+cxWhen(x.until)+'. We send no mail.'),e('p','cx-url',x.url),btn('Copy link','ap-ghost ap-sm',function(){try{navigator.clipboard.writeText(x.url);toast(['Copied',''])}catch(_){}}))}).catch(cxErr)}));w.append(e('p','ap-muted','Invite a person of the company to this workspace. They can see and answer conversations, not export or change campaigns.'),ir,out)}
+   return}
+  var ch=e('div','cx-ch'),body=e('div','ob-t'),nm='cx-'+kind+cid;
+  [['own','The company has its own '+tool],['ours',kind=='hr'?'We provide the workspace':'Through our agency account']].forEach(function(o,i){var l=e('label'),r=e('input');r.type='radio';r.name=nm;r.value=o[0];if(i==0)r.checked=true;r.onchange=function(){pick(o[0])};l.append(r,document.createTextNode(o[1]));ch.append(l)});
+  w.append(ch,body);
+  function pick(v){body.replaceChildren();
+   if(v=='own'){body.append(e('p','ap-muted','Paste the API key from the company’s '+tool+' account. We check it with '+tool+', store it sealed and never show it again.'),cxKey('API key',function(k){return q({a:'kxk',kind:kind,key:k}).then(draw).catch(function(z){cxErr(z);throw z})}));return}
+   if(kind=='hr'){if(!j.org.hr){body.append(e('p','ap-muted',CXE.noorg));return}
+    var r=e('div','cx-row'),s=e('input','ap-in');s.type='number';s.min=1;s.max=20;s.value=1;s.style.maxWidth='110px';s.setAttribute('aria-label','Senders');var b=btn('Create the workspace','ap-ghost ap-sm',function(){b.disabled=true;q({a:'kxw',seats:+s.value||1}).then(draw).catch(function(z){b.disabled=false;cxErr(z)})});r.append(e('span',null,'Senders'),s,b);
+    body.append(e('p','ap-muted','Makes a workspace “Toqello · company name” in our HeyReach with its own key. One sender is one LinkedIn profile.'),r);return}
+   if(!j.org.st){body.append(e('p','ap-muted',CXE.noagency));return}
+   body.append(e('p','ap-muted','Loading the clients of our agency account…'));
+   q({a:'kxs'}).then(function(x){body.replaceChildren();if(!x.list.length){body.append(e('p','ap-muted','No clients are linked to our agency account yet. Make the client in Stairoids first.'));return}
+    var r=e('div','cx-row'),sel=e('select','ap-in');sel.setAttribute('aria-label','Stairoids client');sel.append(e('option',null,'Pick the client…'));sel.options[0].value='';x.list.forEach(function(c){var o=e('option',null,c.n+' ('+c.id+')');o.value=c.id;sel.append(o)});
+    var b=btn('Link','ap-ghost ap-sm',function(){if(!sel.value)return;b.disabled=true;q({a:'kxa',id:sel.value}).then(draw).catch(function(z){b.disabled=false;cxErr(z)})});r.append(sel,b);
+    body.append(e('p','ap-muted','Our agency key reaches this client. Nothing to store for the company.'),r)}).catch(function(z){body.replaceChildren(e('p','ap-muted','We couldn’t read the agency clients just now.'));cxErr(z)})}
+  pick('own')}
+ load()}
+function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
+ function load(){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Checking…'));call({a:'kxl',c:'org'}).then(draw).catch(function(z){cxErr(z)})}
+ function draw(j){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Our own keys. They are checked with the tool, stored sealed and never shown again. They create workspaces and reach linked clients, so only paste a key of our own account.'));
+  [['hr_org','HeyReach organization key','Creates a workspace and its key for a company that gets outreach from us.',j.org.hr],['st_agency','Stairoids agency key','Reaches every client linked to our agency account.',j.org.st]].forEach(function(x){var s=e('div','ob-t');s.append(e('b',null,x[1]),e('p','ap-muted',x[2]));
+   if(x[3]){var r=e('div','cx-row');r.append(e('span','cx-ok','Connected · key ending '+x[3].tail+' · '+cxWhen(x[3].at)),btn('Remove','ap-ghost ap-sm',function(){if(!confirm('Remove our '+x[1]+'?'))return;call({a:'kxd',c:'org',kind:x[0]}).then(draw).catch(cxErr)}));s.append(r)}
+   else s.append(cxKey(x[1],function(k){return call({a:'kxk',c:'org',kind:x[0],key:k}).then(draw).catch(function(z){cxErr(z);throw z})}));
+   w.append(s)})}
+ load()}
+window.YDOBC={org:connOrg};
 return{start:start,wizard:wizard,client:client}};
