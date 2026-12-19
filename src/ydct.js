@@ -65,7 +65,7 @@ window.YDCT=function(H){var e=H.e;
     a.append(bt('Make the post','ap-btn ap-sm ap-ghost',function(){return q({a:'tkn',f:'post',q:{topic:(x.n+' on '+nice(x.d)+'. '+(x.ab||'')).slice(0,400),msg:'A post for '+x.n+' that links the moment to what we do for our customers.'}}).then(function(k){return q({a:'mmy',m:x.id,d:x.d,st:'yes',did:k.id})}).then(function(k){H.toast(['Your post is cooking','You find it in Create in a few minutes. Nothing goes out without your OK.']);show(k)})}),
      bt('Not this one','ap-mmn',function(){return q({a:'mmy',m:x.id,d:x.d,st:'no'}).then(function(k){show(k)})}));
     r.append(t,a);N.push(r)});
-   var l=e('a','ap-mml','Choose your moments');l.href='/app/create#settings-moments';N.push(l);sb.replaceChildren.apply(sb,N)}
+   var l=e('a','ap-mml','Choose your moments');l.href='/app/content-kitchen#settings-moments';N.push(l);sb.replaceChildren.apply(sb,N)}
   H.call({a:'mml'}).then(function(j){if(j&&j.ok)show(j)}).catch(function(){});return sb}
 
  function mount(box,on){css();var J=null,FIRST=1,ask='',SS=season(),MM=moments();liWarn(box);
