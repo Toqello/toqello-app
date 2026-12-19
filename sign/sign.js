@@ -1,7 +1,7 @@
 // Toqello signing page (public, one-time link). Footer script of Webflow page /app/sign. No bundle, no session: a 64-hex token from the link.
 (function(){
 if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location.href}catch(_){}return}
-var LEG='Toqello B.V. · KVK 00000000',EPIC='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b7e3af92e5af7607ef26_Ernst-avatar-Toqello.png',HOOK='/api/sg',TK='yd-sg-t',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3844ebe11c20e1da2a5_toqello-logo-kleur.svg';
+var LEG='Toqello B.V. · KVK 00000000',EPIC='https://img.toqello.com/s/brand/ernst.png',HOOK='/api/sg',TK='yd-sg-t',LOGO='https://img.toqello.com/s/brand/logo-light.svg';
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 var css="html,body{margin:0;background:#F4F5F7}#yd-sg{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;box-sizing:border-box;font-family:'Open Sans',Arial,sans-serif;color:#141414}#yd-sg *{box-sizing:border-box}"+
 ".sg-logo{display:block;height:44px;width:auto;max-width:260px;margin:4px auto 22px}.sg-card{width:100%;max-width:760px;background:#fff;border:1px solid #E3E6EB;border-radius:16px;overflow:hidden}.sg-top{background:#1D335B;color:#fff;padding:24px 24px 22px}.sg-kick{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FEC800}"+

@@ -1,7 +1,7 @@
 // Toqello review page (public, link with a token). Footer script of Webflow page /app/review. No bundle, no session.
 (function(){
 if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location.href}catch(_){}return}
-var HOOK='/api/rv',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3844ebe11c20e1da2a5_toqello-logo-kleur.svg',LOGOD='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b21b3966b81c35cfdf28600_toqello-logo-kleur-op-donker.svg';
+var HOOK='/api/rv',LOGO='https://img.toqello.com/s/brand/logo-light.svg',LOGOD='https://img.toqello.com/s/brand/logo-dark.svg';
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 var css=":root{--bg:#F4F5F7;--card:#fff;--ink:#141414;--mut:#5B6577;--line:#E3E6EB;--navy:#1D335B;--link:#0A6FA3;--head:#1D335B}"+
 "@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0D1726;--card:#152238;--ink:#EEF2F7;--mut:#9DA9BB;--line:#26354C;--link:#6CC4F0;--head:#E6EDF7}}:root[data-theme=dark]{--bg:#0D1726;--card:#152238;--ink:#EEF2F7;--mut:#9DA9BB;--line:#26354C;--link:#6CC4F0;--head:#E6EDF7}"+

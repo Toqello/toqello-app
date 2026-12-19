@@ -1,7 +1,7 @@
 // Toqello consent page (/app/consent), moved out of the Webflow footer on 14 Dec 2026 (v0.84.15, no night closure).
 (function(){
 if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location.href}catch(_){}return}
-var VER='v0.84.15',HOOK='/api/cp',TK='yd-cn-t',LOGO='https://cdn.prod.website-files.com/6b12e5defe3a71ad01b8d775/6b12e5defe3a71ad01b8d7a5_logo-black.svg';
+var VER='v0.84.15',HOOK='/api/cp',TK='yd-cn-t';
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 var css="html,body{margin:0;background:#F4F5F7}#yd-cn{min-height:100vh;display:flex;justify-content:center;padding:28px 16px 40px;box-sizing:border-box;font-family:'Open Sans',Arial,sans-serif;color:#141414}#yd-cn *{box-sizing:border-box}"+
 ".cn-card{width:100%;max-width:600px;background:#fff;border:1px solid #E3E6EB;border-radius:16px;overflow:hidden;align-self:flex-start}.cn-top{background:#FEC800;padding:24px 24px 22px}.cn-kick{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#141414}"+
