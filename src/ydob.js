@@ -30,7 +30,7 @@ function css(){if(document.getElementById('ob-css'))return;var s=e('style');s.id
 +'.ob-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ob-nav .sp{flex:1}.ob-t{display:flex;flex-direction:column;gap:12px}.ob-pre{margin:0;padding:12px;border-radius:10px;background:var(--on);color:var(--white);font-size:13px;white-space:pre-wrap;word-break:break-all}';
 document.head.append(s)}
 function btn(t,c,f){var b=e('button',c==null?null:'ap-btn '+c,t);b.type='button';b.onclick=f;return b}
-function err(z){if(z=='auth'||z=='view')return;var r=z&&z.reason;toast(['That didn’t work',r=='domain'?'Use a domain like example.com.':r=='url'?'Use a full https link.':r=='long'?'Keep it under 3,500 characters.':r=='slow'?'Wait a minute before you check again.':'Try again in a moment.'])}
+function err(z){if(z=='auth'||z=='view')return;var r=z&&z.reason;toast(['That didn’t work',r=='domain'?'Use a domain like example.com.':r=='taken'?'Another company in the CRM already has this website domain. Use the company’s own domain.':r=='url'?'Use a full https link.':r=='long'?'Keep it under 3,500 characters.':r=='slow'?'Wait a minute before you check again.':'Try again in a moment.'])}
 function call(b){return kc(b).then(function(r){if(!r||!r.ok)throw r;return r})}
 // Kitchen: start a new client from a company in our Brevo
 function start(box,go){css();var c=card();c.classList.add('ob-p');var q=e('input','ap-in');q.type='search';q.placeholder='Company name';q.setAttribute('aria-label','Company name');var L=e('div','ob-t'),t=null;
