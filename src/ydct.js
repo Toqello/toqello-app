@@ -59,12 +59,12 @@ window.YDCT=function(H){var e=H.e;
   function err(z){if(z=='auth'||z=='view')return;H.toast(ME[z]||['That did not work','Nothing changed. Try again in a moment.'])}
   function q(o){return H.call(o).then(function(j){if(!j||!j.ok)throw (j&&j.reason)||0;return j})}
   function bt(t,cls,f){var b=e('button',cls,t);b.type='button';b.onclick=function(){if(b.getAttribute('aria-busy')=='true')return;b.setAttribute('aria-busy','true');Promise.resolve(f()).catch(err).then(function(){b.removeAttribute('aria-busy')})};return b}
-  function show(j){var D=(j.due||(j.items||[]).filter(function(x){return x.due})).slice(0,2);if(!j.can||H.view||!D.length){sb.hidden=true;return}sb.hidden=false;
+  function show(j){var D=(j.due||(j.items||[]).filter(function(x){return x.due})).slice(0,2);var RO=!!H.view;if((!j.can&&!RO)||!D.length){sb.hidden=true;return}sb.hidden=false;
    var N=[e('p','ap-kick','Coming up'),e('h2','ap-h2',D.length==1?'A moment to post about':'Two moments to post about')];
    D.forEach(function(x){var r=e('div','ap-mmr'),t=e('div'),a=e('div','ap-mma'),cr=j.cost+' credit'+(j.cost==1?'':'s');t.append(e('b',null,x.n+' \u00b7 '+nice(x.d)),e('p',null,'Shall we make a post for it? It costs '+cr+', and you see it before anything goes out.'));
     a.append(bt('Make the post','ap-btn ap-sm ap-ghost',function(){return q({a:'tkn',f:'post',q:{topic:(x.n+' on '+nice(x.d)+'. '+(x.ab||'')).slice(0,400),msg:'A post for '+x.n+' that links the moment to what we do for our customers.'}}).then(function(k){return q({a:'mmy',m:x.id,d:x.d,st:'yes',did:k.id})}).then(function(k){H.toast(['Your post is cooking','You find it in Create in a few minutes. Nothing goes out without your OK.']);show(k)})}),
      bt('Not this one','ap-mmn',function(){return q({a:'mmy',m:x.id,d:x.d,st:'no'}).then(function(k){show(k)})}));
-    r.append(t,a);N.push(r)});
+    if(RO)a.replaceChildren(e('span','ap-muted','View only'));r.append(t,a);N.push(r)});
    var l=e('a','ap-mml','Choose your moments');l.href='/app/content-kitchen#settings-moments';N.push(l);sb.replaceChildren.apply(sb,N)}
   H.call({a:'mml'}).then(function(j){if(j&&j.ok)show(j)}).catch(function(){});return sb}
 
