@@ -1,5 +1,5 @@
 // Help and What's new inside the app: categories, articles, release notes, search.
-window.YDHC=function(H){var e=H.e,card=H.card,head=H.head,V=H.V,nc=H.ncall;
+window.YDHC=function(H){var e=H.e,card=H.card,head=H.head,V=H.V,nc=H.ncall;head=function(k,t,d){H.head(k,t,d);var x=k=='What’s new'?(t=='What’s new in Toqello'?'What’s new':t+' · What’s new'):(t=='How Toqello works'?'Help':t+' · Help');document.title=x+' · Toqello'};
 var L=null,N=null,NP=10,NF={a:'',m:'',q:''},SQ='';
 var WHO={'The One Approver':'For the approver','Finance':'For finance','The One Approver and sales contact':'For the approver and sales'};
 var DEF={home:'overview',overview:'overview',me:'me-profile',results:'results-funnel','content-kitchen':'create-kitchen',files:'files-contracts',approve:'tasks-approve',stations:'stations',regulars:'stations-regulars',requests:'requests-new-request',menu:'stations-menu',team:'me-team',assets:'files-campaign-assets','from-you':'files-from-you',help:'help-center'};
