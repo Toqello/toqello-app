@@ -44,7 +44,7 @@ function isClosed(){try{var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Euro
 var TM=/^#?([a-fA-F0-9]{64})/.exec(location.hash||''),T=TM?TM[1].toLowerCase():'';if(/^[a-f0-9]{64}$/.test(T)){try{sessionStorage.setItem(TK,T)}catch(_){}}else{try{T=sessionStorage.getItem(TK)||''}catch(_){T=''}}
 try{if(location.hash||location.search)history.replaceState(null,'','/app/sign')}catch(_){}
 function post(b){b.t=T;return fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}j._st=r.status;return j})})}
-function shell(){var c=e('div','sg-card'),lg=e('img','sg-logo');lg.src=LOGO;lg.alt='Toqello';lg.height=44;W.replaceChildren(lg,c);return c}
+function shell(){W.className='';var c=e('div','sg-card'),lg=e('img','sg-logo');lg.src=LOGO;lg.alt='Toqello';lg.height=44;W.replaceChildren(lg,c);return c}
 function pw(c){var p=e('p','sg-pw'),a=e('span',null,LEG);p.append(a);c.append(p)}
 function msg(ic,cls,h,p){var c=shell(),d=e('div','sg-done');d.append(e('div','sg-ic '+cls,ic),e('h1','sg-h1',h));(Array.isArray(p)?p:[p]).forEach(function(t){d.append(e('p','sg-p',t))});c.append(d);pw(c);document.title='Sign \u00b7 Toqello'}
 function when(s){var d=new Date(s);if(!s||isNaN(d))return'';try{return d.toLocaleString('en-GB',{timeZone:'Europe/Amsterdam',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(_){return d.toLocaleString()}}
