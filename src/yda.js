@@ -203,7 +203,7 @@ function vApprove(){icss();var h1=e('h1','ap-h1','Ready for your OK'),ld=e('p','
    var Q=O.filter(function(x){return ACAT=='All'||x.c==ACAT});
    if(AMSG){var m=e('div','ap-msg on ok ap-imsg',AMSG);m.setAttribute('role','status');box.append(m)}
    var fo0=document.getElementById('ap-fok');if(fo0)fo0.remove();if(Q.length&&H.face){var fo=H.face('ok'),h1x=V.querySelector('.ap-h1');if(fo&&h1x){fo.id='ap-fok';h1x.after(fo)}}
-   if(!Q.length){var c=card(),fz=H.face?H.face('empty','ap-face-c'):null;if(fz)c.append(fz);c.append(e('h2','ap-h2','All caught up'),e('p','ap-muted','Nothing waits for your OK right now. New items show up here as soon as they’re ready.'));var hh=hist();if(hh)c.append(hh);box.append(c);return}
+   if(!Q.length){var c=card(),fz=H.face?H.face('welcome','ap-face-c'):null;if(fz)c.append(fz);c.append(e('h2','ap-h2','All caught up'),e('p','ap-muted','Nothing waits for your OK right now. New items show up here as soon as they’re ready.'));var hh=hist();if(hh)c.append(hh);box.append(c);return}
    if(AIX>=Q.length)AIX=Q.length-1;if(AIX<0)AIX=0;
    var ibx=e('div','ap-ibx'),aq=e('aside','ap-iq'+(SHUT?' shut':'')),hd=e('div','ap-iqh'),ql=e('div','ap-iql'),pane=e('section','ap-ip');aq.setAttribute('aria-label','Items to review');
    hd.append(e('b',null,Q.length+' to review'));
