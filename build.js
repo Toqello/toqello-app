@@ -7,7 +7,7 @@ const meta=fs.readFileSync(P+'meta.html','utf8').trim();
 const mo={compress:{passes:2},mangle:true,format:{ascii_only:true}};
 (async()=>{fs.mkdirSync(__dirname+'/dist',{recursive:true});fs.mkdirSync(__dirname+'/out2',{recursive:true});
  const cfm=fs.readFileSync(__dirname+'/dist/cf.min.js','utf8'),CFV=(/cf-(\d+\.\d+\.\d+)/.exec(cfm)||[])[1];if(!CFV)throw 'no cf version';const CFI='sha384-'+crypto.createHash('sha384').update(cfm).digest('base64');
- let js='';for(const f of ['ydh.js','yds.js','ydr.js','yda.js','ydu.js','ydc.js','ydo.js','ydm.js','ydkc.js','ydk.js','ydt.js','ydse.js','ydli.js','ydct.js','ydob.js','ydp.js'])js+=(await minify(fs.readFileSync(P+f,'utf8').replace(/__CFV__/g,CFV).replace(/__CFI__/g,CFI),mo)).code;
+ let js='';for(const f of ['ydh.js','ydhc.js','yds.js','ydr.js','yda.js','ydu.js','ydc.js','ydo.js','ydm.js','ydkc.js','ydk.js','ydt.js','ydse.js','ydli.js','ydct.js','ydob.js','ydp.js'])js+=(await minify(fs.readFileSync(P+f,'utf8').replace(/__CFV__/g,CFV).replace(/__CFI__/g,CFI),mo)).code;
  js+=(await minify(app,mo)).code;
  const cssTxt=css.replace(/^<style>|<\/style>$/g,'');
  js='(function(){var o=document.getElementById("yd-oops");if(o)o.remove();if(document.getElementById("ap-css"))return;var s=document.createElement("style");s.id="ap-css";s.textContent='+JSON.stringify(cssTxt)+';document.head.appendChild(s)})();'+js;js='/*! Toqello '+VER+' */'+js;
