@@ -4,10 +4,10 @@ var CLO=0;function amsP(d){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'E
 function showClosed(){if(CLO)return;CLO=1;var go=function(){location.replace('/app/closed-for-prep')};fetch('/app/closed-for-prep',{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go();else fb()}).catch(fb);function fb(){var o=document.getElementById('yd-oops');if(o)o.remove();var d=document.createElement('div');d.id='yd-closed';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:#F4F5F7;color:#141414;font-family:Open Sans,Arial,sans-serif;z-index:10000;text-align:center';d.innerHTML='<div><h1 style="margin:0 0 10px;font-size:28px;color:#1D335B">Closed for prep</h1><p style="margin:0;font-size:16px;line-height:26px">We\u2019re doing planned maintenance. Your work is safe. Try again in a few minutes.</p></div>';document.body.append(d);document.title='Closed for prep \u00b7 Toqello';setTimeout(function(){location.reload()},120000)}}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
 
-var VER='v0.172.0',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://img.toqello.com/s/brand/logo-light.svg',LOGOD='https://img.toqello.com/s/brand/logo-dark.svg',EYES='https://img.toqello.com/s/brand/loader-eyes.svg',S='';
+var VER='v0.173.0',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://img.toqello.com/s/brand/logo-light.svg',LOGOD='https://img.toqello.com/s/brand/logo-dark.svg',EYES='https://img.toqello.com/s/brand/loader-eyes.svg',S='';
 try{S=sessionStorage.getItem(SK)||''}catch(_){}
 var IMP=null;try{IMP=JSON.parse(sessionStorage.getItem('yd-imp')||'null')}catch(_){}
-var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg'];
+var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg','plst'];
 var PAGE=(/^\/app\/([a-z-]{2,16})/.exec(location.pathname)||[])[1]||'home';
 var OLD=(location.hash||'').slice(1);if(PAGE=='home'&&/^(results|files|approve|requests|company|team|me|more)$/.test(OLD)){location.replace(/^(company|team)$/.test(OLD)?'/app/me#'+OLD:OLD=='more'?'/app/me':'/app/'+OLD);return}
 if(PAGE=='company'||PAGE=='team'){location.replace('/app/me#'+PAGE);return}
@@ -1082,6 +1082,7 @@ if(S)tchLoad();var MC=cget('me',9e5);(MC?Promise.resolve(MC):post({a:'me',s:S,g:
  if(!MC){delete j._st;cset('me',j)}ME=j;F=j.folders||{};BY={};DIRS={};(Array.isArray(j.dirs)?j.dirs:[]).forEach(function(d){if(d&&d.id)DIRS[d.id]=d});(j.files||[]).forEach(function(f){place(f);if(f._top)(BY[f._top]=BY[f._top]||[]).push(f)});
  b1.co.textContent=b2.co.textContent=j.me.co||'';navSet();if(j.hold){route();return}route();
  var AC=cget('apn',3e5);if(AC!=null&&!AX){APN=AC;APR=cget('apr',3e5);badges()}else if(!AX)apnLoad()
+if(!lim()&&PX&&PAGE!='kitchen'&&PAGE!='menu'){var ps=cget('plst',3e5);(ps!=null?Promise.resolve(ps):PX.status().then(function(v){cset('plst',v);return v})).then(function(v){PX.bar(body,V,v)}).catch(function(){})}
 if(!lim())chInit();if(!lim())tkData().then(function(){badges()}).catch(function(){});if(!IMP&&!lim())admChk();cookOn();if(!lim()){rgData(false).catch(function(){})}
 }).catch(function(x){try{console.error('boot',x&&x.stack||x)}catch(_){}V.replaceChildren(e('p','ap-lead','This page didn’t open. Your work is safe. Reload the page, or try again in a few minutes.'))});
 })();
