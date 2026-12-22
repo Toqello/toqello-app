@@ -70,12 +70,12 @@ function libList(box,L){holdBar(box);var me=!(D.c.oa),F={me:'notmine',from:'all'
  var CA={};L.forEach(function(x){if(x.ca)CA[x.ca.id]=x.ca.t});
  var isMy=function(x){return (x.own||x.fy)&&!x.mine};
  var openPost=function(x,plan){SEL=x.id;draw();setTimeout(function(){var t=plan&&document.getElementById('li-at');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});try{t.focus({preventScroll:true})}catch(_){}}else window.scrollTo(0,0)},0)};
- var head=function(t,n,sub,dark){var h=e('div','lb-sh'),h2=e('h2','lb-h',t);h2.append(e('span','lb-n'+(dark?' lb-nd':''),String(n)));h.append(h2,e('p',null,sub));return h};
+ var head=function(t,n,sub,dark){var h=e('div','lb-sh'),h2=e('h2','lb-h',t);h2.append(e('span','lb-n'+(dark?' lb-nd':''),String(n)));h.append(h2);if(sub)h.append(e('p',null,sub));return h};
  var tags=function(x,first){var tg=e('div','lb-tags');tg.append(e('span','lb-tag'+(first?' lb-tok':''),first||(x.ca?x.ca.t:'General')),e('span','lb-tag',x.img?'With photo':'Text'));return tg};
  var foot=function(x){var u=x.until?new Date(x.until+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';return e('span','lb-foot',(u?(x.exp?'Ended ':'Until ')+u+' \u00b7 ':'')+(x.sh?'Shared by '+x.sh+' this week':'Not shared yet'))};
  // Ready for you
  var rs=e('section','lb-sec'),rg=e('div','lb-grid');rs.setAttribute('aria-label','Ready for you');
- var R=L.filter(isMy);rs.append(head('Ready for you',R.length,'Your own posts and posts you put in your voice. Pick a moment and you are done.',1),rg);
+ var R=L.filter(isMy);rs.append(head('Ready for you',R.length,'',1),rg);
  if(!R.length){rg.className='lb-none';rg.textContent='Nothing ready yet. Put a post from the team in your voice and it shows up here.'}
  R.forEach(function(x){var k=e('article','lb-card lb-ready');k.append(tags(x,x.own?'My post':'In my voice'),e('h3',null,x.t||'A post'),e('p',null,String(x.b||'').slice(0,240)));var a=e('div','lb-acts'),pq=btn('Plan it','ap-navy ap-sm',function(){openPost(x,1)}),rc=e('button','lb-link','Read and change');rc.type='button';rc.onclick=function(){openPost(x,0)};a.append(pq,rc);k.append(a,e('span','lb-foot',(x.own?'Written by you':x.ca?'From '+x.ca.t:'From the team')+' \u00b7 '+(x.pa?'planned for '+dt(x.pa+'T09:00').split(' \u00b7 ')[0]:'not planned yet')));rg.append(k)});
  // From the team
@@ -96,7 +96,7 @@ function libList(box,L){holdBar(box);var me=!(D.c.oa),F={me:'notmine',from:'all'
   m.onkeydown=function(ev){var it=Array.prototype.slice.call(m.querySelectorAll('button')),i=it.indexOf(document.activeElement);if(ev.key=='ArrowDown'||ev.key=='ArrowUp'){ev.preventDefault();it[(i+(ev.key=='ArrowDown'?1:it.length-1))%it.length].focus()}};
   w.append(b,m);k.append(w);return ed};
  var paint=function(){grid.replaceChildren();closeMenu();var q=Q.toLowerCase(),T=L.filter(function(x){return !isMy(x)}),S=T.filter(function(x){if(F.me=='exp'?!x.exp:(x.exp&&F.me!='all'))return false;if(F.me=='notmine'&&x.mine)return false;if(F.me=='mine'&&!x.mine)return false;if(F.me=='soon'&&!(x.until&&x.until<=soon))return false;if(F.from=='co'&&x.ca)return false;if(F.from!='all'&&F.from!='co'&&!(x.ca&&x.ca.id==F.from))return false;if(F.fmt=='photo'&&!x.img)return false;if(F.fmt=='text'&&x.img)return false;if(q&&(String(x.t||'')+' '+String(x.b||'')+' '+(x.ca?x.ca.t:'')).toLowerCase().indexOf(q)<0)return false;return true});
-  hw.replaceChildren(head('From the team',T.filter(function(x){return !x.mine&&!x.exp}).length,'Approved posts for everyone. Put one in your voice and it moves up to Ready for you.'));
+  hw.replaceChildren(head('From the team',T.filter(function(x){return !x.mine&&!x.exp}).length,''));
   S.forEach(function(x){var k=e('article','lb-card');if(D.c.ed)k.classList.add('lb-hasm');k.append(tags(x),e('h3',null,x.t||'A post'),e('p',null,String(x.b||'').slice(0,240)));var ed=D.c.ed?manage(x,k):null;var a=e('div','lb-acts');
    if(x.mine){var cm=e('button','lb-link','Draft a comment in my voice');cm.type='button';var cw=e('div','lb-cm');cm.onclick=function(){cm.disabled=true;nc({a:'lir',id:x.id,t:'A comment from me on this post',tw:'comment'}).then(function(r){if(!r||!r.ok)throw r;cw.replaceChildren();var ct=e('textarea','ap-in');ct.rows=4;ct.value=r.t;ct.setAttribute('aria-label','Your comment');var cp=btn('Copy comment','ap-ghost ap-sm',function(){try{navigator.clipboard.writeText(ct.value);toast(['Copied','Paste it under the post on LinkedIn.'])}catch(_){}});cw.append(ct,cp)}).catch(err).then(function(){cm.disabled=false})};a.append(e('span','lb-foot','Shared by you'),cm);k.append(a,cw)}
    else if(!x.exp){a.append(btn('Put in my voice','ap-ghost ap-sm',function(){openPost(x,0)}));k.append(a)}
