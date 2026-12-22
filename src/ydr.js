@@ -72,7 +72,7 @@ var SAK=[['call','Calls','Call'],['meet','Meetings','Meeting'],['mail','Emails',
 function saName(k,pl){var f=SAK.filter(function(x){return x[0]==k})[0];return f?f[pl?1:2]:''}
 function saIco(k){var w=e('span','ap-sai ap-sai-'+k);if(ic)try{w.append(ic('sa_'+k))}catch(_){}return w}
 function saWhen(t){var d=new Date(t);if(isNaN(d))return '';try{return d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Europe/Amsterdam'})}catch(_){return d.toISOString().slice(0,16).replace('T',' ')}}
-function salesCard(S){if(!S||typeof S!='object'||!Array.isArray(S.m))return null;var c=card('ap-sales');c.append(e('h2','ap-h2','Activities'),e('p','ap-muted','Calls, meetings and other activities from your CRM. This month compared with last month, updated every night. To-dos are in Tasks.'));
+function salesCard(S){if(!S||typeof S!='object'||!Array.isArray(S.m))return null;var c=card('ap-sales');c.append(e('h2','ap-h2','Activities'),e('p','ap-muted','Calls, meetings and other activities from your CRM. This month compared with last month, updated every night. To-dos are on your Counter, under To\u00a0do.'));
  var cur=(S.m[0]&&S.m[0].c)||{},prv=(S.m[1]&&S.m[1].c)||{},tl=e('div','ap-tiles ap-satiles'),any=0;
  SAK.forEach(function(x){var a=+cur[x[0]]||0,b=+prv[x[0]]||0;if(!a&&!b)return;any=1;var t=e('div','ap-tile'),hd=e('span','ap-sath');hd.append(saIco(x[0]),document.createTextNode(x[1]));t.append(hd,e('b',null,nf(a)),e('span','ap-tsub','Previous month '+nf(b)));tl.append(t)});
  if(any)c.append(tl);else c.append(e('p','ap-empty','No calls, meetings or other activities in your CRM this month or last month yet.'));
