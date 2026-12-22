@@ -3,7 +3,6 @@ window.YDOB=function(H){var e=H.e,card=H.card,toast=H.toast,kc=H.kcall,nc=H.ncal
 var S=[
  ['basics','Basics','The client number, legal name, website and privacy statement on the company in our Brevo.',[['legal','Legal name and city filled'],['domain','Website domain filled'],['privacy','Privacy statement link filled'],['services','Services ticked in our Brevo']]],
  ['access','Portal access','Who can sign in. From deal stage 3 the company may sign in and the intro mail goes out.',[['oa','The One Approver has access'],['team','Team members invited'],['intro','Intro mail sent']]],
- ['drive','Drive folders','Folders 01 to 07 are made at night as soon as the client has a number.',[['folders','Folders 01 to 07 exist']]],
  ['slack','Slack channels','The client channel and our internal channel, with the bot in both.',[['ext','Client channel shared (Slack Connect)'],['int','Internal channel made'],['bot','Bot in both channels']]],
  ['sprint','Sprint plan','The first sprint plan, sent for an OK.',[['plan','Plan built'],['sent','Sent for OK']]],
  ['crm','CRM (Brevo)','The client’s own Brevo, the sender and the mail records. The records go to the client as a task.',[['account','Brevo account made in the client’s name'],['key','API key added in n8n (CODE_Brevo)'],['sender','Sender added in Brevo'],['dns','Mail records entered below'],['fields','MYYLD lists and fields made'],['pipeline','Pipeline stages 1 to 7 with win chances'],['users','Users on their sign-in email']]],
