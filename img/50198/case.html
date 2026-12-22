@@ -87,8 +87,9 @@ main{padding:18mm 20mm 20mm}
 var D={};try{D=JSON.parse(document.getElementById('d').textContent)||{}}catch(_){}
 function s(v,n){return String(v==null?'':v).replace(/[\u0000-\u0009\u000b-\u001f]/g,' ').slice(0,n)}
 function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function inl(v){return esc(v).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]{1,120})\]/g,'<mark>[$1]</mark>')}
-function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
+function inl(v){return esc(nb(v)).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]{1,120})\]/g,'<mark>[$1]</mark>')}
+function nb(t){return String(t).replace(/[A-Z\u00C0-\u00DE][A-Za-z0-9\u00C0-\u024F'\u2019.&-]*(?:(?:\s+(?:van|von|de|der|den|ten|ter|la|du))*\s+[A-Z\u00C0-\u00DE][A-Za-z0-9\u00C0-\u024F'\u2019.&-]*)+/g,function(m){return m.split(/\s+/).length>5?m:m.replace(/\s+/g,'\u00A0')})}
+function set(id,v){var e=document.getElementById(id);if(e)e.textContent=nb(v)}
 var br=document.documentElement.getAttribute('data-brand')&&/^#[0-9a-fA-F]{6}$/.test(D.brand||'')?D.brand:'';if(br)document.documentElement.style.setProperty('--brand',br);
 var LOK=false&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(D.logo||'')||/^https:\/\/img\.(toqello\.com|yellowdolphins\.io)\/b\//.test(D.logo||'');var lg=document.getElementById('lgi');if(lg){if(LOK)lg.src=D.logo;else lg.remove()}[].forEach.call(document.querySelectorAll('.lgs'),function(i){if(LOK)i.src=D.logo;else i.remove()});
 set('kind',s(D.kind,40));set('title',s(D.title,200));set('co',s(D.co,80));set('date',s(D.date,40));set('pq',s(D.pq,240));if(!D.pq){var q=document.getElementById('pqw');if(q)q.remove()}

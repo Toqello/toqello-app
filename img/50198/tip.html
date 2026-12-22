@@ -65,7 +65,8 @@ html,body{margin:0;padding:0;background:#fff}
 var D={};try{D=JSON.parse(document.getElementById('d').textContent)||{}}catch(_){}
 function s(v,n){return String(v==null?'':v).replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n)}
 function el(id){return document.getElementById(id)}
-function set(id,v,hide){var e=el(id);if(!e)return;e.textContent=v;if(!v&&hide)e.style.display='none'}
+function nb(t){return String(t).replace(/[A-Z\u00C0-\u00DE][A-Za-z0-9\u00C0-\u024F'\u2019.&-]*(?:(?:\s+(?:van|von|de|der|den|ten|ter|la|du))*\s+[A-Z\u00C0-\u00DE][A-Za-z0-9\u00C0-\u024F'\u2019.&-]*)+/g,function(m){return m.split(/\s+/).length>5?m:m.replace(/\s+/g,'\u00A0')})}
+function set(id,v,hide){var e=el(id);if(!e)return;e.textContent=nb(v);if(!v&&hide)e.style.display='none'}
 var P=el('p');
 set('k',s(D.kicker,40),1);set('h',s(D.headline,140));set('sb',s(D.sub,160),1);
 var ph=el('ph'),u=s(D.photo,600);
