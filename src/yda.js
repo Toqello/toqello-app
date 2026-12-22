@@ -189,7 +189,6 @@ function vKitchen(){icss();tasteCss();kitCss();var KX=H.kx,sec=(location.hash||'
   var K=(Array.isArray(j.kit)?j.kit:[]).filter(function(k){return k&&k.c}),TS=j.taste.slice();K.forEach(function(k){k.w=k.od?wdays(k.od):0});
   K.sort(function(a,b){return (b.w-a.w)||((+b.o||0)-(+a.o||0))});
   var kdb=e('div'),kdc=e('div');box.replaceChildren(kdb,kdc);if(KX&&KX.dash){KX.dash(kdb,function(){V.replaceChildren();vKitchen()});KX.costs(kdc)}
-  var ND=KX&&KX.needs?KX.needs(j,function(){V.replaceChildren();vKitchen()}):null;if(ND)box.insertBefore(ND.card,kdc);
 }).catch(function(z){if(z!='auth')box.replaceChildren(e('p','ap-muted','We couldn’t fetch the kitchen just now. Reload the page, or try again in a few minutes.'))})}
 function vApprove(){icss();var h1=e('h1','ap-h1','Ready for your OK'),ld=e('p','ap-lead','Posts and other work that need your OK. Nothing goes out before you say yes.'),box=e('div','ap-sy');V.append(e('p','ap-kick','Approve'),h1,ld,box);box.append((window.YDLD?window.YDLD('Getting it ready…',1):e('p','ap-muted','Getting it ready…')));var here=location.hash;
  call({a:'apl',k:'0'}).then(function(j){if(!j.ok)throw 0;if(location.hash!=here)return;if(j.lo){h1.textContent='Your consent';ld.textContent='Only you see this page. Nothing starts before you say yes.'}var L=(Array.isArray(j.items)?j.items:[]).filter(function(x){return x&&x.id&&x.k!='consent'});L.forEach(function(x){if(x.k=='sprint')x.c='Sprint plan';x.c=CMAP[x.c]||x.c;x.c=CATS.indexOf(x.c)>-1?x.c:'Social Post'});count(L);
