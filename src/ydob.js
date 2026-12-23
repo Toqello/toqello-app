@@ -55,6 +55,7 @@ function wizard(box,cid,go){css();box.replaceChildren((window.YDLD?window.YDLD('
   if(f.childNodes.length)p.append(f);
   if(D[0]=='signals'||D[0]=='outreach')conn(p,D[0]=='signals'?'st':'hr',cid);
   if(D[0]=='signals')connSf(p,cid);
+  if(D[0]=='crm')connIb(p,cid,J.c.n);
   var ck=e('ul','ob-ck');ck.setAttribute('aria-live','polite');p.append(ck);
   var nt=e('input','ap-in');nt.placeholder='Note (optional)';nt.maxLength=400;nt.value=s.note||'';nt.setAttribute('aria-label','Note');p.append(nt);
   var st=e('select','ap-in');st.setAttribute('aria-label','Status of this step');['todo','wait','done','skip'].forEach(function(k){var o=e('option',null,STL[k]);o.value=k;if(k==s.st)o.selected=true;st.append(o)});st.style.maxWidth='220px';p.append(st);
@@ -139,6 +140,16 @@ function connSf(box,cid){cxCss();var w=e('div','cx');box.append(w);
    var r=e('div','cx-row');r.append(btn('Remove','ap-ghost ap-sm',function(){if(!confirm('Remove the Salesfeed token? Website visits stop until a new token is added.'))return;q({a:'kxd',kind:'sf'}).then(draw).catch(cxErr)}));w.append(r);return}
   w.append(e('p','ap-muted','Paste the company’s own Salesfeed token. We fetch yesterday’s visits once a night, store the token sealed and never show it again.'),cxKey('Salesfeed token',function(k){return q({a:'kxk',kind:'sf',key:k}).then(function(r){toast(['Token saved','The first fetch is tonight.']);draw(r)}).catch(function(z){cxErr(z);throw z})}))}
  load()}
+function connIb(box,cid,nm){cxCss();var w=e('div','cx');box.append(w);
+ function q(o){o.c=cid;return call(o)}
+ function load(){w.replaceChildren(e('h3',null,'Inbox address'),e('p','ap-muted','Checking…'));q({a:'kib'}).then(draw).catch(function(z){cxErr(z);w.replaceChildren(e('h3',null,'Inbox address'),e('p','ap-muted','We couldn’t read the address just now.'))})}
+ function draw(j){w.replaceChildren(e('h3',null,'Inbox address'),e('p','ap-muted','The company forwards one mailbox (for example marketing@) to this address. Replies, automatic answers and bounces then land in its Inbox. Only mail forwarded from the domains below is taken in.'));
+  var dm=e('input','ap-in');dm.value=(j.d||[]).join(', ');dm.placeholder='company.nl';dm.setAttribute('aria-label','Domains that forward');var l=e('label',null,'Domains that forward (comma separated)');l.append(dm);
+  if(j.addr){var a=e('p','cx-ok');a.append(e('b',null,j.addr));var r=e('div','cx-row');
+   r.append(btn('Copy','ap-ghost ap-sm',function(){try{navigator.clipboard.writeText(j.addr).then(function(){toast(['Copied',''])})}catch(_){}}),btn('Save domains','ap-ghost ap-sm',function(){q({a:'kib',op:'dom',d:dm.value}).then(draw).catch(cxErr)}),btn('New address','ap-ghost ap-sm',function(){if(!confirm('Make a new address? The old one stops at once, so the forward must be changed too.'))return;q({a:'kib',op:'new',n:String(nm||'').split(' ')[0],d:dm.value}).then(draw).catch(cxErr)}));
+   w.append(a,l,r);return}
+  var r2=e('div','cx-row');r2.append(btn('Make the address','ap-ghost ap-sm',function(){if(!dm.value.trim()){toast(['Add a domain first','For example the domain of the mailbox that forwards.']);return}q({a:'kib',op:'new',n:String(nm||'').split(' ')[0],d:dm.value}).then(draw).catch(cxErr)}));w.append(l,r2)}
+ load()}
 function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
  function load(){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Checking…'));call({a:'kxl',c:'org'}).then(draw).catch(function(z){cxErr(z)})}
  function draw(j){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Our own keys. They are checked with the tool, stored sealed and never shown again. They create workspaces and reach linked clients, so only paste a key of our own account.'));
@@ -147,5 +158,5 @@ function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
    else s.append(cxKey(x[1],function(k){return call({a:'kxk',c:'org',kind:x[0],key:k}).then(function(r){toast(['Key works',r.tested?'Tested: '+r.tested+'.':'']);draw(r)}).catch(function(z){cxErr(z);throw z})}));
    w.append(s)})}
  load()}
-window.YDOBC={org:connOrg,sf:connSf};
+window.YDOBC={org:connOrg,sf:connSf,ib:connIb};
 return{start:start,wizard:wizard,client:client}};
