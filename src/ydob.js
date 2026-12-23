@@ -55,6 +55,7 @@ function wizard(box,cid,go){css();box.replaceChildren((window.YDLD?window.YDLD('
   if(f.childNodes.length)p.append(f);
   if(D[0]=='signals'||D[0]=='outreach')conn(p,D[0]=='signals'?'st':'hr',cid);
   if(D[0]=='signals')connSf(p,cid);
+  if(D[0]=='voice')lyWeekBox(p,cid);
   if(D[0]=='crm')connIb(p,cid,J.c.n);
   var ck=e('ul','ob-ck');ck.setAttribute('aria-live','polite');p.append(ck);
   var nt=e('input','ap-in');nt.placeholder='Note (optional)';nt.maxLength=400;nt.value=s.note||'';nt.setAttribute('aria-label','Note');p.append(nt);
@@ -131,6 +132,10 @@ function conn(box,kind,cid){cxCss();var w=e('div','cx');box.append(w);
     body.append(e('p','ap-muted','Our agency key reaches this client. Nothing to store for the company.'),r)}).catch(function(z){body.replaceChildren(e('p','ap-muted','We couldn’t read the agency clients just now.'));cxErr(z)})}
   pick(kind=='hr'?'pick':'own')}
  load()}
+function lyWeekBox(box,cid){cxCss();var w=e('div','cx');box.append(w);w.append(e('h3',null,'Changes to guardrails and voices'));var lb=e('label','ap-chk'),c=document.createElement('input'),m=e('p','ap-muted','Checking…');c.type='checkbox';c.disabled=true;lb.append(c,e('span',null,'Let this company change them more than once a week'));w.append(lb,m);
+ function set(j){c.checked=!!j.off;c.disabled=false;m.textContent=j.off?'No weekly limit for this company, until you switch it back.':'Brand guardrails, brand voice and each My voice change at most once a week.'}
+ call({a:'kwk',c:cid}).then(function(j){if(!j.ok)throw j;set(j)}).catch(function(){m.textContent='We couldn’t read this just now.'});
+ c.onchange=function(){c.disabled=true;call({a:'kwk',c:cid,on:c.checked?1:0}).then(function(j){if(!j.ok)throw j;set(j)}).catch(function(){c.checked=!c.checked;c.disabled=false;m.textContent='That didn’t work. Try again.'})}}
 function connSf(box,cid){cxCss();var w=e('div','cx');box.append(w);
  function q(o){o.c=cid;return call(o)}
  function load(){w.replaceChildren(e('h3',null,'Website visits (Salesfeed)'),e('p','ap-muted','Checking…'));q({a:'kxl'}).then(draw).catch(function(z){cxErr(z);w.replaceChildren(e('h3',null,'Website visits (Salesfeed)'),e('p','ap-muted','We couldn’t read the connection just now.'))})}
@@ -158,5 +163,5 @@ function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
    else s.append(cxKey(x[1],function(k){return call({a:'kxk',c:'org',kind:x[0],key:k}).then(function(r){toast(['Key works',r.tested?'Tested: '+r.tested+'.':'']);draw(r)}).catch(function(z){cxErr(z);throw z})}));
    w.append(s)})}
  load()}
-window.YDOBC={org:connOrg,sf:connSf,ib:connIb};
+window.YDOBC={org:connOrg,sf:connSf,ib:connIb,wk:lyWeekBox};
 return{start:start,wizard:wizard,client:client}};
