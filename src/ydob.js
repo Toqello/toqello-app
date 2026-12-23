@@ -54,6 +54,7 @@ function wizard(box,cid,go){css();box.replaceChildren((window.YDLD?window.YDLD('
   if(D[0]=='posts'){fld('canva_template','Canva brand template id',co.canva_template,40);fld('canva_photo_folder','Canva photo folder ids (at most two, comma separated)',co.canva_photo_folder,130)}
   if(f.childNodes.length)p.append(f);
   if(D[0]=='signals'||D[0]=='outreach')conn(p,D[0]=='signals'?'st':'hr',cid);
+  if(D[0]=='signals')connSf(p,cid);
   var ck=e('ul','ob-ck');ck.setAttribute('aria-live','polite');p.append(ck);
   var nt=e('input','ap-in');nt.placeholder='Note (optional)';nt.maxLength=400;nt.value=s.note||'';nt.setAttribute('aria-label','Note');p.append(nt);
   var st=e('select','ap-in');st.setAttribute('aria-label','Status of this step');['todo','wait','done','skip'].forEach(function(k){var o=e('option',null,STL[k]);o.value=k;if(k==s.st)o.selected=true;st.append(o)});st.style.maxWidth='220px';p.append(st);
@@ -128,6 +129,15 @@ function conn(box,kind,cid){cxCss();var w=e('div','cx');box.append(w);
     var b=btn('Link','ap-ghost ap-sm',function(){if(!sel.value)return;b.disabled=true;q({a:'kxa',id:sel.value}).then(draw).catch(function(z){b.disabled=false;cxErr(z)})});r.append(sel,b);
     body.append(e('p','ap-muted','Our agency key reaches this client. Nothing to store for the company.'),r)}).catch(function(z){body.replaceChildren(e('p','ap-muted','We couldn’t read the agency clients just now.'));cxErr(z)})}
   pick(kind=='hr'?'pick':'own')}
+ load()}
+function connSf(box,cid){cxCss();var w=e('div','cx');box.append(w);
+ function q(o){o.c=cid;return call(o)}
+ function load(){w.replaceChildren(e('h3',null,'Website visits (Salesfeed)'),e('p','ap-muted','Checking…'));q({a:'kxl'}).then(draw).catch(function(z){cxErr(z);w.replaceChildren(e('h3',null,'Website visits (Salesfeed)'),e('p','ap-muted','We couldn’t read the connection just now.'))})}
+ function draw(j){var K=j.sf;w.replaceChildren(e('h3',null,'Website visits (Salesfeed)'));
+  if(K){var L=K.last,p=e('p','cx-ok');p.append(e('b',null,'Connected'),document.createTextNode(' · token ending '+K.tail+' · '+cxWhen(K.at)+(K.by?' by '+K.by:'')));
+   w.append(p,e('p','ap-muted',L?(L.st==200?'Last night: '+L.orgs+(L.orgs==1?' company, ':' companies, ')+L.n+(L.n==1?' page visit.':' page visits.'):'Last night the fetch failed (answer '+(L.st||'none')+'). It tries again the next night.'):'Fetched once a night, from tonight. The token is stored sealed and never shown again.'));
+   var r=e('div','cx-row');r.append(btn('Remove','ap-ghost ap-sm',function(){if(!confirm('Remove the Salesfeed token? Website visits stop until a new token is added.'))return;q({a:'kxd',kind:'sf'}).then(draw).catch(cxErr)}));w.append(r);return}
+  w.append(e('p','ap-muted','Paste the company’s own Salesfeed token. We fetch yesterday’s visits once a night, store the token sealed and never show it again.'),cxKey('Salesfeed token',function(k){return q({a:'kxk',kind:'sf',key:k}).then(function(r){toast(['Token saved','The first fetch is tonight.']);draw(r)}).catch(function(z){cxErr(z);throw z})}))}
  load()}
 function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
  function load(){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Checking…'));call({a:'kxl',c:'org'}).then(draw).catch(function(z){cxErr(z)})}
