@@ -147,5 +147,5 @@ function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
    else s.append(cxKey(x[1],function(k){return call({a:'kxk',c:'org',kind:x[0],key:k}).then(function(r){toast(['Key works',r.tested?'Tested: '+r.tested+'.':'']);draw(r)}).catch(function(z){cxErr(z);throw z})}));
    w.append(s)})}
  load()}
-window.YDOBC={org:connOrg};
+window.YDOBC={org:connOrg,sf:connSf};
 return{start:start,wizard:wizard,client:client}};
