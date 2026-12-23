@@ -4,7 +4,7 @@ var CLO=0;function amsP(d){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'E
 function showClosed(){if(CLO)return;CLO=1;var go=function(){location.replace('/app/closed-for-prep')};fetch('/app/closed-for-prep',{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go();else fb()}).catch(fb);function fb(){var o=document.getElementById('yd-oops');if(o)o.remove();var d=document.createElement('div');d.id='yd-closed';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:#F4F5F7;color:#141414;font-family:Open Sans,Arial,sans-serif;z-index:10000;text-align:center';d.innerHTML='<div><h1 style="margin:0 0 10px;font-size:28px;color:#1D335B">Closed for prep</h1><p style="margin:0;font-size:16px;line-height:26px">We\u2019re doing planned maintenance. Your work is safe. Try again in a few minutes.</p></div>';document.body.append(d);document.title='Closed for prep \u00b7 Toqello';setTimeout(function(){location.reload()},120000)}}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
 
-var VER='v0.209.0',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://img.toqello.com/s/brand/logo-light.svg',LOGOD='https://img.toqello.com/s/brand/logo-dark.svg',EYES='https://img.toqello.com/s/brand/loader-eyes.svg',S='';
+var VER='v0.210.0',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://img.toqello.com/s/brand/logo-light.svg',LOGOD='https://img.toqello.com/s/brand/logo-dark.svg',EYES='https://img.toqello.com/s/brand/loader-eyes.svg',S='';
 try{S=sessionStorage.getItem(SK)||''}catch(_){}
 var IMP=null;try{IMP=JSON.parse(sessionStorage.getItem('yd-imp')||'null')}catch(_){}
 var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg','plst'];
@@ -113,7 +113,7 @@ var shell=e('div','ap');shell.append(side,body,MSH,tabs);R.replaceChildren(shell
 var IDLE=30*60*1000,LAST=Date.now();['click','keydown','scroll','touchstart'].forEach(function(n){document.addEventListener(n,function(){LAST=Date.now()},{passive:true,capture:true})});
 setInterval(function(){if(Date.now()-LAST>IDLE)signOut('You were away for a while, so we signed you out. Sign in again to continue.')},30000);
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-var DOC=/^(\d{4})(\d{2})(\d{2}) .*?\b(MSA|Amendment|Sprint Plan|SoW) (\d{5}-[A-Za-z0-9-]+?)(?:_.*)? - (Signed|Receipt)\.pdf$/i;
+var DOC=/^(\d{4})(\d{2})(\d{2}) .*?\b(MSA|Amendment|Sprint Plan|SoW) ((?:\d{5}|\d{6})-[A-Za-z0-9-]+?)(?:_.*)? - (Signed|Receipt)\.pdf$/i;
 function size(n){n=+n||0;return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function dd(d){return MON[d.getMonth()]+' '+d.getDate()}
 function day(s){var d=new Date(s);return isNaN(d)?'':dd(d)+', '+d.getFullYear()}
