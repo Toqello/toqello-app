@@ -4,7 +4,7 @@ var CLO=0;function amsP(d){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'E
 function showClosed(){if(CLO)return;CLO=1;var go=function(){location.replace('/app/closed-for-prep')};fetch('/app/closed-for-prep',{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go();else fb()}).catch(fb);function fb(){var o=document.getElementById('yd-oops');if(o)o.remove();var d=document.createElement('div');d.id='yd-closed';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:#F4F5F7;color:#141414;font-family:Open Sans,Arial,sans-serif;z-index:10000;text-align:center';d.innerHTML='<div><h1 style="margin:0 0 10px;font-size:28px;color:#1D335B">Closed for prep</h1><p style="margin:0;font-size:16px;line-height:26px">We\u2019re doing planned maintenance. Your work is safe. Try again in a few minutes.</p></div>';document.body.append(d);document.title='Closed for prep \u00b7 Toqello';setTimeout(function(){location.reload()},120000)}}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
 
-var VER='v0.224.0',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://img.toqello.com/s/brand/logo-light.svg',LOGOD='https://img.toqello.com/s/brand/logo-dark.svg',EYES='https://img.toqello.com/s/brand/loader-eyes.svg',S='';
+var VER='v0.224.1',TEHOOK='/api/te',RQHOOK='/api/rq',CNHOOK='/api/cn',VHOOK='/api/v',TKHOOK='/api/t',AHOOK='/api/ap',KHOOK='/api/k',NHOOK='/api/n',RHOOK='/api/r',PHOOK='/api/p',HOOK='/api/a',OHOOK='/api/o',UHOOK='/api/u',UPHOOK='/api/up',SK='yd-app-s',LOGO='https://img.toqello.com/s/brand/logo-light.svg',LOGOD='https://img.toqello.com/s/brand/logo-dark.svg',EYES='https://img.toqello.com/s/brand/loader-eyes.svg',S='';
 try{S=sessionStorage.getItem(SK)||''}catch(_){}
 var IMP=null;try{IMP=JSON.parse(sessionStorage.getItem('yd-imp')||'null')}catch(_){}
 var CK=['me','ov','p','apn','use','gp','aw','aph','sub','tk','impl','inv','tkm','rq','cn','rg','plst'];
@@ -823,7 +823,6 @@ function newsCard(D){var o=D.co||{},all=!!(D.can&&D.can.oa),c=card(),W=null;c.id
  if(all){var box=e('div','ap-msg'),r=e('div','ap-row nw-save'),b=e('button','ap-btn','Save newsroom');b.type='button';box.setAttribute('role','status');r.append(b);c.append(box,r);
   b.onclick=function(){var v={a:'nnw',nf:F.get()};
    if(!v.nf){msg(box,'Choose how often you would like news proposals.');return}
-   if(v.nf!='off'&&!v.nl){msg(box,'Choose a language.');return}
    var w2=null;
    if(W&&W.I&&W.I.value){var l={t:W.L.t.slice(),s:W.L.s.slice(),p:W.L.p.slice()};Object.keys(W.S||{}).forEach(function(k){if(W.S[k].checked){var q=k.split('|'),p0=q.shift(),x=q.join('|');if(l[p0].length<40)l[p0].push(x)}});w2={a:'nwu',ind:W.I.value,fo:W.Fo?W.Fo.value:'',bv:W.bv};if(W.al&&W.I.value==W.ind)w2.al=W.al.checked?1:0;if(W.I.value==W.ind)w2.l=l}
    if(v.nf!='off'&&!w2){msg(box,'Choose your industry.');return}
