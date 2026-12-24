@@ -791,9 +791,9 @@ function newsCard(D){var o=D.co||{},all=!!(D.can&&D.can.oa),c=card(),W=null;c.id
  var how=e('ol','nw-how');[['1','We read','The sources on your list, every day.'],['2','We pick','Only news about your topics and parties.'],['3','You approve','A ready post waits for you in Create.']].forEach(function(x){var li=e('li');li.append(e('span','nw-n',x[0]),e('b',null,x[1]),e('span','ap-muted',x[2]));how.append(li)});c.append(how);
  if(!all)c.append(e('p','nw-ro','Only your approver can change these choices.'));
  function pills(lab,opts,val){var w=e('fieldset','nw-pf'),lg=e('legend',null,lab),r=e('div','nw-pills'),cur=val||'';w.append(lg,r);var B=[];opts.forEach(function(x){var b=e('button','nw-pill',x[1]);b.type='button';b.disabled=!all;b.setAttribute('aria-pressed',x[0]==cur?'true':'false');b.onclick=function(){cur=x[0];B.forEach(function(y){y.setAttribute('aria-pressed',y==b?'true':'false')});if(w.onpick)w.onpick(cur)};B.push(b);r.append(b)});return {w:w,get:function(){return cur}}}
- var s1=e('section','nw-sec');s1.append(e('h3','ap-h3','How often and in which language'));
- var F=pills('News proposals',[['daily','Daily'],['weekly','Weekly'],['off','Off']],keyOf([['daily','Daily'],['weekly','Weekly'],['off','Off']],o.nf)),L=pills('Language of the posts',[['en','English'],['nl','Dutch']],keyOf([['nl','Dutch'],['en','English']],o.nl));
- var fr=e('div','nw-row');fr.append(F.w,L.w);s1.append(fr);c.append(s1);
+ var s1=e('section','nw-sec');s1.append(e('h3','ap-h3','How often'));
+ var F=pills('News proposals',[['daily','Daily'],['weekly','Weekly'],['off','Off']],keyOf([['daily','Daily'],['weekly','Weekly'],['off','Off']],o.nf));
+ var fr=e('div','nw-row');fr.append(F.w);s1.append(fr,e('p','ap-muted','News posts are written in your main language. You set it in Create › Settings › Languages.'));c.append(s1);
  var ww=e('div','nw-w');ww.append(e('p','ap-muted','Loading what we watch for you…'));c.append(ww);
  var PT=[['t','Topics','Themes we look for, such as new rules or market shifts.','Add a topic'],['s','Sources','Trade media, associations and public bodies we read.','Name (website)'],['p','Parties','Organizations whose news matters to you.','Add an organization']];
  function indName(k){return (IND.filter(function(x){return x[0]==k})[0]||['',''])[1]}
@@ -819,9 +819,9 @@ function newsCard(D){var o=D.co||{},all=!!(D.can&&D.can.oa),c=card(),W=null;c.id
   if(all){var rs=e('button','ap-link nw-reset','Back to the suggested lists');rs.type='button';rs.onclick=function(){if(!confirm('Go back to the suggested lists for your industry? Your own changes to the lists go away.'))return;rs.disabled=true;ncall({a:'nwx'}).then(function(x){if(!x.ok)throw x.reason||0;toast(['Done','You have the suggested lists again.']);draw(x)}).catch(function(z){rs.disabled=false;if(z!='auth')toast(['Not changed','Try again in a minute.'])})};ww.append(rs)}
  }
  ncall({a:'nwr'}).then(function(j){if(!j.ok)throw j.reason||0;draw(j)}).catch(function(z){if(z!='auth')ww.replaceChildren(e('p','ap-muted','We couldn’t load your lists just now. Reload the page to try again.'))});
- function vis(){var off=F.get()=='off'||!F.get();ww.hidden=off;L.w.hidden=off}F.w.onpick=vis;vis();
+ function vis(){var off=F.get()=='off'||!F.get();ww.hidden=off}F.w.onpick=vis;vis();
  if(all){var box=e('div','ap-msg'),r=e('div','ap-row nw-save'),b=e('button','ap-btn','Save newsroom');b.type='button';box.setAttribute('role','status');r.append(b);c.append(box,r);
-  b.onclick=function(){var v={a:'nnw',nf:F.get(),nl:L.get()};
+  b.onclick=function(){var v={a:'nnw',nf:F.get()};
    if(!v.nf){msg(box,'Choose how often you would like news proposals.');return}
    if(v.nf!='off'&&!v.nl){msg(box,'Choose a language.');return}
    var w2=null;
