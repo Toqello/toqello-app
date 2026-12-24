@@ -81,8 +81,8 @@ window.YDCT=function(H){var e=H.e;
    var r=e('div','ap-acl');li.append(r);if(H.view){if(a.o)r.append('Taken by someone on the team');return li}
    if(ask==a.id){r.setAttribute('role','group');r.setAttribute('aria-label','How did it go?');r.append(e('span',null,'How did it go?'));OC.forEach(function(o){r.append(lk(o[1],a.t,function(b){go(a,'done',o[0],b)}))});r.append(lk('Cancel',a.t,function(){ask='';draw(a.id)}));return li}
    if(a.o==2)r.append(e('span',null,'A colleague is on it'));
-   r.append(lk('Done',a.t,function(b){if(a.k=='call'){ask=a.id;draw(a.id)}else go(a,'done','',b)}),lk('Move to Monday',a.t,function(b){go(a,'move','',b)}),lk('Skip',a.t,function(b){go(a,'skip','',b)}));
-   if(a.o!=2)r.append(lk(a.o==1?'Give it back':'I\u2019ll do it',a.t,function(b){go(a,'mine','',b)}));return li}
+   r.append(lk('Done',a.t,function(b){if(a.k=='call'){ask=a.id;draw(a.id)}else go(a,'done','',b)}));var mo=e('details','ap-acmo'),su=e('summary',null,'\u22EF'),mm=e('div','ap-acmm');su.setAttribute('aria-label','More options: '+a.t);mm.append(lk('Move to Monday',a.t,function(b){go(a,'move','',b)}),lk('Skip',a.t,function(b){go(a,'skip','',b)}));
+   if(a.o!=2)mm.append(lk(a.o==1?'Give it back':'I\u2019ll do it',a.t,function(b){go(a,'mine','',b)}));mo.append(su,mm);r.append(mo);return li}
   function lkw(b){var r=e('div','ap-acl');r.style.gridColumn='auto';r.append(b);return r}
   function draw(id){var L=J.l,N=[],open=L.filter(function(a){return a.s=='open'}),dn=L.filter(function(a){return a.s=='done'}).length;
    if(!open.length){var c=H.card('ap-acf'),f=H.face(dn?'done':'empty');if(f)c.append(f);c.append(e('h2','ap-h2',dn==L.length?cap(num(dn))+' out of '+num(L.length)+'. Nice work.':dn?'That was your week.':'Nothing on your plate right now.'),e('p','ap-muted','Your next three actions are here on Monday.'));N.push(c)}
