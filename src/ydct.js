@@ -68,7 +68,7 @@ window.YDCT=function(H){var e=H.e;
    var l=e('a','ap-mml','Choose your moments');l.href='/app/content-kitchen#settings-moments';N.push(l);sb.replaceChildren.apply(sb,N)}
   H.call({a:'mml'}).then(function(j){if(j&&j.ok)show(j)}).catch(function(){});return sb}
 
- function mount(box,on){css();var J=null,FIRST=1,ask='',SS=season(),MM=moments();liWarn(box);
+ function mount(box,on){css();var J=null,FIRST=1,ask='',SS=season(),MM=document.createElement('div');liWarn(box);
   function load(){return H.call({a:'ctl'}).then(function(j){if(!j||!j.ok||!j.on||!Array.isArray(j.l)||!j.l.length){box.replaceChildren(MM);on(0);return}J=j;draw()}).catch(function(){box.replaceChildren(MM);on(0)})}
   function go(a,d,o,b){if(b){if(b.getAttribute('aria-busy')=='true')return;b.setAttribute('aria-busy','true')}var q={a:'ctd',id:a.id,d:d};if(o)q.o=o;
    H.call(q).then(function(j){if(j&&j.ok&&j.l){J=j;ask='';draw(a.id);return}if(b)b.removeAttribute('aria-busy');if(j&&j.reason=='view')return;if(j&&j.reason=='state'){H.toast(['Already handled','Someone on your team was first. This is how it stands now.']);load();return}H.toast(['That did not work','Nothing changed. Try again in a moment.'])}).catch(function(){if(b)b.removeAttribute('aria-busy');H.toast(['That did not work','Nothing changed. Try again in a moment.'])})}
