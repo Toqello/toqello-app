@@ -71,7 +71,7 @@ function rpBlock(c){if(!isOA()||!aplData)return;var w=e('div','ap-rpb');c.append
 var SAK=[['call','Calls','Call'],['meet','Meetings','Meeting'],['mail','Emails','Email'],['li','LinkedIn','LinkedIn'],['lunch','Lunches','Lunch'],['dl','Deadlines','Deadline']];
 function saName(k,pl){var f=SAK.filter(function(x){return x[0]==k})[0];return f?f[pl?1:2]:''}
 function saIco(k){var w=e('span','ap-sai ap-sai-'+k);if(ic)try{w.append(ic('sa_'+k))}catch(_){}return w}
-function saWhen(t){var d=new Date(t);if(isNaN(d))return '';try{return d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Europe/Amsterdam'})}catch(_){return d.toISOString().slice(0,16).replace('T',' ')}}
+function saWhen(t){var d=new Date(t);if(isNaN(d))return '';try{return d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Amsterdam'})}catch(_){return d.toISOString().slice(0,16).replace('T',' ')}}
 function salesCard(S){if(!S||typeof S!='object'||!Array.isArray(S.m))return null;var c=card('ap-sales');c.append(e('h2','ap-h2','Activities'),e('p','ap-muted','Calls, meetings and other activities from your CRM. This month compared with last month, updated every night. To-dos are on your Counter, under To\u00a0do.'));
  var cur=(S.m[0]&&S.m[0].c)||{},prv=(S.m[1]&&S.m[1].c)||{},tl=e('div','ap-tiles ap-satiles'),any=0;
  SAK.forEach(function(x){var a=+cur[x[0]]||0,b=+prv[x[0]]||0;if(!a&&!b)return;any=1;var t=e('div','ap-tile'),hd=e('span','ap-sath');hd.append(saIco(x[0]),document.createTextNode(x[1]));t.append(hd,e('b',null,nf(a)),e('span','ap-tsub','Previous month '+nf(b)));tl.append(t)});
@@ -174,7 +174,7 @@ function enCard(E){if(!E||typeof E!='object')return null;var M=(Array.isArray(E.
  return c}
 function useCard(box,EN){useCss();box.replaceChildren();var enc=enCard(EN);if(enc)box.append(enc)}
 function nf2(v){return un(v)}
-function aWhen(s){var d=new Date(s||'');if(isNaN(d))return'';var h=d.getHours(),m=d.getMinutes();return MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+', '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m}
+function aWhen(s){var d=new Date(s||'');if(isNaN(d))return'';var h=d.getHours(),m=d.getMinutes();return d.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]+' '+d.getFullYear()+', '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m}
 function aClean(t){t=String(t||'').replace(/^(Newsroom|Blog):\s*/,'').replace(/\s*\((tip|stelling|cijfer|vraag|statement|number|question)\)$/i,'');return t.charAt(0).toUpperCase()+t.slice(1)}
 var AMON='',HTYP='';
 var CNQ={q:'',s:'',m:'',p:0};
@@ -352,7 +352,7 @@ function mailCards(){sCss();mlCss();var out=[],M=mlMon(),c=card();
  return out}
 function evDecline(x,p,v0,done){if(!pop||!evd)return;var P=pop('Decline sign-up'),M=meI(),nm=(p.f||'').trim();
  var MO={nl:['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
- function dt(lg){var a=x.d.split('-');return lg=='nl'?(+a[2])+' '+MO.nl[+a[1]-1]+' '+a[0]:MO.en[+a[1]-1]+' '+(+a[2])+', '+a[0]}
+ function dt(lg){var a=x.d.split('-');return lg=='nl'?(+a[2])+' '+MO.nl[+a[1]-1]+' '+a[0]:(+a[2])+' '+MO.en[+a[1]-1]+' '+a[0]}
  var T={fit:{nl:'Hoi'+(nm?' '+nm:'')+',\n\nBedankt voor je aanmelding voor [E] op [D]. We hebben deze editie bewust klein gehouden en de plekken gereserveerd voor een specifieke groep. Daarom kunnen we je deze keer geen plek geven.\n\nDat zegt niets over later. We organiseren vaker iets en houden je graag op de hoogte. Heb je in de tussentijd een vraag, dan kun je gewoon op deze mail reageren.\n\nGroet,\n[N]\n[B]',en:'Hi'+(nm?' '+nm:'')+',\n\nThanks for signing up for [E] on [D]. We kept this one small on purpose, with the places set aside for a specific group, so we can’t offer you a spot this time.\n\nThat says nothing about next time. We run events more often and would like to keep you posted. Got a question in the meantime? Just reply to this email.\n\nBest,\n[N]\n[B]'},
   full:{nl:'Hoi'+(nm?' '+nm:'')+',\n\nLeuk dat je je hebt aangemeld voor [E] op [D]. Helaas zitten we vol: alle plekken zijn vergeven, dus we kunnen je er deze keer niet bij hebben.\n\nKomt er toch een plek vrij, dan laten we het je meteen weten. En bij een volgende editie hoor je het als eerste van ons. Vragen? Reageer gerust op deze mail.\n\nGroet,\n[N]\n[B]',en:'Hi'+(nm?' '+nm:'')+',\n\nGreat that you signed up for [E] on [D]. Unfortunately we’re full: every place is taken, so we can’t fit you in this time.\n\nIf a place opens up, we’ll let you know right away. And you’ll be the first to hear about the next one. Questions? Just reply to this email.\n\nBest,\n[N]\n[B]'}};
  var b=P.body,who=((p.f||'')+' '+(p.l||'')).trim()||p.e;var ip=e('p','ap-muted ap-evi');ip.append(who+' ('+(p.e||'')+')',document.createElement('br'),'gets an email from your CRM and moves to Declined. Replies come to you.');b.append(ip);
@@ -386,11 +386,11 @@ var FREEM=/^(gmail\.com|googlemail\.com|hotmail\.(com|nl|be)|outlook\.(com|nl|be
 function evCos(P){var o={};P.forEach(function(p){var d=String(p.e||'').toLowerCase().split('@')[1];if(d&&!FREEM.test(d))o[d]=1});return Object.keys(o).length}
 function evPrint(x,P){var w=window.open('','_blank');if(!w){toast(['Pop-up blocked','Allow pop-ups for this site to print the list.']);return}
  var d=w.document;d.open();d.write('<!doctype html><html><head><meta charset="utf-8"><title></title></head><body></body></html>');d.close();
- var M=['January','February','March','April','May','June','July','August','September','October','November','December'],a=x.d.split('-'),dt=M[+a[1]-1]+' '+(+a[2])+', '+a[0];
+ var M=['January','February','March','April','May','June','July','August','September','October','November','December'],a=x.d.split('-'),dt=(+a[2])+' '+M[+a[1]-1]+' '+a[0];
  d.title=x.n+' · guest list';var st=d.createElement('style');st.textContent="body{font-family:'Open Sans',Arial,sans-serif;color:#141414;margin:24px}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 16px;color:#555;font-size:13px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #ccc;padding:7px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #1D335B;font-size:12px}td.n{color:#777;width:28px}td.b{width:70px}td.b span{display:inline-block;width:16px;height:16px;border:1.5px solid #141414;border-radius:3px}tr{page-break-inside:avoid}@media print{body{margin:12mm}}";d.head.append(st);
  function el(t,c,x0){var n=d.createElement(t);if(c)n.className=c;if(x0!=null)n.textContent=x0;return n}
  var S=P.slice().sort(function(p,q){return String(p.l||p.f||p.e||'').localeCompare(String(q.l||q.f||q.e||''),'nl')});
- d.body.append(el('h1',null,x.n),el('p',null,dt+' · '+S.length+(S.length==1?' guest':' guests')+' · printed '+new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));
+ d.body.append(el('h1',null,x.n),el('p',null,dt+' · '+S.length+(S.length==1?' guest':' guests')+' · printed '+new Date().toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})));
  var tb=el('table'),th=el('thead'),tr=el('tr');['#','Present','Name','Job title','Company','Email'].forEach(function(h){tr.append(el('th',null,h))});th.append(tr);tb.append(th);var bd=el('tbody');
  S.forEach(function(p,i){var r=el('tr'),b=el('td','b');b.append(el('span'));var dom=String(p.e||'').split('@')[1]||'';r.append(el('td','n',String(i+1)),b,el('td',null,((p.f||'')+' '+(p.l||'')).trim()||'–'),el('td',null,p.j||''),el('td',null,FREEM.test(dom.toLowerCase())?'':dom),el('td',null,p.e||''));bd.append(r)});
  tb.append(bd);d.body.append(tb);setTimeout(function(){try{w.focus();w.print()}catch(_){}},300)}

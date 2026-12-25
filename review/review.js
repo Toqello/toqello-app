@@ -30,8 +30,8 @@ function logo(){[['l',LOGO],['d',LOGOD]].forEach(function(x){var i=e('img','rv-l
 function foot(cta){if(cta){var tr=e('div','rv-cta');tr.append(e('b',null,'Want this for your own team?'));var ta=e('a','rv-btn rv-try','Start a free trial');ta.href='https://toqello.com/?utm_source=share-link&utm_medium=app&utm_campaign=review';ta.target='_blank';ta.rel='noopener';tr.append(ta);W.append(tr)}var f=e('p','rv-foot');f.append('Shared with you through Toqello. Nothing goes out without the team\u2019s own yes. ');var a=e('a',null,'Privacy notice');a.href='/legal/privacy-notice';f.append(a);W.append(f)}
 function card(k,h){var c=e('section','rv-card'),t=e('div','rv-top');t.append(e('p','rv-kick',k),e('h1','rv-h1',h));c.append(t);var b=e('div','rv-body');c.append(b);W.append(c);return b}
 function stop(h,p,cta){W.replaceChildren();logo();var b=card('Shared draft',h);b.append(e('p','rv-done',p));foot(cta)}
-var tk=(new URLSearchParams(location.search).get('t')||'');try{if(tk)history.replaceState(null,'',location.pathname)}catch(_){}
-if(!/^[A-Za-z0-9_-]{32}$/.test(tk)){stop('This link does not work','Ask the person who shared it for a new link.');return}
+var tk=(new URLSearchParams(location.search).get('t')||'');try{if(tk){sessionStorage.setItem('rv-t',tk);history.replaceState(null,'',location.pathname)}else tk=sessionStorage.getItem('rv-t')||''}catch(_){}
+if(!/^[A-Za-z0-9_-]{32}$/.test(tk)){stop('This link is not complete','Open the full link again from the email or message you got. Part of it may have been cut off when it was copied.');return}
 function call(o){o.t=tk;return fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),credentials:'omit'}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j&&j.reason||r.status;return j})})}
 logo();var wait=e('p','rv-mut','Getting the draft\u2026');W.append(wait);
 call({a:'get'}).then(function(d){W.replaceChildren();logo();
