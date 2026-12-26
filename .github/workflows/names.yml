@@ -1,33 +1,35 @@
-# Fails when a name from the private list shows up in this public repository.
-# The list lives in the repository secret CUSTOMER_NAMES, one name per line. The log never prints a name.
+# Fails when a company name shows up in this public repository.
+# The check runs on our side against the current list of companies; no name is ever sent here or printed in the log.
+# It proves which repository, branch and commit it is with the short-lived identity token of this run; there is no stored secret.
 name: names
 on:
   push:
-  pull_request:
+  schedule:
+    - cron: '23 2 * * *'
 permissions:
   contents: read
+  id-token: write
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Look for names from the private list
-        env:
-          NAMES: ${{ secrets.CUSTOMER_NAMES }}
+      - name: Ask for the name check of this commit
         run: |
           set -u
-          if [ -z "${NAMES}" ]; then echo "::warning::The name list is not set; nothing checked."; exit 0; fi
-          hits=0
-          while IFS= read -r n; do
-            n="$(printf '%s' "$n" | tr -d '\r' | sed 's/^ *//;s/ *$//')"
-            [ ${#n} -lt 3 ] && continue
-            c=$(git grep -l -i -F -e "$n" -- . | wc -l)
-            f=$(git ls-files | grep -i -F -c -e "$n" || true)
-            if [ "$c" -gt 0 ] || [ "$f" -gt 0 ]; then
-              hits=$((hits+1))
-              echo "::error::A name from the list was found: $c file(s) with it in the text, $f file name(s)."
-              git grep -l -i -F -e "$n" -- . | grep -v -i -F -e "$n" | sed 's/^/  in: /' || true
-            fi
-          done <<< "${NAMES}"
-          if [ "$hits" -gt 0 ]; then echo "::error::$hits name(s) from the list found. Use the client number instead."; exit 1; fi
-          echo "No names from the list found."
+          tok=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=toqello-names" | jq -r '.value // empty')
+          echo "::add-mask::$tok"
+          if [ -z "$tok" ]; then echo "::error::No identity token for this run."; exit 1; fi
+          code=000; reason=""
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o out.json -w '%{http_code}' -X POST https://app.toqello.com/api/ci/names \
+              -H "Authorization: Bearer $tok" -H 'Content-Type: application/json' --data '{}' || echo 000)
+            reason=$(jq -r '.reason // ""' out.json 2>/dev/null || echo "")
+            if [ "$code" = "409" ] && [ "$reason" = "stale" ]; then sleep 15; continue; fi
+            if [ "$code" = "502" ] || [ "$code" = "503" ] || [ "$code" = "000" ]; then sleep 20; continue; fi
+            break
+          done
+          jq '{ok, reason, sha, files_read, companies_checked, hits, files}' out.json 2>/dev/null || true
+          if [ "$code" = "200" ]; then echo "No company names found."; exit 0; fi
+          if [ "$code" = "409" ] && [ "$reason" = "names" ]; then echo "::error::Company names found in the files above. Use the client number instead."; exit 1; fi
+          echo "::error::The name check did not answer (HTTP $code, $reason). Nothing was checked."
+          exit 1
