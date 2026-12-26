@@ -1,0 +1,33 @@
+# Runs only in the private source repository: checks new commits for company names, then publishes them.
+name: gate
+on:
+  push:
+    branches: ['**']
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Toqello/toqello-app-src'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check and publish
+        env:
+          BRANCH: ${{ github.ref_name }}
+          DEPLOY_KEY: ${{ secrets.PUBLIC_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_KEY" ]; then echo "::error::The publish key is not set. Nothing published."; exit 1; fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/gate && chmod 600 ~/.ssh/gate
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND='ssh -i ~/.ssh/gate -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts'
+          bash .github/gate.sh
+          rm -f ~/.ssh/gate
