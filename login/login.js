@@ -5,9 +5,9 @@ if(window.top!==window.self){document.documentElement.style.display='none';try{w
 var CLO=0;function amsP(d){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).forEach(function(p){o[p.type]=+p.value});return o}
 function showClosed(){if(CLO)return;CLO=1;var go=function(){location.replace('/app/closed-for-prep')};fetch('/app/closed-for-prep',{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go();else fb()}).catch(fb);function fb(){var o=document.getElementById('yd-oops');if(o)o.remove();var d=document.createElement('div');d.id='yd-closed';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:#F4F5F7;color:#141414;font-family:Open Sans,Arial,sans-serif;z-index:10000;text-align:center';d.innerHTML='<div><h1 style="margin:0 0 10px;font-size:28px;color:#1D335B">Closed for prep</h1><p style="margin:0;font-size:16px;line-height:26px">We\u2019re doing planned maintenance. Your work is safe. Try again in a few minutes.</p></div>';document.body.append(d);document.title='Closed for prep \u00b7 Toqello';setTimeout(function(){location.reload()},120000)}}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
-var VER='v0.269.0',HOOK='/api/a',SK='yd-app-s',SITEKEY='0x4AAAAAAGcVYmf85LHD7lPh',LOGO='https://img.toqello.com/s/brand/logo-dark.svg';
+var VER='v0.270.0',HOOK='/api/a',SK='yd-app-s',SITEKEY='0x4AAAAAAGcVYmf85LHD7lPh',LOGO='https://img.toqello.com/s/brand/logo-dark.svg';
 function nx(){var n='';try{n=sessionStorage.getItem('yd-app-next')||'';sessionStorage.removeItem('yd-app-next')}catch(_){}return /^\/app\/(home|kitchen|content-kitchen|stations|results|regulars|files|assets|from-you|approve|requests|menu|company|team|me)(#[a-z][a-z0-9-]{1,39})?$/.test(n)?n:'/app/home'}
-try{if(/^[a-f0-9]{32}$/.test(sessionStorage.getItem(SK)||'')){location.replace(nx());return}}catch(_){}
+try{var s1=sessionStorage.getItem(SK)||'';if(s1==='c'||/^[a-f0-9]{32}$/.test(s1)){location.replace(nx());return}}catch(_){}
 var H=new URLSearchParams(location.hash.slice(1)),EM=(H.get('e')||'').split('?')[0].trim().toLowerCase().slice(0,120),PC='';
 try{if(location.hash||location.search)history.replaceState(null,'','/app/login')}catch(_){}
 var MSG='';try{MSG=sessionStorage.getItem('yd-app-msg')||'';sessionStorage.removeItem('yd-app-msg')}catch(_){}
@@ -39,7 +39,7 @@ var al;function say(t){al.textContent=t||'';al.classList.toggle('on',!!t)}
 function field(lab,id,type,val){var w=e('div'),l=e('label','ya-l',lab);l.htmlFor=id;var i=e('input','ya-in');i.id=id;i.type=type;i.value=val||'';w.append(l,i);return{w:w,i:i}}
 if(DV&&MSG=='You are signed out.'){post({a:'out',s:'00000000000000000000000000000000',d:DV}).catch(function(){});dset('')}
 function devIn(){card.replaceChildren(e('h1','ya-h1','Welcome back'),e('p','ya-lead','Signing you in on this device…'));
- post({a:'dev',d:DV}).then(function(j){if(j&&j.ok&&/^[a-f0-9]{32}$/.test(j.s||'')){try{sessionStorage.setItem(SK,j.s)}catch(_){}dset(j.d);location.replace(nx())}else{dset('');stepEmail()}}).catch(function(){stepEmail()})}
+ post({a:'dev',d:DV}).then(function(j){if(j&&j.ok&&/^[a-f0-9]{32}$/.test(j.s||'')){try{sessionStorage.setItem(SK,'c')}catch(_){}dset(j.d);location.replace(nx())}else{dset('');stepEmail()}}).catch(function(){stepEmail()})}
 function stepBack(){card.replaceChildren(e('h1','ya-h1','Welcome back'),e('p','ya-lead',MSG));MSG='';
  var row=e('div','ya-row'),b=e('button','ya-btn','Continue on this device'),n=e('button','ya-btn ya-lnk','Use another email');b.type=n.type='button';row.append(b,n);card.append(row);
  b.onclick=function(){devIn()};n.onclick=function(){stepEmail()};b.focus()}
@@ -65,7 +65,7 @@ function stepCode(code){card.replaceChildren(e('h1','ya-h1','Check your inbox'),
  n.onclick=function(){clearTimeout(CDT);stepEmail()};r.onclick=function(){if(cdLeft(EM)>0)return;r.disabled=true;askCode(EM).then(function(j){say(botMsg(j)?'We could not confirm you are human. Reload the page and try again.':'If this address has access, a new code is on its way.')}).catch(function(){say('Sending failed. Try again.')}).then(tick)};tick();
  function go(){var v=f.i.value.replace(/\D/g,'');if(v.length!=6){say('Enter the six digits from the email.');f.i.focus();return}
   b.disabled=true;b.textContent='Checking…';say('');post({a:'verify',e:EM,code:v,rd:cb.checked?1:0}).then(function(j){b.disabled=false;b.textContent='Sign in';
-   if(j&&j.ok&&/^[a-f0-9]{32}$/.test(j.s||'')){try{sessionStorage.setItem(SK,j.s)}catch(_){}dset(cb.checked?j.d:'');location.replace(nx())}
+   if(j&&j.ok&&/^[a-f0-9]{32}$/.test(j.s||'')){try{sessionStorage.setItem(SK,'c')}catch(_){}dset(cb.checked?j.d:'');location.replace(nx())}
    else if(j&&j.reason=='wrong'){f.i.value='';f.i.setAttribute('aria-invalid','true');f.i.focus();say('That code is not correct. You have '+(+j.left||0)+((+j.left)==1?' try':' tries')+' left. Your work is safe.')}
    else if(j&&j.reason=='locked'){f.i.value='';say('Too many wrong codes. Request a new code, or try again tomorrow.')}
    else{f.i.value='';say('This code is no longer valid. Request a new one.')}
