@@ -85,7 +85,7 @@ function reply(x,oa,done,nav){rpCss();var L=pj(x.ld,{}),T=pj(x.th,[]),nm=String(
  var th=e('div','ap-rpt');(Array.isArray(T)?T:[]).slice(-8).forEach(function(m){if(!m||!m.body)return;var me=String(m.sender||'').toUpperCase()=='ME',b=e('div','ap-rpm'+(me?' me':''));b.append(e('span','ap-rpw',(me?(x.an||'You'):nm)+(m.createdAt?' · '+ago(m.createdAt):'')),linkify(e('p',null),String(m.body)));th.append(b)});
  if(th.childNodes.length)c.append(th);
  var sent=x.s=='approved';c.append(e('p','ap-l ap-mt',sent?'Your reply, sent'+(x.sa?' '+ago(x.sa):''):'Our draft reply, sent as '+(x.an||'you')+' once you approve'));
- var can=x.cd?x.cd=='1':oa;var ta=e('textarea','ap-in ap-rpd');ta.value=x.b||'';ta.rows=6;ta.maxLength=1500;ta.setAttribute('aria-label','Reply text');if(!can||sent)ta.readOnly=true;c.append(ta);
+ var can=x.cd?x.cd=='1':oa;var ta=e('textarea','ap-in ap-rpd');ta.value=x.b||'';ta.rows=6;ta.maxLength=1500;ta.setAttribute('aria-label','Reply text');if(!can||sent)ta.readOnly=true;c.append(ta);if(!sent)c.append(window.YDAIL('d'));
  if(!can&&!sent){var wt=x.apv?(x.an||'The sender')+' approves their own replies.'+(oa&&x.du?' If there is no decision by '+day(x.du)+', you can take over.':''):'The approver of your company approves this.';c.append(e('p','ap-muted ap-mt',wt));if(nav){var A0=abar(nav,'');c.append(A0.b)}return c}
  if(sent)return c;
  c.append(e('p','ap-muted ap-rph2','Change anything you like. What you see here is exactly what goes out on LinkedIn.'));
