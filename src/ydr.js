@@ -515,7 +515,7 @@ function chCard(j,box,soc,src,ms,go){var K=[];if(soc)K.push(['social','Social'])
 var CHS='social';
 function cbrCards(R,box){var K={form:'Form',event:'Event',assessment:'Assessment'},n=function(v){return (+v||0).toLocaleString('en-US')};
  var c=card();c.append(e('h2','ap-h2','Connections'),e('p','ap-muted','Entries from your own forms and tools, '+day(R.from)+' to '+day(R.to)+'. Entries that came in before stay here, also when a connection is switched off.'));
- var tw=e('div','cbr-w'),t=e('table','ap-tbl'),th=e('thead'),hr=e('tr');['Connection','Type','Entries','The 30 days before','Saved in your Marketing CRM'].forEach(function(x){hr.append(e('th',null,x))});th.append(hr);var tb=e('tbody');
+ var tw=e('div','cbr-w'),t=e('table','ap-tbl'),th=e('thead'),hr=e('tr');['Connection','Type','Entries','The 30 days before','Saved in Toqello'].forEach(function(x){hr.append(e('th',null,x))});th.append(hr);var tb=e('tbody');
  R.rows.forEach(function(x){var tr=e('tr');tr.append(e('td',null,x.n),e('td',null,K[x.k]||'Form'),e('td',null,n(x.e)),e('td',null,n(x.p)),e('td',null,n(x.c)));tb.append(tr)});t.append(th,tb);tw.append(t);c.append(tw);box.append(c);
  R.rows.forEach(function(x){var B=(x.k=='assessment'&&Array.isArray(x.bands))?x.bands:[],C=Array.isArray(x.cp)?x.cp:[];if(!B.length&&!C.length)return;var d=card();d.append(e('h2','ap-h2',x.n));
   if(B.length){d.append(e('h3','ap-h3','Per result band'));var ul=e('ul','cbr-l');var lo=0;B.forEach(function(b){var li=e('li');li.append(e('span',null,'Score '+lo+' to '+b.to),e('b',null,n(b.n)));ul.append(li);lo=b.to+1});d.append(ul)}
