@@ -23,7 +23,7 @@ function funnelCard(sb,start){var F=sb.f||[],c=card();if(!F.length)return null;v
   var drop=null,dl=0,K=x[10];function cv(j){if(!K||!K[j-1])return null;return Math.min(100,Math.round(K[j]/K[j-1]*100))}BANDS.forEach(function(b,j){var v=x[j+5];if(j&&j<4){var pc=cv(j);body.append(e('div','ap-cv',pc==null?'–':pc+'% move on'));if(pc!=null&&(drop==null||pc<dl)){drop=j;dl=pc}}
    var band=e('button','ap-band '+b[3]+(open==j?' on':''));band.type='button';band.setAttribute('aria-expanded',open==j?'true':'false');band.style.width=(j<4?100-(j+1)*9:55)+'%';
    var l=e('div');l.append(tag(b[0],b[1]),e('span','ap-bs',b[2]+(pv?' · prev. month '+nf(pv[j+5]):'')));band.append(l,e('strong',null,nf(v)));band.onclick=function(){open=open==j?-1:j;draw()};body.append(band)});
-  if(open>=0){var v=x[open+5],p=pv?pv[open+5]:null,bb=BANDS[open],up=x[open+4],sub=[];if(p!=null&&v!=null){var d=v-p;sub.push('Previous month '+nf(p)+' ('+(d>=0?'+':'')+nf(d)+')')}
+  if(open>=0){var v=x[open+5],p=pv?pv[open+5]:null,bb=BANDS[open],sub=[];if(p!=null&&v!=null){var d=v-p;sub.push('Previous month '+nf(p)+' ('+(d>=0?'+':'')+nf(d)+')')}
    if(open&&open<4&&cv(open)!=null)sub.push(nf(K[open])+' of the '+nf(K[open-1])+' '+BANDS[open-1][1].toLowerCase()+' that came in this month moved on ('+cv(open)+'%)');
    if(open>=3){var w=+x[8]||0,lo=+x[9]||0;if(w+lo)sub.push('Win rate '+Math.round(w/(w+lo)*100)+'% ('+nf(w)+' won, '+nf(lo)+' lost)')}
    det.append(e('b',null,bb[1]+' · '+x[0]+': '+nf(v)),e('p',null,BDEF[open]));if(sub.length)det.append(e('p','ap-muted',sub.join(' · ')))}
@@ -64,7 +64,7 @@ function socialCard(j,ms,go){erCss();pbcCss();var src=j.src||{},pb=!!src.pb,hr=!
   c.append(table(['Employee','Posts','Impressions','Reactions','Comments','Reposts','New followers','Status'],em.map(function(p){return[p.n||'',nf(num(p.p)),nf(num(p.i)),nf(num(p.re)),nf(num(p.co)),nf(num(p.rp)),nf(num(p.fo)),(num(p.p)||0)>=4?e('span','ap-chip ap-acc','Active'):e('span','ap-chip ap-nudge','Needs a nudge')]})));
   c.append(e('p','ap-muted ap-mt','Active means 4 or more posts in the last 30 days. Only posts we schedule for you count.'+(j.eu?' Updated '+day(j.eu)+'.':'')))}
  return c}
-function rpBlock(c){if(!isOA()||!aplData)return;var w=e('div','ap-rpb');c.append(w);aplData().then(function(j){var L=(j&&j.ok&&Array.isArray(j.items)?j.items:[]).filter(function(x){return x&&x.k=='reply'});if(!L.length)return;var P={},now=Date.now();L.forEach(function(x){var n=String(x.an||'Unknown');var o=P[n]=P[n]||{w:0,s:0,t:0,tn:0,od:[]};if(x.s=='open'){o.w++;if(x.cd=='1'&&x.apv)o.od.push(x)}if(x.s=='approved'&&x.sa){o.s++;var d=Date.parse(x.sa)-Date.parse(x.ra);if(d>0){o.t+=d;o.tn++}}});
+function rpBlock(c){if(!isOA()||!aplData)return;var w=e('div','ap-rpb');c.append(w);aplData().then(function(j){var L=(j&&j.ok&&Array.isArray(j.items)?j.items:[]).filter(function(x){return x&&x.k=='reply'});if(!L.length)return;var P={};L.forEach(function(x){var n=String(x.an||'Unknown');var o=P[n]=P[n]||{w:0,s:0,t:0,tn:0,od:[]};if(x.s=='open'){o.w++;if(x.cd=='1'&&x.apv)o.od.push(x)}if(x.s=='approved'&&x.sa){o.s++;var d=Date.parse(x.sa)-Date.parse(x.ra);if(d>0){o.t+=d;o.tn++}}});
  w.append(e('h3','ap-h3','Replies'),e('p','ap-muted','LinkedIn replies to your outreach and our drafted answers.'));var K=Object.keys(P).sort();
  w.append(table(['Who','Waiting','Sent','Avg. time to send'],K.map(function(n){var o=P[n],hrs=o.tn?Math.round(o.t/o.tn/36e5):null;return[n,String(o.w),String(o.s),hrs==null?'–':(hrs<48?hrs+' h':Math.round(hrs/24)+' days')]})));
  K.forEach(function(n){var o=P[n];if(!o.od.length)return;var a=e('a','ap-lk',n+': '+(o.od.length==1?'1 reply':o.od.length+' replies')+' waited more than two working days. Take over');a.href='/app/approve';var pp=e('p','ap-mt');pp.append(a);w.append(pp)})}).catch(function(){})}
@@ -173,7 +173,7 @@ function enCard(E){if(!E||typeof E!='object')return null;var M=(Array.isArray(E.
  if(M.length){var w=e('div','ap-utw'),t=e('table','ap-utb ap-ueq'),hr=e('tr');['Month','Company details','Contact details','Chamber of Commerce checks'].forEach(function(x,i){var th=e('th',i?'ap-num':null,x);th.scope='col';hr.append(th)});var th0=e('thead');th0.append(hr);var tb=e('tbody');M.forEach(function(x){var r=e('tr');r.append(e('td','ap-nw',uMonS(x.m)),e('td','ap-num',un(x.ca)),e('td','ap-num',un(x.cc)),e('td','ap-num',un(x.kvk)));tb.append(r)});t.append(th0,tb);YDH.rc(t);w.append(t);c.append(w)}
  return c}
 function useCard(box,EN){useCss();box.replaceChildren();var enc=enCard(EN);if(enc)box.append(enc)}
-function nf2(v){return un(v)}
+
 function aWhen(s){var d=new Date(s||'');if(isNaN(d))return'';var h=d.getHours(),m=d.getMinutes();return d.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]+' '+d.getFullYear()+', '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m}
 function aClean(t){t=String(t||'').replace(/^(Newsroom|Blog):\s*/,'').replace(/\s*\((tip|stelling|cijfer|vraag|statement|number|question)\)$/i,'');return t.charAt(0).toUpperCase()+t.slice(1)}
 var AMON='',HTYP='';
@@ -250,7 +250,7 @@ function gaCards(G){gaCss();var out=[],D=arr(G.d).filter(function(r){return Arra
  sTile(g,'Visitors',nf(u),'Last 28 days'+(p28?' · before '+nf(pu)+dlt(u,pu):''));sTile(g,'Visits',nf(se),'Last 28 days'+(p28?' · before '+nf(ps)+dlt(se,ps):''));sTile(g,'Engaged visits',se?Math.round(en/se*100)+'%':'–','Of all visits'+(p28&&ps?' · before '+Math.round(pe/ps*100)+'%':''));sTile(g,'Conversions',nf(k),'Last 28 days'+(p28?' · before '+nf(pk)+dlt(k,pk):''));c.append(g);
  var MT=[['Visitors',1],['Visits',2],['Conversions',4]],cm=1,sw=e('div','ap-gamet'),hold=e('div'),leg=e('div','ap-galeg');sw.setAttribute('role','group');sw.setAttribute('aria-label','Show');
  function draw(){sw.replaceChildren();MT.forEach(function(m){var b=e('button',null,m[0]);b.type='button';b.setAttribute('aria-pressed',m[1]==cm?'true':'false');b.onclick=function(){cm=m[1];draw()};sw.append(b)});hold.replaceChildren(gaChart(D,cm,hold.clientWidth))}
- var L=Math.min(90,D.length);leg.innerHTML='<span><i></i>Last '+L+' days</span>'+(D.length>=L*2?'<span><i class="p"></i>The '+L+' days before</span>':'');
+ var L=Math.min(90,D.length);leg.replaceChildren();var lg1=e('span');lg1.append(e('i'),document.createTextNode('Last '+L+' days'));leg.append(lg1);if(D.length>=L*2){var lg2=e('span');lg2.append(e('i','p'),document.createTextNode('The '+L+' days before'));leg.append(lg2)}
  c.append(e('h3','ap-h3 ap-sh','Day by day'),sw,hold,leg);draw();requestAnimationFrame(function(){if(hold.isConnected)draw()});var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(hold.isConnected)draw()},200)});out.push(c);
  var C=arr(G.c28);if(C.length){var cc=card(),tot=C.reduce(function(a,r){return a+(+r[1]||0)},0);cc.append(e('h2','ap-h2','Where visitors come from'),e('p','ap-muted','Visits per channel in the last 28 days, compared with the 28 days before.'));
   cc.append(table(['Channel','Visits','Change','Visitors','Conversions'],C.slice(0,8).map(function(r){return[String(r[0]),nf(r[1])+' ('+(tot?Math.round(r[1]/tot*100):0)+'%)',r[2]?dlt(r[1],r[2]).replace(/^ · /,''):(r[1]?'new':''),nf(r[3]),nf(r[4])]})));out.push(cc)}
@@ -309,7 +309,7 @@ function csCard(box){var CS=BF&&BF.cs&&typeof BF.cs=='object'?BF.cs:null;if(!CS)
  var g=e('div','ap-kpis');[['Average',avg(n,v)+' / 5','All answers'],['Answers',nf(n),'Last 12 months']].forEach(function(x){var t=e('div','ap-tile');t.append(e('span',null,x[0]),e('b',null,x[1]),e('span','ap-tsub',x[2]));g.append(t)});c.append(g);
  c.append(table(['Month','Answers','Average'],M.slice().reverse().filter(function(m){return +(CS[m]&&CS[m].n)}).map(function(m){return[mlab(m),nf(+CS[m].n),avg(+CS[m].n,+CS[m].s)+' / 5']})));
  var nx=e('p','ap-muted','Customers get this question after every project you mark as delivered under Requests › Project delivered.');nx.style.marginTop='20px';c.append(nx);box.append(c)}
-function mlTile(){if(!mlOk(ML))return null;var M=mlMon();if(!M.length)return null;var L=M[M.length-1],P=M.length>1?M[M.length-2]:null,a=mlGet(L,'all'),p=P?mlGet(P,'all'):null;
+function mlTile(){if(!mlOk(ML))return null;var M=mlMon();if(!M.length)return null;var L=M[M.length-1],a=mlGet(L,'all');
  return['Email clicks',nf(a.uc),(a.d?pctv(rt(a.uc,a.d))+' click rate · ':'')+(a.nc-a.u>=0?'+':'')+nf(a.nc-a.u)+' net contacts','mail','See mailing']}
 function mailCards(){sCss();mlCss();var out=[],M=mlMon(),c=card();
  c.append(e('h2','ap-h2','Email at a glance'),e('p','ap-muted','All email from your CRM, updated every night'+(ML.u?' (last update '+day(ML.u)+')':'')+'.'));
@@ -494,7 +494,7 @@ function brMk(body,j,M,i,x,p,lab,so,BR){var A=j.at;
  sTile(g,'New contacts',nf(+x.c||0),brDelta(+x.c||0,p?+p.c||0:null));sTile(g,'LinkedIn impressions',nf(+x.r||0),brDelta(+x.r||0,p?+p.r||0:null));sTile(g,'Companies on your website',nf(+x.v||0),brDelta(+x.v||0,p?+p.v||0:null));sTile(g,'Signals',nf(+x.s||0),'Target accounts and people');if(A&&+A.n)sTile(g,'Pipeline touched by marketing',eur(Math.round(+A.ta||0)),'Last 12 months');c.append(g);body.append(c);
  brThings(body,BR,'mk');
  var rows=[];
- if(+x.r||p&&+p.r){var en=(+x.re||0)+(+x.co||0)+(+x.rp||0),ep=p?(+p.re||0)+(+p.co||0)+(+p.rp||0):0;rows.push(['LinkedIn',nf(+x.r||0)+' impressions',(+x.r?pct(en,+x.r):'–')+' engagement',nf(+x.fo||0)+' new followers',brTrend(+x.r||0,p?+p.r||0:null)])}
+ if(+x.r||p&&+p.r){var en=(+x.re||0)+(+x.co||0)+(+x.rp||0);rows.push(['LinkedIn',nf(+x.r||0)+' impressions',(+x.r?pct(en,+x.r):'–')+' engagement',nf(+x.fo||0)+' new followers',brTrend(+x.r||0,p?+p.r||0:null)])}
  if(sx)rows.push(['Google Search',nf(+sx.i||0)+' impressions',nf(+sx.c||0)+' clicks',pctv(+sx.i?+sx.c/+sx.i:null)+' click rate',brTrend(+sx.c||0,sp?+sp.c||0:null)]);
  if(mx)rows.push(['Email',nf(mx.d)+' delivered',pctv(rt(mx.uc,mx.d))+' click rate',(mx.nc-mx.u>=0?'+':'')+nf(mx.nc-mx.u)+' net contacts',brTrend(mx.uc,mp?mp.uc:null)]);
  if(hx)rows.push(['Outreach',nf(+hx.cr||0)+' requests',nf(+hx.ca||0)+' accepted',nf(+hx.mr||0)+' replies',brTrend(+hx.mr||0,hp?+hp.mr||0:null)]);

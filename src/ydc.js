@@ -1,6 +1,6 @@
 window.YDC=function(H){var e=H.e,card=H.card,head=H.head,V=H.V,toast=H.toast;
 var LG=['nl','en'],LGN={nl:'Dutch',en:'English'};
-var GRP=[['About you',['fn','ln','job','role']],['How to reach you',['wa','tel','li','ch','when']],['Personal',['bd']],['Preferences',['lang','tz','freq','topics','optin']],['About their team',['team','stack','src']],['Goals',['goal','ref','who','more']]];
+
 var QN={fn:'First name',ln:'Last name',job:'Job title',role:'Focus (management, sales, marketing, technical)',wa:'WhatsApp number',tel:'Office number',li:'LinkedIn profile',ch:'Preferred channel',when:'Best time to reach',bd:'Birthday (day and month)',lang:'Email language',tz:'Time zone',freq:'How often they want an update',topics:'Topics of interest',optin:'Tips and news by email',team:'Team size',stack:'Tools their team uses',src:'How they found you',goal:'What would make it a success',ref:'Open to a short case story',who:'Who else you should know',more:'Anything else'};
 var QNOTE={goal:'Creates a task for your account manager.',ref:'A yes creates a task.',who:'Creates a task for your account manager.',optin:'Only shown to people who are not subscribed yet.',more:'Saved as a note.'};
 var DEFQ=['job','role','wa','li','bd','goal','optin'];
@@ -18,7 +18,7 @@ function clone0(o){return JSON.parse(JSON.stringify(o))}
 var KD='csat';
 var PDX={};
 var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
 var D=null,ST=null,BASE='',ED=false,TAB='overview',LGT='nl',CID='',BOX=null,ADM=0;
 function css(){if(document.getElementById('ap-rgc'))return;var s=document.createElement('style');s.id='ap-rgc';s.textContent=
  '.rg-kd{margin:4px 0 18px}.rg-kdr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.rg-kdr>b{font-size:15px}.rg-kd>p{margin:8px 0 0}.rg-gap{margin-top:18px !important}.rg-lead{margin-bottom:16px !important}.rg-subp p{text-wrap:pretty}.rg-setw{display:flex;flex-direction:column;gap:16px;margin-top:8px}.rg-sub{display:flex;gap:8px;overflow-x:auto;padding:0 0 2px}.rg-subl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--d-line);border-radius:999px;font-size:14px;font-weight:600;color:var(--d-ink);text-decoration:none;white-space:nowrap;flex:none}.rg-subl:hover{border-color:var(--d-mut)}.rg-subl[aria-current=page]{background:var(--navy);border-color:var(--navy);color:var(--white)}.rg-subp{min-width:0}.rg-subp>.ap-card:first-child{margin-top:0}@media(min-width:900px){.rg-setw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}.rg-sub{flex-direction:column;gap:4px;overflow:visible;position:sticky;top:24px}.rg-subl{border:0;border-radius:10px;padding:0 12px;color:var(--d-mut);white-space:normal;min-height:40px}.rg-subl:hover{color:var(--d-ink);background:var(--d-card)}.rg-subl[aria-current=page]{background:var(--d-card);color:var(--d-head)}}'+'.rg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.rg-grid .ap-card{margin-top:0}'+
@@ -99,7 +99,7 @@ function vDelivered(TG,RE){var T=TG||BOX,c=card();c.append(e('h2','ap-h2','Proje
  if(!D.dlOn){c.append(e('p','ap-hint2','Asking for a project score from here is being set up for your company. Until then, let us know when a project is delivered.'));T.append(c);return}
  if(!ED){c.append(e('p','ap-hint2',H.imp()?'Viewing as someone else: asking for a score is off.':'Only the approver can ask for a project score.'))}
  else{var ob=e('button','ap-btn ap-sm ap-ghost rg-pdb','Project delivered');ob.type='button';var pane=e('div','rg-pd');pane.hidden=true;ob.onclick=function(){pane.hidden=!pane.hidden;if(!pane.hidden)fillPane()};c.append(ob,pane);
-  function fillPane(){pane.replaceChildren();var sel=null,PEO={},CO=null;
+  function fillPane(){pane.replaceChildren();var PEO={},CO=null;
    var sw2=e('div','rg-col'),si=e('input','ap-in'),sb=e('button','ap-btn ap-sm ap-ghost','Search');si.id='rg-pds';si.placeholder='Company name or email';si.maxLength=80;si.setAttribute('aria-label','Find the customer: company name or email');sb.type='button';sw2.append(si,sb);
    var sl=e('label','ap-l','Find the customer');sl.htmlFor='rg-pds';var res=e('div');res.setAttribute('aria-live','polite');
    var pn=fld('Project name',PDX.pn||'','For example: New website',{max:80,set:function(v){PDX.pn=v}}),pnote=fld('Note (optional)',PDX.note||'','What was delivered, for your own records',{area:1,max:300,set:function(v){PDX.note=v}});

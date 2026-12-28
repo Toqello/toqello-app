@@ -52,21 +52,9 @@ window.YDCT=function(H){var e=H.e;
  // A profile connection that ends within a week, or has ended, shows a short note above the counter.
  function liWarn(box){if(H.view||!H.call)return;H.call({a:'lic'}).then(function(j){if(!j||!j.ok||!j.in||!j.me||(j.me.st!='soon'&&j.me.st!='exp')||document.getElementById('ap-liw')||!box.parentNode)return;var c=e('section','ap-card ap-liw');c.id='ap-liw';c.setAttribute('role','status');var t=e('div'),d=new Date(j.me.exp),M=['January','February','March','April','May','June','July','August','September','October','November','December'];t.append(e('b',null,j.me.st=='exp'?'Your LinkedIn connection has ended':'Your LinkedIn connection ends soon'),e('p',null,j.me.st=='exp'?'Planned posts wait until you connect again. It takes a minute.':'It ends on '+d.getDate()+' '+M[d.getMonth()]+'. Connect again before then, so your planned posts go out.'));var a=e('a','ap-btn ap-sm ap-ghost','Connect again');a.href='/app/stations#social-linkedin';c.append(t,a);box.parentNode.insertBefore(c,box)}).catch(function(){})}
  // Moments coming up: one question per moment, the post is only made after a yes
- var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
- function nice(d){return (+d.slice(8,10))+' '+MON[+d.slice(5,7)-1]}
- function moments(){var sb=e('section','ap-card ap-mm');sb.hidden=true;sb.setAttribute('aria-label','Moments coming up');
-  var ME={pantry:['No credits left','There are no credits left for this post. Your approver can add credits under Plan and credits.'],off:['Create is not on','Create is not switched on for your company yet.'],fmt:['Posts are off','Posts are switched off for your company.'],day:['Enough for today','You made a lot today. Try again tomorrow.'],busy:['The kitchen is busy','A few pieces are cooking. Try again in a few minutes.'],done:['Already answered','Someone on your team was first.'],role:['Not for your role','Only the approver or a marketing contact can do this.']};
-  function err(z){if(z=='auth'||z=='view')return;H.toast(ME[z]||['That did not work','Nothing changed. Try again in a moment.'])}
-  function q(o){return H.call(o).then(function(j){if(!j||!j.ok)throw (j&&j.reason)||0;return j})}
-  function bt(t,cls,f){var b=e('button',cls,t);b.type='button';b.onclick=function(){if(b.getAttribute('aria-busy')=='true')return;b.setAttribute('aria-busy','true');Promise.resolve(f()).catch(err).then(function(){b.removeAttribute('aria-busy')})};return b}
-  function show(j){var D=(j.due||(j.items||[]).filter(function(x){return x.due})).slice(0,2);var RO=!!H.view;if((!j.can&&!RO)||!D.length){sb.hidden=true;return}sb.hidden=false;
-   var N=[e('p','ap-kick','Coming up'),e('h2','ap-h2',D.length==1?'A moment to post about':'Two moments to post about')];
-   D.forEach(function(x){var r=e('div','ap-mmr'),t=e('div'),a=e('div','ap-mma'),cr=j.cost+' credit'+(j.cost==1?'':'s');t.append(e('b',null,x.n+' \u00b7 '+nice(x.d)),e('p',null,'Shall we make a post for it? It costs '+cr+', and you see it before anything goes out.'));
-    a.append(bt('Make the post','ap-btn ap-sm ap-ghost',function(){return q({a:'tkn',f:'post',q:{topic:(x.n+' on '+nice(x.d)+'. '+(x.ab||'')).slice(0,400),msg:'A post for '+x.n+' that links the moment to what we do for our customers.'}}).then(function(k){return q({a:'mmy',m:x.id,d:x.d,st:'yes',did:k.id})}).then(function(k){H.toast(['Your post is cooking','You find it in Create in a few minutes. Nothing goes out without your OK.']);show(k)})}),
-     bt('Not this one','ap-mmn',function(){return q({a:'mmy',m:x.id,d:x.d,st:'no'}).then(function(k){show(k)})}));
-    if(RO)a.replaceChildren(e('span','ap-muted','View only'));r.append(t,a);N.push(r)});
-   var l=e('a','ap-mml','Choose your moments');l.href='/app/content-kitchen#settings-moments';N.push(l);sb.replaceChildren.apply(sb,N)}
-  H.call({a:'mml'}).then(function(j){if(j&&j.ok)show(j)}).catch(function(){});return sb}
+ 
+ 
+ 
 
  function mount(box,on){css();var J=null,FIRST=1,ask='',SS=season(),MM=document.createElement('div');liWarn(box);
   function load(){return H.call({a:'ctl'}).then(function(j){if(!j||!j.ok||!j.on||!Array.isArray(j.l)||!j.l.length){box.replaceChildren(MM);on(0);return}J=j;draw()}).catch(function(){box.replaceChildren(MM);on(0)})}
