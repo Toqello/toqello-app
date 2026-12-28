@@ -56,7 +56,7 @@ function wizard(box,cid,go){css();box.replaceChildren((window.YDLD?window.YDLD('
   if(D[0]=='signals'||D[0]=='outreach')conn(p,D[0]=='signals'?'st':'hr',cid);
   if(D[0]=='signals')connSf(p,cid);
   if(D[0]=='voice')lyWeekBox(p,cid);
-  if(D[0]=='crm'){connIb(p,cid,J.c.n);connBvh(p,cid)}
+  if(D[0]=='crm'){connIb(p,cid,J.c.n);connBvh(p,cid);connIbr(p,cid)}
   var ck=e('ul','ob-ck');ck.setAttribute('aria-live','polite');p.append(ck);
   var nt=e('input','ap-in');nt.placeholder='Note (optional)';nt.maxLength=400;nt.value=s.note||'';nt.setAttribute('aria-label','Note');p.append(nt);
   var st=e('select','ap-in');st.setAttribute('aria-label','Status of this step');['todo','wait','done','skip'].forEach(function(k){var o=e('option',null,STL[k]);o.value=k;if(k==s.st)o.selected=true;st.append(o)});st.style.maxWidth='220px';p.append(st);
@@ -94,7 +94,7 @@ function wiz(L,j,box,c){if(!H.pop)return;L=L.filter(function(t){return t.k!='bra
 // Connections in the wizard and in Kitchen settings: a key goes in once and is never shown again.
 var CXE={notuser:'This person does not use the app. Add them to the team first.',upstream:'We couldn’t reach the CRM just now. Try again in a minute.',nokey:'HeyReach gave no key for this workspace. Paste the key from the workspace instead.',masked:'HeyReach only gave part of the key. Paste the key from the workspace instead.',none:'There is no key to test.',key:'This does not look like a key. Copy it again from the tool.',test:'The tool did not accept this key. Check that it is the API key of the right account.',noorg:'Add our HeyReach organization key first, under Kitchen › Settings › Connections.',noagency:'Add our Stairoids agency key first, under Kitchen › Settings › Connections.',have:'This company already has a workspace key. Remove it first.',tool:'The tool did not answer as expected. Try again in a minute.',client:'That client is not linked to our agency account.',taken:'Another company already uses this client.',email:'Type a valid email address.',nows:'Create or connect the workspace first.'};
 function cxErr(z){if(z=='auth'||z=='view')return;toast(['That didn’t work',CXE[z&&z.reason]||'Try again in a moment.'])}
-function cxCss(){if(document.getElementById('cx-css'))return;var s=e('style');s.id='cx-css';s.textContent='.cx{border-radius:12px;background:var(--d-bg2);padding:16px 18px;display:flex;flex-direction:column;gap:12px}.cx h3{margin:0;font-size:16px}.cx p{margin:0}.cx-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cx-row .ap-in{flex:1 1 240px;min-width:0}.cx-ok{font-size:14px}.cx-ok b{font-weight:700}.cx-ch{display:flex;flex-wrap:wrap;gap:8px}.cx-ch label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;background:var(--d-card);cursor:pointer}.cx-ch input{accent-color:var(--d-head)}.cx-url{word-break:break-all;font-size:13px}.cx .ap-muted{font-size:13px}.cx .ob-t>.ap-muted{margin:4px 0 12px}.cx .ob-t+.ob-t{margin-top:12px}';document.head.append(s)}
+function cxCss(){if(document.getElementById('cx-css'))return;var s=e('style');s.id='cx-css';s.textContent='.cx .cx-cb{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;font-weight:400}.cx .cx-cb input{width:20px;height:20px}.cx{border-radius:12px;background:var(--d-bg2);padding:16px 18px;display:flex;flex-direction:column;gap:12px}.cx h3{margin:0;font-size:16px}.cx p{margin:0}.cx-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cx-row .ap-in{flex:1 1 240px;min-width:0}.cx-ok{font-size:14px}.cx-ok b{font-weight:700}.cx-ch{display:flex;flex-wrap:wrap;gap:8px}.cx-ch label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;background:var(--d-card);cursor:pointer}.cx-ch input{accent-color:var(--d-head)}.cx-url{word-break:break-all;font-size:13px}.cx .ap-muted{font-size:13px}.cx .ob-t>.ap-muted{margin:4px 0 12px}.cx .ob-t+.ob-t{margin-top:12px}';document.head.append(s)}
 function cxWhen(t){try{return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(_){return ''}}
 function cxKey(ph,save){var r=e('div','cx-row'),i=e('input','ap-in');i.type='password';i.autocomplete='off';i.spellcheck=false;i.placeholder=ph;i.setAttribute('aria-label',ph);var b=btn('Save key','ap-ghost ap-sm',function(){var v=i.value.trim();if(!v){toast(['Paste the key first','']);return}b.disabled=true;save(v).then(function(){i.value=''},function(){}).then(function(){b.disabled=false})});i.onkeydown=function(ev){if(ev.key=='Enter'){ev.preventDefault();b.click()}};r.append(i,b);return r}
 function conn(box,kind,cid){cxCss();var w=e('div','cx');box.append(w);
@@ -164,6 +164,21 @@ function connBvh(box,cid){cxCss();var w=e('div','cx');box.append(w);
    w.append(a,r);return}
   var r2=e('div','cx-row');r2.append(btn('Make the address','ap-ghost ap-sm',function(){q({a:'kbvh',op:'new'}).then(draw).catch(cxErr)}));w.append(r2)}
  load()}
+function connIbr(box,cid){cxCss();var w=e('div','cx');box.append(w);
+ function q(o){o.c=cid;return call(o)}
+ function load(){w.replaceChildren(e('h3',null,'Inbox replies'),e('p','ap-muted','Checking…'));q({a:'kibr'}).then(draw).catch(function(z){cxErr(z);w.replaceChildren(e('h3',null,'Inbox replies'),e('p','ap-muted','We couldn’t read the settings just now.'))})}
+ function fld(l,i){var f=e('label',null,l);f.append(i);return f}
+ function draw(j){w.replaceChildren(e('h3',null,'Inbox replies'),e('p','ap-muted','Replies written in the Inbox go out through the company’s own mail account and reply template. Until it is live, every reply goes to the test address with [TEST] in the subject.'));
+  if(j.flow)w.append(e('p','ap-muted','This company still sends through its own flow. Connect its mail account here to move it.'));
+  var ac=e('p',j.acc?'cx-ok':'ap-muted');ac.textContent=j.acc?'Mail account connected, key ending '+j.acc.tail+'.':'No mail account connected yet.';w.append(ac);
+  var ky=e('input','ap-in');ky.type='password';ky.autocomplete='off';ky.placeholder='Mail account API key';var kr=e('div','cx-row');kr.append(ky,btn(j.acc?'Replace the key':'Connect','ap-ghost ap-sm',function(){if(!ky.value.trim())return;q({a:'kxk',kind:'bv',key:ky.value.trim()}).then(function(){toast(['Mail account connected','']);load()}).catch(cxErr)}));w.append(kr);
+  var tp=e('input','ap-in');tp.inputMode='numeric';tp.value=j.t?String(j.t):'';var fr=e('input','ap-in');fr.type='email';fr.value=j.from||'';fr.placeholder='info@company.com';
+  function cb(l,v){var x=e('input');x.type='checkbox';x.checked=!!v;var lb=e('label','cx-cb');lb.append(x,document.createTextNode(' '+l));return {lb:lb,x:x}}
+  var nl=cb('Quote line in Dutch',j.nl),on=cb('Replies on for this company',j.on),lv=cb('Live: send to the real recipient',j.live);
+  w.append(fld('Reply template ID',tp),fld('Sender address',fr),nl.lb,on.lb,lv.lb);
+  if(!j.test)w.append(e('p','ap-muted','No test address is set yet, so test replies fail until it is.'));
+  var r=e('div','cx-row');r.append(btn('Save','ap-ghost ap-sm',function(){if(lv.x.checked&&!j.live&&!confirm('Go live? Replies then reach the real people who wrote in.'))return;q({a:'kibr',op:'set',t:Number(tp.value||0),from:fr.value.trim(),nl:nl.x.checked?1:0,on:on.x.checked?1:0,live:lv.x.checked?1:0}).then(function(z){toast(['Saved','']);draw(z)}).catch(cxErr)}));w.append(r)}
+ load()}
 function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
  function load(){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Checking…'));call({a:'kxl',c:'org'}).then(draw).catch(function(z){cxErr(z)})}
  function draw(j){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Our own keys. They are checked with the tool, stored sealed and never shown again. They create workspaces and reach linked clients, so only paste a key of our own account.'));
@@ -172,5 +187,5 @@ function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
    else s.append(cxKey(x[1],function(k){return call({a:'kxk',c:'org',kind:x[0],key:k}).then(function(r){toast(['Key works',r.tested?'Tested: '+r.tested+'.':'']);draw(r)}).catch(function(z){cxErr(z);throw z})}));
    w.append(s)})}
  load()}
-window.YDOBC={org:connOrg,sf:connSf,ib:connIb,bvh:connBvh,wk:lyWeekBox};
+window.YDOBC={org:connOrg,sf:connSf,ib:connIb,bvh:connBvh,ibr:connIbr,wk:lyWeekBox};
 return{start:start,wizard:wizard,client:client}};
