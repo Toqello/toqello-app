@@ -1124,7 +1124,37 @@ var TMSG='';function askTxt(a){a=(a||[]).map(function(k){return k=='se'?'Social 
   rcall(v).then(function(j){if(j._st==429){msg(ibox,'You sent ten invitations today. Please try again tomorrow.');return}if(j.reason=='seats'){msg(ibox,'All seats are in use. Add a seat on Plan and credits.');return}if(!j.ok)throw 0;
    msg(ibox,j.state=='invited'?'Invitation sent to '+v.em+'. They show up in your team once they are added.'+askTxt(j.ask):j.state=='review'?'Thanks. We already know this address, so we’ll check it and get back to you.':'Thanks for the tip. We’ll pick up your suggestion and keep you posted.',1);Object.keys(I).forEach(function(k){I[k].i.value=''});P=null})
   .catch(function(x){if(x!='auth')msg(ibox,'Sending didn’t work. Try again in a minute.')}).then(function(){ib.disabled=false})};
- var fr=document.createDocumentFragment();fr.append(c,f);return fr}
+ var fr=document.createDocumentFragment();fr.append(c,f);if(oa&&!IMP)fr.append(bulkCard(t,f));return fr}
+function bulkParse(txt){var L=String(txt||'').replace(/\r/g,'').split('\n').map(function(l){return l.trim()}).filter(Boolean),out=[],ix={n:0,e:1,t:2};
+ if(L.length){var h=L[0].toLowerCase().split(/[,;\t]/).map(function(x){return x.trim().replace(/^"|"$/g,'')});var ei=h.indexOf('email');if(ei<0)ei=h.indexOf('e-mail');if(ei>-1){ix={n:Math.max(0,h.indexOf('name')),e:ei,t:h.indexOf('title')};L.shift()}}
+ L.slice(0,60).forEach(function(l){var c=l.split(/[,;\t]/).map(function(x){return x.trim().replace(/^"|"$/g,'')});var em=(c[ix.e]||'').toLowerCase(),nm=(c[ix.n]||'').replace(/\s+/g,' '),ti=ix.t>-1?(c[ix.t]||''):'';if(!em&&/@/.test(nm)){em=nm.toLowerCase();nm=''}var w=nm.split(' ');out.push({fn:w[0]||'',ln:w.slice(1).join(' '),em:em,ti:ti.slice(0,100)})});return out}
+function bulkCard(team,single){var c=card(),R=[],SEAT=null,box=e('div');c.style.marginTop='28px';c.append(e('h2','ap-h2','Add several people'),e('p','ap-muted','Paste a list or upload a CSV file, choose roles per person, and invite them in one go. Up to 50 people at a time.'));
+ var go=e('button','ap-btn ap-ghost','Add several people');go.type='button';var gr=e('div','ap-row');gr.append(go);c.append(gr,box);
+ var known={};(team||[]).forEach(function(p){if(p.em)known[String(p.em).toLowerCase()]=1});
+ function step1(){box.replaceChildren();gr.hidden=true;single.hidden=true;var ta=e('textarea','ap-in');ta.rows=7;ta.setAttribute('aria-label','Name and email, one person per line');ta.placeholder='Emma de Vries, emma@company.com\nTom Bakker, tom@company.com';
+  var fl=e('input');fl.type='file';fl.accept='.csv,text/csv,text/plain';fl.setAttribute('aria-label','CSV file');var fm=e('div','ap-msg');fm.setAttribute('role','status');
+  fl.onchange=function(){var f=fl.files&&fl.files[0];if(!f)return;if(f.size>200000){msg(fm,'That file is too big. Keep it under 200 KB.');return}f.text().then(function(t){ta.value=t})};
+  var r=e('div','ap-row'),nx=e('button','ap-btn','Check the list'),bk=e('button','ap-btn ap-ghost','Cancel');nx.type=bk.type='button';r.append(nx,bk);
+  box.append(e('p','ap-l ap-mt','One person per line: name, email. A CSV file needs a header row with name, email and, if you like, title.'),ta,e('p','ap-l ap-mt','Or upload a CSV file'),fl,fm,r);
+  bk.onclick=function(){box.replaceChildren();gr.hidden=false;single.hidden=false};
+  nx.onclick=function(){var P=bulkParse(ta.value);if(!P.length){msg(fm,'Add at least one person.');return}if(P.length>50){msg(fm,'That is more than 50 people. Invite the first 50, then the rest.');return}R=P.map(function(x){return Object.assign(x,{r:{}})});step2()}}
+ function why(x,seen){if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(x.em))return'Check the email';if(known[x.em])return'Already on your team';if(seen[x.em])return'Twice in the list';if(!x.fn||!x.ln)return'Add first and last name';if([x.fn,x.ln,x.ti].some(function(v){return BAD.test(v)}))return'Leave out < > { } \\';return''}
+ function step2(){box.replaceChildren();var seen={},ok=0;R.forEach(function(x){x.bad=why(x,seen);seen[x.em]=1;if(!x.bad)ok++});
+  var wrap=e('div','ap-tblw'),tb=e('table','ap-tbl'),th=e('tr');th.append(e('th',null,'Person'));AR.forEach(function(a){var h=e('th'),l=e('label','ap-check ap-inline'),cb=e('input');cb.type='checkbox';cb.setAttribute('aria-label',a[1]+' for everyone');cb.onchange=function(){R.forEach(function(x){if(!x.bad)x.r[a[0]]=cb.checked});step2()};cb.checked=ok>0&&R.every(function(x){return x.bad||x.r[a[0]]});l.append(cb,e('span',null,a[1]));h.append(l);th.append(h)});th.append(e('th',null,'Check'));var hd=e('thead');hd.append(th);tb.append(hd);var bd=e('tbody');
+  R.forEach(function(x){var tr=e('tr'),td=e('td');td.append(e('b',null,(x.fn+' '+x.ln).trim()||'No name'),e('br'),e('span','ap-muted',x.em||'No email'));tr.append(td);
+   AR.forEach(function(a){var c2=e('td'),cb=e('input');cb.type='checkbox';cb.setAttribute('aria-label',a[1]+' for '+(x.fn||x.em));cb.checked=!!x.r[a[0]];cb.disabled=!!x.bad;cb.onchange=function(){x.r[a[0]]=cb.checked};c2.append(cb);tr.append(c2)});
+   tr.append(e('td',x.bad?'ap-bad':'ap-muted',x.bad||'Ready'));bd.append(tr)});tb.append(bd);wrap.append(tb);
+  var sm=e('div','ap-msg');sm.setAttribute('role','status');var r=e('div','ap-row'),iv=e('button','ap-btn','Invite '+ok+(ok==1?' person':' people')),bk=e('button','ap-btn ap-ghost','Back to the list');iv.type=bk.type='button';iv.disabled=true;r.append(iv,bk);
+  box.append(e('p','ap-muted',ok+' of '+R.length+' ready. Rows with a remark are left out.'),wrap,sm,r);bk.onclick=step1;
+  rcall({k:'bulkq'}).then(function(j){if(!j.ok)throw 0;SEAT=j.seats;if(ok>j.left){msg(sm,'You can invite '+j.left+' more people today. Try the rest tomorrow.');return}
+   if(SEAT){if(ok>SEAT.free){msg(sm,'This adds '+ok+' seats and your plan has '+SEAT.free+' free. Add seats on Plan and credits first'+(SEAT.pr?' (€'+SEAT.pr+' per seat a month)':'')+'.');var a=e('a','ap-link','Go to Plan and credits');a.href='/app/me#subscription';sm.append(' ',a);return}msg(sm,'This adds '+ok+(ok==1?' seat':' seats')+'. Your plan has '+SEAT.free+' of '+SEAT.tot+' seats free, so it costs nothing extra.',1)}
+   else msg(sm,'Your plan is arranged with us directly. Each person you invite uses a seat.',1);iv.disabled=!ok})
+  .catch(function(x){if(x!='auth')msg(sm,'We could not check your seats. Try again in a minute.')});
+  iv.onclick=function(){var Q=R.filter(function(x){return !x.bad}).map(function(x){return{fn:x.fn,ln:x.ln,em:x.em,ti:x.ti,roles:Object.keys(x.r).filter(function(k){return x.r[k]}).join(',')}});iv.disabled=true;msg(sm,'Sending the invitations…',1);
+   rcall({k:'bulk',p:Q}).then(function(j){if(j.reason=='seats'){msg(sm,'Your seats changed in the meantime. Add seats on Plan and credits first.');return}if(j.reason=='limit'){msg(sm,'You can invite '+(j.left||0)+' more people today.');return}if(!j.ok)throw 0;
+    var bad=(j.r||[]).filter(function(x){return x.st!='invited'});toast(['Invitations sent',j.n+(j.n==1?' person gets':' people get')+' an invitation by email.'+(bad.length?' '+bad.length+' we check by hand first.':'')]);TMSG=j.n+(j.n==1?' colleague is':' colleagues are')+' invited.';P=null;rerender()})
+   .catch(function(x){iv.disabled=false;if(x!='auth')msg(sm,'Sending didn’t work. Try again in a minute.')})}}
+ go.onclick=step1;return c}
 function rerender(){route()}
 function hasRole(){return !!(ME.me.roles||'')}
 function withP(title,kick,lead,build,pre){head(kick,title,lead);if(pre)pre();var hold=(window.YDLD?window.YDLD('Getting it ready…',1):e('p','ap-lead','Getting it ready…'));V.append(hold);var here=location.hash,sq=RSEQ;
