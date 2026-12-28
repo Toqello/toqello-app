@@ -56,7 +56,7 @@ function wizard(box,cid,go){css();box.replaceChildren((window.YDLD?window.YDLD('
   if(D[0]=='signals'||D[0]=='outreach')conn(p,D[0]=='signals'?'st':'hr',cid);
   if(D[0]=='signals')connSf(p,cid);
   if(D[0]=='voice')lyWeekBox(p,cid);
-  if(D[0]=='crm')connIb(p,cid,J.c.n);
+  if(D[0]=='crm'){connIb(p,cid,J.c.n);connBvh(p,cid)}
   var ck=e('ul','ob-ck');ck.setAttribute('aria-live','polite');p.append(ck);
   var nt=e('input','ap-in');nt.placeholder='Note (optional)';nt.maxLength=400;nt.value=s.note||'';nt.setAttribute('aria-label','Note');p.append(nt);
   var st=e('select','ap-in');st.setAttribute('aria-label','Status of this step');['todo','wait','done','skip'].forEach(function(k){var o=e('option',null,STL[k]);o.value=k;if(k==s.st)o.selected=true;st.append(o)});st.style.maxWidth='220px';p.append(st);
@@ -155,6 +155,15 @@ function connIb(box,cid,nm){cxCss();var w=e('div','cx');box.append(w);
    w.append(a,l,r);return}
   var r2=e('div','cx-row');r2.append(btn('Make the address','ap-ghost ap-sm',function(){if(!dm.value.trim()){toast(['Add a domain first','For example the domain of the mailbox that forwards.']);return}q({a:'kib',op:'new',n:String(nm||'').split(' ')[0],d:dm.value}).then(draw).catch(cxErr)}));w.append(l,r2)}
  load()}
+function connBvh(box,cid){cxCss();var w=e('div','cx');box.append(w);
+ function q(o){o.c=cid;return call(o)}
+ function load(){w.replaceChildren(e('h3',null,'Mail events address'),e('p','ap-muted','Checking…'));q({a:'kbvh'}).then(draw).catch(function(z){cxErr(z);w.replaceChildren(e('h3',null,'Mail events address'),e('p','ap-muted','We couldn’t read the address just now.'))})}
+ function draw(j){w.replaceChildren(e('h3',null,'Mail events address'),e('p','ap-muted','Paste this address as a webhook in the company’s own mail account, for hard bounces, blocked, invalid addresses, spam complaints and unsubscribes. They then land in its Inbox. Keep the address private.'));
+  if(j.u){var a=e('p','cx-ok');a.append(e('b',null,j.u));var r=e('div','cx-row');
+   r.append(btn('Copy','ap-ghost ap-sm',function(){try{navigator.clipboard.writeText(j.u).then(function(){toast(['Copied',''])})}catch(_){}}),btn('New address','ap-ghost ap-sm',function(){if(!confirm('Make a new address? The old one stops at once, so the webhook must be changed too.'))return;q({a:'kbvh',op:'new'}).then(draw).catch(cxErr)}),btn('Remove','ap-ghost ap-sm',function(){if(!confirm('Remove the address? Mail events stop coming in.'))return;q({a:'kbvh',op:'off'}).then(draw).catch(cxErr)}));
+   w.append(a,r);return}
+  var r2=e('div','cx-row');r2.append(btn('Make the address','ap-ghost ap-sm',function(){q({a:'kbvh',op:'new'}).then(draw).catch(cxErr)}));w.append(r2)}
+ load()}
 function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
  function load(){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Checking…'));call({a:'kxl',c:'org'}).then(draw).catch(function(z){cxErr(z)})}
  function draw(j){w.replaceChildren(e('h3',null,'Connections'),e('p','ap-muted','Our own keys. They are checked with the tool, stored sealed and never shown again. They create workspaces and reach linked clients, so only paste a key of our own account.'));
@@ -163,5 +172,5 @@ function connOrg(box){cxCss();var w=e('div','cx');box.append(w);
    else s.append(cxKey(x[1],function(k){return call({a:'kxk',c:'org',kind:x[0],key:k}).then(function(r){toast(['Key works',r.tested?'Tested: '+r.tested+'.':'']);draw(r)}).catch(function(z){cxErr(z);throw z})}));
    w.append(s)})}
  load()}
-window.YDOBC={org:connOrg,sf:connSf,ib:connIb,wk:lyWeekBox};
+window.YDOBC={org:connOrg,sf:connSf,ib:connIb,bvh:connBvh,wk:lyWeekBox};
 return{start:start,wizard:wizard,client:client}};
