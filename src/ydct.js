@@ -74,9 +74,9 @@ window.YDCT=function(H){var e=H.e;
   function lkw(b){var r=e('div','ap-acl');r.style.gridColumn='auto';r.append(b);return r}
   function draw(id){var L=J.l,N=[],open=L.filter(function(a){return a.s=='open'}),dn=L.filter(function(a){return a.s=='done'}).length;
    if(!open.length){var c=H.card('ap-acf'),f=H.face(dn?'done':'empty');if(f)c.append(f);c.append(e('h2','ap-h2',dn==L.length?cap(num(dn))+' out of '+num(L.length)+'. Nice work.':dn?'That was your week.':'Nothing on your plate right now.'),e('p','ap-muted','Your next three actions are here on Monday.'));N.push(c)}
-   N.unshift(SS,MM);
+   var NLK=document.documentElement.classList.contains('tq-nl');if(!NLK)N.unshift(SS,MM);
    var T=J.ts;if(T&&typeof T=='object'){var ch=e('a','ap-tsc');ch.href='/app/results#badges';ch.append(H.ic('stamp'),e('span',null,T.hol?'Kitchen on holiday break':+T.s>0?T.s+(T.s==1?' week':' weeks')+' in a row \u00b7 '+(+T.d||0)+' of 3 done':(+T.d||0)?(+T.d)+' of 3 done this week':'Fresh week. Three actions ready.'));N.push(ch)}
-   var ul=e('ul','ap-ac');ul.setAttribute('aria-label','Your actions this week');L.forEach(function(a){ul.append(row(a,a===open[0]))});N.push(ul);
+   var ul=e('ul','ap-ac');ul.setAttribute('aria-label','Your actions this week');L.forEach(function(a){ul.append(row(a,a===open[0]))});N.push(ul);if(NLK)N.push(SS,MM);
    var w=last(J.p);if(w)N.push(e('p','ap-muted ap-ctw',w));box.replaceChildren.apply(box,N);on(1,lead(L));
    if(id&&!FIRST){var li=box.querySelector('li[data-id="'+id+'"]'),b=li&&(li.querySelector('.ap-acl button')||li.querySelector('.ap-btn'));if(b)b.focus()}FIRST=0}
   return load()}
