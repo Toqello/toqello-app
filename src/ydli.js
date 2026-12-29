@@ -22,7 +22,7 @@ function local(v){var d=new Date(Date.now()+864e5);d.setHours(9,0,0,0);var p=fun
 var ST={ok:['Connected','li-ok'],soon:['Expires soon','li-soon'],exp:['Sign in again','li-bad'],none:['Not connected','']};
 function chip(k){var x=ST[k]||ST.none;return e('span','li-st'+(x[1]?' '+x[1]:''),x[0])}
 var D=null,SEL='',SELM='',CUR=null;
-function tab(){var h=location.hash,ro=D&&D.l&&D.l.ro;return h=='#social-planned'?'planned':h=='#social-linkedin'&&!ro?'linkedin':h=='#social-page'&&D&&D.c&&D.c.oa&&!ro?'page':'library'}
+function tab(){var pm=/^#social-p-(tk[0-9a-f]{16})$/.exec(location.hash);if(pm){SEL=pm[1];try{history.replaceState(null,'',location.pathname+'#social')}catch(_){}}var h=location.hash,ro=D&&D.l&&D.l.ro;return h=='#social-planned'?'planned':h=='#social-linkedin'&&!ro?'linkedin':h=='#social-page'&&D&&D.c&&D.c.oa&&!ro?'page':'library'}
 function go(h){try{history.replaceState(null,'',location.pathname+h)}catch(_){location.hash=h}draw()}
 function load(){return Promise.all([nc({a:'lic'}),nc({a:'lil'})]).then(function(r){if(!r[0]||!r[0].ok)throw r[0];D={c:r[0],l:r[1]&&r[1].ok?r[1]:{lib:[],posts:[],me:r[0].me}};return D})}
 function back(){var pq=new URLSearchParams(location.search).get('lip');if(pq){try{history.replaceState(null,'',location.pathname+'#social-page')}catch(_){}toast(window.YDLPG.msg(pq));return}var q=new URLSearchParams(location.search).get('li');if(!q)return;try{history.replaceState(null,'',location.pathname+'#social-linkedin')}catch(_){}toast(q=='ok'?['Connected','Your profile is linked. Your posts wait in the Post Library.']:q=='cancelled'?['Not connected','You stopped at LinkedIn. Try again whenever you like.']:['That did not work','Try connecting again in a minute.'])}
