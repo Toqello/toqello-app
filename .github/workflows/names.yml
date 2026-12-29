@@ -11,6 +11,7 @@ permissions:
   id-token: write
 jobs:
   check:
+    if: github.repository == 'Toqello/toqello-app'
     runs-on: ubuntu-latest
     steps:
       - name: Ask for the name check of this commit
