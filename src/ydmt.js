@@ -12,7 +12,7 @@ function field(lab,ctl,hint){var w=e('div','mt-f'),l=e('label',null,lab);l.htmlF
 var D=null;
 function peek(){return nc({a:'mtc'}).then(function(j){return j&&j.ok?j:{on:0}}).catch(function(){return {on:0}})}
 function view(){css();var q=/[?&]cal=([a-z]+)/.exec(location.search);if(q&&CB[q[1]]){toast(CB[q[1]]);try{history.replaceState(null,'',location.pathname+'#meetings')}catch(_){}}
- head('Stations','Meetings','Let people book time with you, straight into your own calendar.');var hold=e('p','ap-lead','Getting it ready…');V.append(hold);
+ head('Stations','Meetings','Let people book time with you, straight into your own calendar.');var hold=e('p','ap-lead','Getting your meetings…');V.append(hold);
  nc({a:'mtc'}).then(function(j){if(!j||!j.ok)throw j;D=j;hold.remove();draw()}).catch(function(){hold.textContent='This did not load. Refresh the page in a minute.'})}
 function draw(){V.querySelectorAll('.mt-box').forEach(function(x){x.remove()});var w=e('div','mt-box');V.append(w);
  if(!D.on){var c0=card();c0.append(e('h2','ap-h2','Opens soon'),e('p','ap-muted','Booking meetings from your own calendar opens soon.'));w.append(c0);return}
