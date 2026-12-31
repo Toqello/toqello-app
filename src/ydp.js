@@ -25,7 +25,8 @@ function credits(box,into){crLoad().then(function(j){if(!j.on)return;var c=into|
   if(!into)box.append(c)}).catch(function(){})}
 function note(box){css();crLoad().then(function(j){if(!j.on||!(j.warn||j.out))return;var n=e('div','yp-note');n.setAttribute('role','status');n.append(e('p',null,j.out?'Your credits are used up. New pieces wait until your next credits arrive.':'You used '+j.pct+'% of your credits this month. '+nfc(j.bal)+' left.'));var a=e('a','ap-more',j.out?'Add credits':'See your credits');a.href='/app/menu';n.append(a);if(!box.isConnected)return;var after=box.querySelector(':scope > .ap-lead')||box.querySelector(':scope > .ap-h1');if(after)after.after(n);else box.prepend(n)}).catch(function(){})}
 // A paused company sees one line above every screen, until a plan is chosen
-function bar(host,before,st){css();if(st!='paused'||host.querySelector('.yp-pz'))return;var can=H.isOA()||H.isCS(),w=e('section','yp-pz'),t=e('div');w.setAttribute('aria-label','Your plan');
+function bar(host,before,st){css();if((st!='paused'&&st!='on_hold')||host.querySelector('.yp-pz'))return;var can=H.isOA()||H.isCS(),w=e('section','yp-pz'),t=e('div');w.setAttribute('aria-label','Your plan');
+ if(st=='on_hold'){t.append(e('b',null,'Your account is on hold.'),document.createTextNode(' Your work is safe. Creating, posting and outreach wait until the open payment is settled. Questions? Mail hello@toqello.com.'));w.append(t);host.insertBefore(w,before);return}
  t.append(e('b',null,'Your trial has ended.'),document.createTextNode(can?' Your work is safe. Choose a plan and we start cooking again.':' Your work is safe. Ask your approver to choose a plan, and we start cooking again.'));w.append(t);
  if(can){var a=e('a','ap-btn ap-ghost ap-sm','Choose a plan');a.href='/app/menu';w.append(a)}host.insertBefore(w,before)}
 function status(){return load().then(function(j){return j&&j.sub?String(j.sub.status||''):''})}
