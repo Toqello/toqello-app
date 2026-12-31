@@ -47,6 +47,14 @@ window.YDCT=function(H){var e=H.e;
    f.onsubmit=function(ev){ev.preventDefault();var th=T.map(function(t){return t.value.trim()}).filter(Boolean),o={a:'sss',g:sg.value,gv:Math.round(+nv.value),au:au.value.trim(),th:th,why:why};
     if(!th.length){H.toast(['Add a theme','A season needs at least one theme.']);T[0].focus();return}
     sv.setAttribute('aria-busy','true');q(o).then(function(){ED=0;H.toast(['Draft saved',S.ok?'Approve it when you are happy with it.':'Your approver can now start it.']);return load()}).catch(err).then(function(){sv.removeAttribute('aria-busy')})};
+   var TO={};function tch(el,k){el.addEventListener('input',function(){TO[k]=1;hint(el,'')})}tch(nv,'gv');tch(au,'au');T.forEach(function(t,i){tch(t,'t'+i)});
+   function hint(el,txt){var w=el.parentNode,h=w.querySelector('.ap-ssw');if(!h){h=e('p','ap-muted ap-ssw');w.append(h)}h.textContent=txt||'';h.hidden=!txt;[].forEach.call(w.querySelectorAll('.ap-muted:not(.ap-ssw)'),function(o){if(o.textContent=='Optional.')o.hidden=!!txt})}
+   var SG=0;function sug(){var my=++SG,g=sg.value;sg.setAttribute('aria-busy','true');q({a:'ssg',g:g}).then(function(r){if(my!=SG)return;var x2=r.s||{};why=Object.assign({},why,x2.why||{});
+     if(!TO.gv&&x2.gv){nv.value=x2.gv}hint(nv,!TO.gv&&x2.why&&x2.why._goal?'Suggested: '+x2.why._goal+'.':'');
+     if(!TO.au&&x2.au){au.value=x2.au;hint(au,'Suggested: '+(x2.why._au||'from your last season')+'.')}
+     (x2.th||[]).forEach(function(t,i){if(T[i]&&!TO['t'+i]){T[i].value=t;hint(T[i],x2.why&&x2.why[t]?'Suggested: '+x2.why[t]+'.':'')}});
+    }).catch(function(){}).then(function(){if(my==SG)sg.removeAttribute('aria-busy')})}
+   sg.onchange=sug;if(!(x.th||[]).some(Boolean))sug();
    sb.hidden=false;sb.replaceChildren(f);sg.focus()}
   function load(){return H.call({a:'ssl'}).then(function(j){if(!j||!j.ok){sb.hidden=true;return}S=j;show();if(S.a&&!S.a.next)document.querySelectorAll('.ap-sprint').forEach(function(c){var g=c.parentNode;c.remove();if(g&&g.classList.contains('ap-grid'))g.classList.add('ap-grid1')})}).catch(function(){sb.hidden=true})}
   sb.hidden=true;load();return sb}
