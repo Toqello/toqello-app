@@ -5,7 +5,7 @@ if(window.top!==window.self){document.documentElement.style.display='none';try{w
 var CLO=0;
 function showClosed(){if(CLO)return;CLO=1;var go=function(){location.replace('/app/closed-for-prep')};fetch('/app/closed-for-prep',{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go();else fb()}).catch(fb);function fb(){var o=document.getElementById('yd-oops');if(o)o.remove();var d=document.createElement('div');d.id='yd-closed';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:#F4F5F7;color:#141414;font-family:Open Sans,Arial,sans-serif;z-index:10000;text-align:center';d.innerHTML='<div><h1 style="margin:0 0 10px;font-size:28px;color:#1D335B">Closed for prep</h1><p style="margin:0;font-size:16px;line-height:26px">We\u2019re doing planned maintenance. Your work is safe. Try again in a few minutes.</p></div>';document.body.append(d);document.title='Closed for prep \u00b7 Toqello';setTimeout(function(){location.reload()},120000)}}
 function cl503(r){if(r.status!=503)return Promise.resolve(r);return r.clone().text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}if(j.reason=='closed'){showClosed();return new Promise(function(){})}return r})}
-var VER='v0.328.2',HOOK='/api/a',SK='yd-app-s',SITEKEY='0x4AAAAAAGcVYmf85LHD7lPh',LOGO='https://img.toqello.com/s/brand/logo-dark.svg';
+var VER='v0.328.3',HOOK='/api/a',SK='yd-app-s',SITEKEY='0x4AAAAAAGcVYmf85LHD7lPh',LOGO='https://img.toqello.com/s/brand/logo-dark.svg';
 function nx(){var n='';try{n=sessionStorage.getItem('yd-app-next')||'';sessionStorage.removeItem('yd-app-next')}catch(_){}return /^\/app\/(home|kitchen|content-kitchen|stations|results|regulars|files|assets|from-you|approve|requests|menu|company|team|me)(#[a-z][a-z0-9-]{1,39})?$/.test(n)?n:'/app/home'}
 try{var s1=sessionStorage.getItem(SK)||'';if(s1==='c'||/^[a-f0-9]{32}$/.test(s1)){location.replace(nx());return}}catch(_){}
 var H=new URLSearchParams(location.hash.slice(1)),EM=(H.get('e')||'').split('?')[0].trim().toLowerCase().slice(0,120),PC='';
@@ -81,7 +81,7 @@ function stepApp(){card.replaceChildren(e('h1','ya-h1','Use your authenticator a
  m.onclick=function(){stepEmail()};n.onclick=function(){EM='';stepEmail()};
  function go(){var raw=f.i.value.replace(/\s/g,''),v=/^\d{6}$/.test(raw)?raw:(/^[a-z0-9]{5}-?[a-z0-9]{5}$/i.test(raw)?raw.toLowerCase():'');if(!v){say('Enter the six digits from your app, or a recovery code.');f.i.focus();return}
   b.disabled=true;b.textContent='Checking…';say('');post({a:'verify',m:'app',e:EM,code:v,rd:cb.checked?1:0}).then(function(j){b.disabled=false;b.textContent='Sign in';
-   if(j&&j.ok&&/^[a-f0-9]{32}$/.test(j.s||'')){try{sessionStorage.setItem(SK,'c')}catch(_){}dset(cb.checked?j.d:'');location.replace(nx())}
+   if(j&&j.ok&&(!j.s||/^[a-f0-9]{32}$/.test(j.s))){try{sessionStorage.setItem(SK,'c')}catch(_){}dset(cb.checked?j.d:'');location.replace(nx())}
    else if(j&&(j.reason=='slow'||j.reason=='limit')){f.i.value='';say('Too many tries. Wait fifteen minutes and try again.')}
    else{f.i.value='';f.i.setAttribute('aria-invalid','true');f.i.focus();say("That code didn't work. Check that the time on your phone is right, or use a recovery code.")}
   }).catch(function(){b.disabled=false;b.textContent='Sign in';say('Checking failed. Check your connection and try again.')})}
