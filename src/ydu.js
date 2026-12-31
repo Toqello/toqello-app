@@ -22,10 +22,24 @@ function confirm(){css();return new Promise(function(ok,no){
    .catch(function(z){b.disabled=false;b.textContent='Confirm';if(z!='auth')m.textContent='Checking failed. Check your connection and try again.'})}
   b.onclick=go;i.addEventListener('keydown',function(ev){if(ev.key=='Enter')go()})}
  start()})}
+function land(cc){try{return cc?new Intl.DisplayNames(['en'],{type:'region'}).of(cc):''}catch(_){return ''}}
+function ago(t){var d=Math.max(0,Math.floor(Date.now()/1000)-t);if(d<300)return 'active now';if(d<3600)return 'last active '+Math.round(d/60)+' minutes ago';if(d<86400){var h=Math.round(d/3600);return 'last active '+h+(h==1?' hour':' hours')+' ago'}var n=Math.round(d/86400);return 'last active '+n+(n==1?' day':' days')+' ago'}
+function day(t){try{return new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(_){return ''}}
+function place(x){var l=land(x.cc);if(/^(NL|US|GB|PH|AE|CZ|DO|BS|MV)$/.test(x.cc||''))l='the '+l;return (x.ua||'A browser')+(l?' in '+l:'')}
+function devRow(x,right){var r=e('div','ap-urow2'),t=e('div');t.append(e('div','ap-ulbl',place(x)),e('div','ap-muted',x.sub));r.append(t);if(right)r.append(right);return r}
 function devCard(){var c=H.card(),has='';try{has=localStorage.getItem(DK)||''}catch(_){}
- c.append(e('h2','ap-h2','Remembered devices'),e('p','ap-muted',has?'This device is remembered, so you sign in without a code for 30 days.':'You can stay signed in on a device for 30 days. Tick the box when you enter your code.'));
+ if(!document.getElementById('ap-dcss')){var st=e('style');st.id='ap-dcss';st.textContent='.ap-urow2{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--d-line)}.ap-urow2:first-child{border-top:0}.ap-urow2 button{white-space:nowrap;flex:none}.ap-ulbl{font-weight:700;color:var(--d-ink)}.ap-ulist{margin-top:8px}.ap-uh3{margin:20px 0 4px;font-size:16px;color:var(--d-ink)}';document.head.append(st)}
+ c.append(e('h2','ap-h2','Where you are signed in'),e('p','ap-muted','Every browser where your account is open now. The country is where the sign-in came from. Sign out anything you don\u2019t recognize.'));
+ var ls=e('div','ap-ulist');ls.append(e('p','ap-muted','Loading where you are signed in\u2026'));c.append(ls);
+ var h3=e('h3','ap-uh3','Remembered devices'),dl=e('div','ap-ulist');c.append(h3,e('p','ap-muted',has?'This device is remembered, so you sign in without a code for 30 days.':'You can stay signed in on a device for 30 days. Tick the box when you enter your code.'),dl);
  var p=e('p','ap-muted','Used a shared computer, or lost a phone? Forget all remembered devices. You stay signed in here until you log out.');p.style.marginTop='8px';
  var m=e('p','ap-muted'),b=btn('Forget all devices','ap-btn ap-sm ap-ghost');b.style.marginTop='12px';c.append(p,b,m);
- b.onclick=function(){b.disabled=true;call({a:'outall'}).then(function(j){if(!j.ok)throw 0;try{localStorage.removeItem(DK)}catch(_){}m.textContent='Done. Every device now asks for a code again.'}).catch(function(z){if(z!='auth')m.textContent='That did not work. Please try again in a few minutes.'}).then(function(){b.disabled=false})};
+ function load(){if(!H.ncall){ls.replaceChildren();return}H.ncall({a:'sesl'}).then(function(j){if(!j||!j.ok)throw 0;ls.replaceChildren();dl.replaceChildren();
+  (j.s||[]).forEach(function(x){x.sub=(x.me?'This browser, ':'')+ago(x.last)+(x.since?', signed in '+day(x.since):'');var o=null;if(!x.me){o=btn('Sign out','ap-btn ap-sm ap-ghost');o.onclick=function(){o.disabled=true;H.ncall({a:'sesx',id:x.id}).then(function(k){if(!k||!k.ok)throw 0;load()}).catch(function(){o.disabled=false;m.textContent='That did not work. Please try again in a minute.'})}}ls.append(devRow(x,o))});
+  if(!(j.s||[]).length)ls.append(e('p','ap-muted','Only this browser.'));
+  (j.d||[]).forEach(function(x){x.sub='Remembered since '+day(x.since)+', '+ago(x.last).replace('active now','used just now').replace('last active','last used');dl.append(devRow(x,null))});
+ }).catch(function(z){if(z=='auth')return;ls.replaceChildren(e('p','ap-muted','The list could not be loaded. Try again in a minute.'))})}
+ load();
+ b.onclick=function(){b.disabled=true;call({a:'outall'}).then(function(j){if(!j.ok)throw 0;try{localStorage.removeItem(DK)}catch(_){}m.textContent='Done. Every device now asks for a code again.';load()}).catch(function(z){if(z!='auth')m.textContent='That did not work. Please try again in a few minutes.'}).then(function(){b.disabled=false})};
  return c}
 return{confirm:confirm,devCard:devCard}};
