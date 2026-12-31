@@ -1340,7 +1340,7 @@ function accessCard(){var c=card('ap-acc'),st=e('style');st.textContent=ACCSS;c.
  return c}
 function nfCard(){nfCss();var c=card('ap-nf'),m=P.me||{},se=inProg(m.ss),so=inProg(m.os),oa=isOA(),cn=oa||/(^|,)sa(,|$)/.test(ME.me.roles||''),ro=!!IMP,on=nfOn();
  var ok={yd:/@yellowdolphins\.io$/i.test(String(m.email||'')),all:1,role:!lim(),soc:se||so,se:se,so:so,sooa:so||oa,cn:cn&&!lim(),oa:oa&&!lim(),ct:!!P.ct&&!lim()};
- var CH=null,WA={st:'none',live:0},WAC=['ctr_mon','ctr_wed','ctr_fri','ck_ready','warm','sec'],SW={},SWW={},SWI={},bx=e('div','ap-msg');bx.setAttribute('role','status');
+ var CH=null,WA={st:'none',live:0},WAC=['ctr_mon','ctr_wed','ctr_fri','ck_ready','po_ready','warm','sec'],SW={},SWW={},SWI={},bx=e('div','ap-msg');bx.setAttribute('role','status');
  function nb(t,f){var b=e('button','ap-btn ap-sm ap-ghost',t);b.type='button';b.onclick=f;return b}
  function fd(v){var d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
  var NX={ctr_wed:['A nudge on Wednesday','Only when one of your actions is still open. Never more than one.','ct'],warm:['A company is warming up','A company from your target group reads your pages, so sales can follow up.','cn'],sec:['Security notice','A sign-in or change we want you to know about.','all']};
