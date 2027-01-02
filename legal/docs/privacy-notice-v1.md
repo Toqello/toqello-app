@@ -30,7 +30,7 @@ This covers the data we are responsible for.
 | Email address you leave for our opening | To send you one email when we open | Your consent | Until 30 days after that email, or until you withdraw your consent |
 | Proof that you signed up for our opening: your address, the date and the text you agreed to | To show that you gave your consent. We use it for nothing else | Our legitimate interest in being able to prove your consent | Five years after the last email you got because of it |
 | Demo request and meeting details | To plan, prepare and follow up the meeting | Legitimate interest | 12 months after our last contact, if you don't become a customer |
-| Visits to toqello.com | To see which pages are useful, and who shows interest | Your consent | 12 months |
+| Visits to toqello.com | To see which pages are useful, and who shows interest | Your consent | 14 months |
 | Chefs: name, photo, profile, company details, work, payments | To show chefs, work together and pay | Agreement, and consent for the photo | While we work together, seven years for financial records |
 
 You can withdraw your consent at any time. See 6.3 and 6.4.
